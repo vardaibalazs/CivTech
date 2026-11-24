@@ -1,0 +1,27 @@
+sequenceDiagram
+    actor J as Játékos (Böngésző)
+    participant H as HitelesitoSzolgaltatas
+    participant F as Felhasznalo
+    participant T as MunkamenetToken
+
+    J->>H: bejelentkezes(email, jelszo)
+    H->>F: keresEmailAlapjan(email)
+    alt Fiók nem található vagy inaktív
+        H-->>J: Hibaüzenet ("Hibás e-mail vagy jelszó!")
+    else Fiók aktív
+        H->>F: bruteForceEllenorzes()
+        alt Túl sok sikertelen kísérlet
+            H-->>J: Ideiglenes zárolás hibaüzenet
+        else Próbálkozás engedélyezett
+            H->>F: jelszoEllenorzes(jelszo)
+            alt Helyes bcrypt hash egyezés
+                H->>F: sikertelenKiserletekNullazasa()
+                H->>T: letrehozToken(felhasznaloId, jogosultsag)
+                T-->>H: sessionToken
+                H-->>J: Sikeres belépés + sessionToken + profil + mentéslista
+            else Hibás jelszó
+                H->>F: sikertelenKiserletNovelese()
+                H-->>J: Hibaüzenet ("Hibás e-mail vagy jelszó!")
+            end
+        end
+    end

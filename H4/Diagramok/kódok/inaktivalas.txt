@@ -1,0 +1,18 @@
+sequenceDiagram
+    actor A as Fejlesztő / Admin
+    participant H as HitelesitoSzolgaltatas
+    participant F as Felhasznalo
+    participant T as MunkamenetToken
+    participant N as NaploBejegyzes
+
+    A->>H: jogosultsagEllenorzes(adminToken)
+    H-->>A: Admin jogosultság megerősítve
+    A->>F: fiokInaktivalas(celFelhasznaloId, indok)
+    alt Saját fiók tiltási kísérlete
+        F-->>A: Hiba (Saját admin fiók nem tiltható)
+    else Más felhasználó fiókja
+        F->>F: allapotBeallitasa(INAKTIV)
+        F->>T: osszesTokenErvenytelenitese(celFelhasznaloId)
+        F->>N: rogzit(adminId, "FIOK_INAKTIVALAS", indok)
+        F-->>A: Sikeres inaktiválás visszaigazolása
+    end

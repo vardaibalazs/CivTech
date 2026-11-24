@@ -1,0 +1,10 @@
+flowchart TD
+    Start(["Kör végi győzelem-ellenőrzés"]) --> Kat{"Katonai győzelem: Csak 1 félnek maradt városa vagy egysége (Telepes is számít)?"}
+    Kat -->|"Igen"| WinK(["Katonai győzelem rögzítése (1. prioritás)"])
+    Kat -->|"Nem"| Gazd{"Gazdasági győzelem: Elérte valamelyik fél a Nemesfém célértéket?"}
+    Gazd -->|"Igen"| WinG(["Gazdasági győzelem rögzítése (2. prioritás)"])
+    Gazd -->|"Nem"| Tech{"Technológiai győzelem: Kifejlesztette valaki a Technológiai kor összes technológiáját?"}
+    Tech -->|"Igen"| WinT(["Technológiai győzelem rögzítése (3. prioritás)"])
+    Tech -->|"Nem"| JatekosEl{"A Játékosnak maradt városa vagy egysége?"}
+    JatekosEl -->|"Nem"| Loss(["AI győzelem / Vereség"])
+    JatekosEl -->|"Igen"| Next(["Következő kör indítása"])

@@ -1,0 +1,98 @@
+classDiagram
+    class Frakcio {
+        -int frakcioId
+        -string nev
+        -string tipus
+        -string hazaiBiom
+        -bool aiVezerelt
+        -int diplomaciaiViszony
+        -bool kiesett
+        +biomBonuszLekerese(tereptipus: string) float
+        +korVegiTermelesBegyujtese() void
+        +aktivE() bool
+    }
+
+    class NyersanyagKeszlet {
+        -int fa
+        -int ko
+        -int vas
+        -int nemesfem
+        -int elelem
+        -int tudomanyosPont
+        +elegendoE(koltseg: Map~string,int~) bool
+        +levonas(koltseg: Map~string,int~) bool
+        +jovairas(mennyiseg: Map~string,int~) void
+        +nemesfemLekerese() int
+    }
+
+    class Varos {
+        -int varosId
+        -string nev
+        -int kozpontX
+        -int kozpontY
+        -bool fovaros
+        -int vedelmiEro
+        -int befolyasiOvezetSugar
+        +epuletFelhuzasa(epulet: Epulet, cella: Cella) bool
+        +epuletFejlesztese(epuletId: int) bool
+        +kereskedelemEngedelyezettE() bool
+        +elfoglalas(ujFrakcioId: int) void
+    }
+
+    class Epulet {
+        <<abstract>>
+        #int epuletId
+        #string nev
+        #int szint
+        #int maxSzint
+        #int alapFaKoltseg
+        #int alapKoKoltseg
+        +kovetkezoSzintKoltsege() Map~string,int~
+        +szintNoveles() bool
+    }
+
+    class KozpontiEpulet {
+        -string szerep
+        +befolyasiOvezetNoveles() int
+    }
+
+    class TermeloEpulet {
+        -string termeltNyersanyag
+        -int alapTermelesKoronkent
+        +koronkentiHozamSzamitasa(biomBonusz: float) int
+    }
+
+    class KatonaiEpulet {
+        -int toborzasiIdoCsokkentes
+        +elerhetoEgysegekLekerese() List~string~
+    }
+
+    class FrakcioEpulet {
+        -string frakcioTipus
+        -string specialisHatas
+        -bool rejtettAIElol
+        +sajatBiomKezdoSzint() int
+        +bonuszAlkalmazasa() float
+    }
+
+    class KereskedelmiAjanlat {
+        -int ajanlatId
+        -int kuldoFrakcioId
+        -int fogadoFrakcioId
+        -Map~string,int~ felajanlott
+        -Map~string,int~ kert
+        -int extraNemesfemIgeny
+        -string allapot
+        +veglegesit() bool
+        +elutasit() void
+    }
+
+    Epulet <|-- KozpontiEpulet
+    Epulet <|-- TermeloEpulet
+    Epulet <|-- KatonaiEpulet
+    Epulet <|-- FrakcioEpulet
+
+    Frakcio "1" *-- "1" NyersanyagKeszlet : kezel
+    Frakcio "1" *-- "0..*" Varos : birtokol
+    Varos "1" *-- "1..*" Epulet : tartalmaz
+    Frakcio "1" --> "0..*" KereskedelmiAjanlat : indít / fogad

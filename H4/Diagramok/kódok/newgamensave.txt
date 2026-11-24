@@ -1,0 +1,27 @@
+sequenceDiagram
+    actor J as Játékos (Kliens)
+    participant JM as JatekMunkamenet
+    participant JB as JatekBeallitasok
+    participant T as Terkep
+    participant M as Mentes
+
+    Note over J,T: Új játék indítása és pályagenerálás
+    J->>JB: beallitasokOsszeallitasa(frakcio, meret, aiSzam, nehezseg, sebesseg)
+    J->>JM: ujJatekInditasa(beallitasokJson)
+    JM->>T: general(meret, seed, frakcioLista)
+    T->>T: tereptipusokElosztasaSzabalyokkal()
+    T->>T: nyersanyagokEsSpecialisElemekElhelyezese()
+    T-->>JM: generaltTerkep
+    JM-->>J: Kezdő játékállapot JSON (kirajzolás Canvas-ra)
+
+    Note over J,M: Játékállapot elmentése
+    J->>JM: mentesKerese(mentesNev)
+    JM->>JM: harciAllapotEllenorzese()
+    alt Harc van folyamatban
+        JM-->>J: Mentés megtagadva (harc közben nem engedélyezett)
+    else Biztonságos állapot
+        JM->>M: letrehoz(jatekosId, mentesNev, allapotJson)
+        M->>M: adatbazisbaRogzit()
+        M-->>JM: sikeresMentesId
+        JM-->>J: Mentés sikeres visszaigazolás
+    end

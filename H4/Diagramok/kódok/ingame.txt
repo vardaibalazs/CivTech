@@ -1,0 +1,21 @@
+stateDiagram-v2
+    [*] --> Beallitas : Új játék kiválasztása
+    Beallitas --> Generalas : Paraméterek elküldve
+    Generalas --> JatekosKore : Térkép kész
+    [*] --> Betoltes : Mentés kiválasztása
+    Betoltes --> JatekosKore : Állapot helyreállítva
+
+    state JatekosKore {
+        [*] --> BiztonsagosAllapot
+        BiztonsagosAllapot --> HarcFolyamatban : Támadás kezdeményezése
+        HarcFolyamatban --> BiztonsagosAllapot : Harc lezárult
+        BiztonsagosAllapot --> MentesAlatt : Mentés indítása
+        MentesAlatt --> BiztonsagosAllapot : Mentés kész
+    }
+
+    JatekosKore --> KorvaltasEsAI : Kör befejezése
+    KorvaltasEsAI --> JatekosKore : Nincs győztes (új kör)
+    KorvaltasEsAI --> Befejezett : Győzelmi feltétel teljesült
+    JatekosKore --> Megszakitva : Kilépés a főmenübe
+    Befejezett --> [*]
+    Megszakitva --> [*]

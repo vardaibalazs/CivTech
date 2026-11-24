@@ -1,0 +1,11 @@
+stateDiagram-v2
+    [*] --> Letrehozva : Játékos elküldi a csereajánlatot
+    Letrehozva --> ErtekelesAlatt : AI hajlandóság számítása
+    ErtekelesAlatt --> Elfogadva : AI-nak szüksége van az árura és jó a viszony
+    ErtekelesAlatt --> Ellenajanlat : AI extra Nemesfémet kér
+    ErtekelesAlatt --> Elutasitva : AI nem fogadja el
+    Ellenajanlat --> Elfogadva : Játékos elfogadja a plusz Nemesfémet
+    Ellenajanlat --> Elutasitva : Játékos visszautasítja
+    Elfogadva --> Teljesitve : Nyersanyagok levonása és jóváírása
+    Teljesitve --> [*]
+    Elutasitva --> [*]

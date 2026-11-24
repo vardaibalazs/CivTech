@@ -1,0 +1,10 @@
+stateDiagram-v2
+    [*] --> Aktiv : Sikeres regisztráció
+    Aktiv --> IdeiglenesenZarolt : Túl sok hibás bejelentkezés (Brute-force)
+    IdeiglenesenZarolt --> Aktiv : Zárolási idő lejárt
+    Aktiv --> Inaktiv : Admin inaktiválja a fiókot
+    IdeiglenesenZarolt --> Inaktiv : Admin inaktiválja a fiókot
+    Inaktiv --> Aktiv : Admin újraaktiválja a fiókot
+    Aktiv --> Torolt : Admin véglegesen törli (mentésekkel együtt)
+    Inaktiv --> Torolt : Admin véglegesen törli (mentésekkel együtt)
+    Torolt --> [*]

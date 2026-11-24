@@ -1,0 +1,82 @@
+classDiagram
+    class Felhasznalo {
+        <<abstract>>
+        #int azonosito
+        #string felhasznalonev
+        #string email
+        #string jelszoHash
+        #string allapot
+        #int sikertelenKiserletek
+        #datetime zarolasVege
+        #datetime letrehozasIdeje
+        +jelszoEllenorzes(jelszo: string) bool
+        +jelszoFrissites(ujJelszoHash: string) void
+        +bruteForceEllenorzes() bool
+        +sikertelenKiserletNovelese() void
+        +sikertelenKiserletekNullazasa() void
+    }
+
+    class Jatekos {
+        -int lejatszottMeccsek
+        -int megnyertMeccsek
+        -string feluletBeallitasokJson
+        +profilLekerese() string
+        +mentesekListazasa() List~Mentes~
+        +statisztikaFrissites(nyert: bool) void
+    }
+
+    class Admin {
+        -int adminSzint
+        +balanceModositas(kulcs: string, ujErtek: float) bool
+        +mentesTorlese(mentesId: int) bool
+        +fiokInaktivalasa(felhasznaloId: int, indok: string) bool
+        +fiokUjraaktivalasa(felhasznaloId: int) bool
+        +fiokTorlese(felhasznaloId: int) bool
+        +jelszoResetKuldese(felhasznaloId: int) bool
+    }
+
+    class MunkamenetToken {
+        -string tokenErtek
+        -int felhasznaloId
+        -datetime kiadasIdeje
+        -datetime lejaratIdeje
+        -bool ervenyes
+        +ervenyesE() bool
+        +ervenytelenit() void
+    }
+
+    class JelszoVisszaallitoKerelem {
+        -string resetToken
+        -int felhasznaloId
+        -datetime lejaratIdeje
+        -bool felhasznalt
+        +tokenEllenorzes() bool
+        +felhasznaltnakJelol() void
+    }
+
+    class NaploBejegyzes {
+        -int bejegyzesId
+        -int adminId
+        -datetime idopont
+        -string muveletTipus
+        -string reszletek
+        +rogzit() void
+    }
+
+    class BalanceKonfiguracio {
+        -string parameterKulcs
+        -string kategoria
+        -float ertek
+        -float minErtek
+        -float maxErtek
+        -datetime modositva
+        +ertekValidalasa(ujErtek: float) bool
+        +ertekFrissitese(ujErtek: float) void
+    }
+
+    Felhasznalo <|-- Jatekos
+    Felhasznalo <|-- Admin
+    Felhasznalo "1" *-- "0..*" MunkamenetToken : birtokol
+    Felhasznalo "1" *-- "0..*" JelszoVisszaallitoKerelem : igényel
+    Admin "1" --> "0..*" NaploBejegyzes : létrehoz
+    Admin "1" --> "0..*" BalanceKonfiguracio : módosít

@@ -1,0 +1,11 @@
+flowchart TD
+    S(["Pályagenerálás indítása (Méret: Kicsi 10x30 / Közepes 15x50 / Nagy 20x80)"]) --> Grid["Üres cellarács létrehozása (80x80 px / cella)"]
+    Grid --> Polus["Jég (~10%) elhelyezése az északi és déli pólus-sorokban"]
+    Polus --> Alap["További tereptípusok elosztása arányok szerint: Víz ~25%, Mező ~20%, Erdő ~15%, Dzsungel ~10%, Hegy ~10%, Sivatag ~5%, Tundra ~5%"]
+    Alap --> Szabaly{"Szomszédsági szabályok teljesülnek? (Erdő/Dzsungel != Jég/Sivatag; Sivatag != Jég/Tundra)"}
+    Szabaly -->|"Nem"| Jav["Ütköző cella újrasorsolása"]
+    Jav --> Szabaly
+    Szabaly -->|"Igen"| Nyers["Nyersanyagok elhelyezése (Fa, Kő, Vas, Nemesfém, Állatok)"]
+    Nyers --> Spec["Speciális elemek elhelyezése (Oázis sivatagban, Obeliszk, Vízesés, Édenkert)"]
+    Spec --> StartPoz["Frakciók kezdőpozícióinak és kezdő egységeinek elhelyezése saját biom közelében"]
+    StartPoz --> Veg(["Kész Terkep objektum visszaadása"])

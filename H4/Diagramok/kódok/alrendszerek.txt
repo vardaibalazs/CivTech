@@ -1,0 +1,31 @@
+flowchart TB
+    subgraph AR1["1. Alrendszer: Felhasználókezelés és Adminisztráció"]
+        A1[Felhasznalo / Jatekos / Admin]
+        A2[MunkamenetToken / JelszoVisszaallitoKerelem]
+        A3[NaploBejegyzes / BalanceKonfiguracio]
+    end
+
+    subgraph AR2["2. Alrendszer: Játékmenet, Térkép és Mentés"]
+        B1[JatekMunkamenet / JatekBeallitasok]
+        B2[Mentes]
+        B3[Terkep / Cella / NyersanyagLelohely / SpecialisElem]
+    end
+
+    subgraph AR3["3. Alrendszer: Gazdaság, Városok, Épületek és Kereskedelem"]
+        C1[Frakcio / NyersanyagKeszlet]
+        C2[Varos / Epulet hierarchia]
+        C3[KereskedelmiAjanlat]
+    end
+
+    subgraph AR4["4. Alrendszer: Katonaság, Technológia, Körkezelés és AI"]
+        D1[Egyseg hierarchia / HarcKezelo]
+        D2[TechnologiaiFa / Technologia]
+        D3[Korkezelo / AIVezerlo / GyozelemEllenorzo]
+    end
+
+    AR1 -->|"hitelesítés, balance, mentéskezelés"| AR2
+    AR2 -->|"pályaállapot, frakciók, cellák"| AR3
+    AR2 -->|"aktív munkamenet, térkép"| AR4
+    AR3 <-->|"költségek, toborzás, bónuszok"| AR4
+    AR1 -->|"játékegyensúly értékek"| AR3
+    AR1 -->|"egység/tech értékek, célérték"| AR4

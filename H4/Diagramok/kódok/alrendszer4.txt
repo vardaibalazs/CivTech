@@ -1,0 +1,109 @@
+classDiagram
+    class Egyseg {
+        <<abstract>>
+        #int egysegId
+        #int frakcioId
+        #string nev
+        #int eletero
+        #int maxEletero
+        #int minSebzes
+        #int maxSebzes
+        #int vedelmiEro
+        #int mozgasiPont
+        #int aktualisMozgasiPont
+        #int pozicioX
+        #int pozicioY
+        +mozgat(celX: int, celY: int, terkep: Terkep) bool
+        +sebzesElszenvedese(sebz: int) void
+        +mozgaspontVisszaallitas() void
+        +elE() bool
+    }
+
+    class KozelharciEgyseg {
+        -string kategoria
+        +kozelharciTamadas(celpont: Egyseg) int
+    }
+
+    class TavolsagiEgyseg {
+        -int lotavolsag
+        +celpontokLekerese(terkep: Terkep) List~Egyseg~
+        +tavolsagiTamadas(celpont: Egyseg) int
+    }
+
+    class Telepes {
+        +varosAlapitasa(nev: string, cella: Cella) Varos
+    }
+
+    class ElitEgyseg {
+        -string frakcioTipus
+        -string specialisKepesseg
+        -bool elsoTamadasVegrehajtva
+        +specialisBonuszSzamitasa(terep: string) float
+    }
+
+    class HarcKezelo {
+        +tamadasVegrehajtasa(tamado: Egyseg, vedekezo: Egyseg, terep: string) string
+        +sebzesSzamitasa(tamado: Egyseg, vedekezo: Egyseg, terepBonusz: float, techBonusz: float) int
+        +varosOstrom(tamado: Egyseg, varos: Varos) bool
+    }
+
+    class TechnologiaiFa {
+        -string aktualisKorszak
+        -int aktualisKutatasId
+        -int hatralevoKorok
+        +kutathatoTechnologiak() List~Technologia~
+        +kutatasInditasa(techId: int, keszlet: NyersanyagKeszlet) bool
+        +korVegiKutatasHaladas() void
+        +korszakEllenorzes() void
+    }
+
+    class Technologia {
+        -int techId
+        -string nev
+        -string korszak
+        -int tudomanyosKoltseg
+        -int nyersanyagKoltseg
+        -int kutatasiIdoKorben
+        -string allapot
+        -string feloldottHatas
+        +elofeltetelekTeljesulnekE(kifejlesztettIdk: List~int~) bool
+        +felold() void
+    }
+
+    class Korkezelo {
+        -int aktualisKor
+        +korBefejezese(munkamenet: JatekMunkamenet) bool
+        +nemLepettEgysegekEllenorzese(frakcioId: int) bool
+        +ujKorElokeszitese(munkamenet: JatekMunkamenet) void
+    }
+
+    class AIVezerlo {
+        -string nehezsegiSzint
+        -float agresszivitasSuly
+        -float gazdasagiSuly
+        -float kutatasiSuly
+        +lepesekKiszamitasaEsVegrehajtasa(aiFrakcio: Frakcio, terkep: Terkep) void
+        +lathatoCellakSzurese(aiFrakcio: Frakcio, terkep: Terkep) List~Cella~
+        +kereskedelmiHajlandosagSzamitasa(ajanlat: KereskedelmiAjanlat) float
+    }
+
+    class GyozelemEllenorzo {
+        -int nemesfemCelertek
+        +gyozelmiFeltetelekEllenorzese(munkamenet: JatekMunkamenet) string
+        +katonaiGyozelemErtekelese(frakciok: List~Frakcio~) int
+        +gazdasagiGyozelemErtekelese(frakciok: List~Frakcio~) int
+        +technologiaiGyozelemErtekelese(frakciok: List~Frakcio~) int
+    }
+
+    Egyseg <|-- KozelharciEgyseg
+    Egyseg <|-- TavolsagiEgyseg
+    Egyseg <|-- Telepes
+    Egyseg <|-- ElitEgyseg
+
+    HarcKezelo ..> Egyseg : kiértékel
+    TechnologiaiFa "1" *-- "1..*" Technologia : tartalmaz
+    Technologia "0..*" --> "0..*" Technologia : előfeltétele
+    Korkezelo "1" --> "1" AIVezerlo : meghív
+    Korkezelo "1" --> "1" GyozelemEllenorzo : meghív
+    AIVezerlo ..> Egyseg : vezérel
+    AIVezerlo ..> TechnologiaiFa : kutat

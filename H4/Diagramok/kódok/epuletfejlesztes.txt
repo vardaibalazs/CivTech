@@ -1,0 +1,35 @@
+sequenceDiagram
+    actor J as Játékos
+    participant V as Varos
+    participant E as Epulet
+    participant NK as NyersanyagKeszlet
+    participant KA as KereskedelmiAjanlat
+    participant AI as AIVezerlo
+
+    Note over J,NK: Épület fejlesztése (1..10 szint, 1.5x szorzó)
+    J->>V: epuletFejlesztese(epuletId)
+    V->>E: kovetkezoSzintKoltsege()
+    E-->>V: szuksegesKoltseg
+    V->>NK: elegendoE(szuksegesKoltseg)
+    alt Nincs elég nyersanyag
+        NK-->>V: false
+        V-->>J: Hibaüzenet (piros kijelzés, tranzakció blokkolva)
+    else Van elég nyersanyag
+        V->>NK: levonas(szuksegesKoltseg)
+        V->>E: szintNoveles()
+        E-->>V: ujSzint + ujTermeles / ujBefolyasiOvezet
+        V-->>J: Sikeres fejlesztés visszaigazolása
+    end
+
+    Note over J,AI: Kereskedelmi csereajánlat AI-val
+    J->>V: kereskedelmiFeluletEllenorzes()
+    V-->>J: Piac és Városháza megvan (engedélyezve)
+    J->>KA: ajanlatKuldese(felajanlott, kert, nemesfemOsszeg)
+    KA->>AI: kereskedelmiHajlandosagSzamitasa(ajanlat)
+    alt AI elfogadja
+        KA->>NK: levonas(felajanlott)
+        KA->>NK: jovairas(kert)
+        KA-->>J: Üzlet megkötve, készletek frissítve
+    else AI elutasítja vagy extra Nemesfémet kér
+        KA-->>J: Elutasítás / Ellenajánlat megjelenítése
+    end

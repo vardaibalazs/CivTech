@@ -1,0 +1,23 @@
+stateDiagram-v2
+    state "Egység életciklusa" as EgysegAllapot {
+        [*] --> Keszenletben : Toborzás kész
+        Keszenletben --> Mozgott : Mozgáspont felhasználása
+        Keszenletben --> Harcolt : Támadás végrehajtása
+        Mozgott --> Harcolt : Támadás mozgás után
+        Mozgott --> Kimerult : Mozgáspont = 0
+        Harcolt --> Kimerult : Körbeli akció elfogyott
+        Kimerult --> Keszenletben : Új kör indul (MP visszaáll)
+        Keszenletben --> Elpusztult : HP <= 0
+        Mozgott --> Elpusztult : HP <= 0
+        Harcolt --> Elpusztult : HP <= 0
+        Kimerult --> Elpusztult : HP <= 0
+        Elpusztult --> [*]
+    }
+
+    state "Technológia állapota" as TechAllapot {
+        [*] --> Zarolt : Játék indulása
+        Zarolt --> Kutathato : Előfeltétel technológiák készek
+        Kutathato --> KutatasAlatt : Költség levonva, kutatás indítva
+        KutatasAlatt --> Kifejlesztve : Szükséges körszám letelt
+        Kifejlesztve --> [*]
+    }

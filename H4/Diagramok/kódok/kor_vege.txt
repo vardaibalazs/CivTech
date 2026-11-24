@@ -1,0 +1,31 @@
+sequenceDiagram
+    actor J as Játékos
+    participant K as Korkezelo
+    participant F as Frakcio
+    participant AI as AIVezerlo
+    participant G as GyozelemEllenorzo
+
+    J->>K: korBefejezese(munkamenetId)
+    opt Van még nem lépett egység
+        K-->>J: Megerősítés kérése
+        J-->>K: Megerősítve
+    end
+    Note over K,G: Tranzakció kezdete (hiba esetén teljes visszagörgetés)
+    K->>F: korVegiTermelesBegyujtese()
+    loop Minden aktív AI ellenfélre
+        K->>AI: lepesekKiszamitasaEsVegrehajtasa(aiFrakcio, terkep)
+        AI->>AI: fogOfWarSzuresEsPrioritasok()
+        AI->>F: epites / toborzas / mozgas / tamadas
+    end
+    K->>G: gyozelmiFeltetelekEllenorzese(munkamenet)
+    G->>G: 1. katonaiGyozelemErtekelese()
+    G->>G: 2. gazdasagiGyozelemErtekelese()
+    G->>G: 3. technologiaiGyozelemErtekelese()
+    alt Van győztes
+        G-->>K: Győztes + győzelem típusa
+        K-->>J: Eredményképernyő megjelenítése (Játék vége)
+    else Nincs győztes
+        G-->>K: Nincs győztes
+        K->>K: korSzamNovelesEsMozgaspontVisszaallitas()
+        K-->>J: Frissített térkép + új kör indítása
+    end

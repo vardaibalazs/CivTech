@@ -1,0 +1,25 @@
+flowchart TD
+    S(["Gazdasági művelet: Építés / Fejlesztés / Kereskedelem"]) --> Tip{"Művelet?"}
+    Tip -->|"Építés"| Biom{"Frakció-specifikus épület saját biomon?"}
+    Biom -->|"Igen"| Lvl2["Kezdőszint = 2"]
+    Biom -->|"Nem"| Lvl1["Kezdőszint = 1"]
+    Lvl2 --> Kolt["Költség ellenőrzése (NyersanyagKeszlet)"]
+    Lvl1 --> Kolt
+
+    Tip -->|"Fejlesztés"| Max{"Aktuális szint < 10?"}
+    Max -->|"Nem"| StopMax["Max szint elérve (10)"]
+    Max -->|"Igen"| Szorzo["Költség = AlapKöltség * (1.5 ^ aktuálisSzint)"]
+    Szorzo --> Kolt
+
+    Kolt --> Van{"Van elég nyersanyag?"}
+    Van -->|"Nem"| Hiba["Hibaüzenet és művelet megszakítása"]
+    Van -->|"Igen"| Levon["Nyersanyag-költség levonása"]
+    Levon --> Veg(["Épület létrehozva / szint növelve"])
+
+    Tip -->|"Kereskedelem"| Felt{"Van Piac és Városháza?"}
+    Felt -->|"Nem"| HibaK["Kereskedelmi ablak nem nyitható meg"]
+    Felt -->|"Igen"| AIVal["AI elemzi: saját nyersanyaghiány + diplomáciai viszony"]
+    AIVal --> Dont{"Hajlandóság >= küszöb?"}
+    Dont -->|"Igen"| Csere["Nemesfém / nyersanyag levonása és jóváírása"]
+    Dont -->|"Részben"| Extra["Extra Nemesfém kérése"]
+    Dont -->|"Nem"| Elut["Ajánlat elutasítása"]

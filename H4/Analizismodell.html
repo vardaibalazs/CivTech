@@ -2,18 +2,17 @@
 <html lang="hu">
 <head>
     <meta charset="UTF-8">
-        <style>
+    <title>Foundation - Analízis modell (H4)</title>
+    <style>
     
     @page {
         size: A4 portrait;
         margin: 2.5cm;
     }
     
-    
     html {
         background-color: #e0e0e0;
     }
-    
 
     body {
         max-width: 21cm; 
@@ -25,7 +24,6 @@
         box-sizing: border-box;
     }
     
-    
     p { margin-bottom: 0; margin-top: 0.5em; line-height: 1.5; }
     .left { text-align: left; }
     .center { text-align: center; }
@@ -35,7 +33,6 @@
     .members { font-size: 16pt; }
     .spacer { height: 1.5cm; }
     
-   
     table {
         width: 100%;
         border-collapse: collapse;
@@ -56,18 +53,41 @@
     h4 { margin-top: 1.2em; }
     ul { margin-top: 0.5em; margin-bottom: 0.5em; }
     li { margin-bottom: 0.3em; line-height: 1.4; }
+
+    .diagram-container {
+        margin: 15px 0;
+        padding: 10px 12px;
+        background-color: #f7f7f7;
+        border: 1px solid #cccccc;
+    }
+    .diagram-title {
+        margin-top: 0;
+        margin-bottom: 8px;
+        text-align: left;
+    }
+    .toc p {
+        margin-top: 0.25em;
+        line-height: 1.35;
+    }
+    .toc-sub {
+        margin-left: 1.5em;
+    }
+    .toc-sub2 {
+        margin-left: 3em;
+    }
     </style>
 </head>
 
 <body>
 
 <p class="left large">Csoport neve: CivTech</p>
-<p class="left large">Feladat sorszáma: H2</p>
+<p class="left large">Feladat sorszáma: H4</p>
 <p class="left large">Feladat címe: Foundation</p>
 
 <div class="spacer"></div>
 
 <p class="center title"><b>Foundation</b></p>
+<p class="center members">Analízis modell (v1.0)</p>
 
 <div class="spacer"></div>
 
@@ -102,63 +122,530 @@
   </tr>
 </table>
 
-    <br>
-    <p class="right">2026.11.18</p>
+<br>
+<p class="right">2026.11.24</p>
 
 <h2>Tartalomjegyzék</h2>
-
+<div class="toc">
 <p><a href="#bevezetes">1. Bevezetés</a></p>
-<p><a href="#kezdeti osztalydiagram">2. Kezdeti osztálydiagram</a></p>
-<p><a href="#osztalydiagram">2.1 Osztálydiagram</a></p>
-<p><a href="#osztalyok">2.2 Osztályok felsorolása</a></p>
-<p><a href="#alrendszerek">2.3. Alrendszerek</a></p>
-<p><a href="#az első alrendszer modellje">3. Az első alrendszer modellje</a></p>
-<p><a href="#statikus modell">3.1 Statikus modell</a></p>
-<p><a href="#kapcsolatok">3.1.1 Kapcsolatok pontosítása</a></p>
-<p><a href="#attributumok">3.1.2 Attribútumok azonosítása</a></p>
-<p><a href="#bazisosztalyok">3.1.3 Bázisosztályok keresése</a></p>
-<p><a href="#dinamikus modell">3.2. Dinamikus modell</a></p>
-<p><a href="#funkcionalis modell">3.3. Funkcionális modell</a></p>
-<p><a href="#operacios modell">3.4. Operációk azonosítása</a></p>
-<p><a href="#analizismodelldiagram">3.5 Az analízis modell osztálydiagramja.</a></p>
-<p><a href="#analizismodell1">3.6. Az analízis modell osztályainak listája.</a></p>
-<p><a href="#analizismodell2">3.6.1 Első osztály neve</a></p>
-<p><a href="#analizismodell3">3.6.2. Második osztály neve.</a></p>
+<p><a href="#kezdeti-osztalydiagram">2. Kezdeti osztálydiagram</a></p>
+<p class="toc-sub"><a href="#osztalydiagram">2.1 Osztálydiagram</a></p>
+<p class="toc-sub"><a href="#osztalyok">2.2 Osztályok felsorolása</a></p>
+<p class="toc-sub"><a href="#alrendszerek">2.3 Alrendszerek</a></p>
 
+<p><a href="#ar1">3. Első alrendszer modellje: Felhasználókezelés és Adminisztráció</a></p>
+<p class="toc-sub"><a href="#ar1-statikus">3.1 Statikus modell</a></p>
+<p class="toc-sub2"><a href="#ar1-kapcsolatok">3.1.1 Kapcsolatok pontosítása</a></p>
+<p class="toc-sub2"><a href="#ar1-attributumok">3.1.2 Attribútumok azonosítása</a></p>
+<p class="toc-sub2"><a href="#ar1-bazisosztalyok">3.1.3 Bázisosztályok keresése</a></p>
+<p class="toc-sub"><a href="#ar1-dinamikus">3.2 Dinamikus modell</a></p>
+<p class="toc-sub"><a href="#ar1-funkcionalis">3.3 Funkcionális modell</a></p>
+<p class="toc-sub"><a href="#ar1-operaciok">3.4 Operációk azonosítása</a></p>
+<p class="toc-sub"><a href="#ar1-diagram">3.5 Az analízis modell osztálydiagramja</a></p>
+<p class="toc-sub"><a href="#ar1-lista">3.6 Az analízis modell osztályainak listája</a></p>
+
+<p><a href="#ar2">4. Második alrendszer modellje: Játékmenet, Térkép és Mentés</a></p>
+<p class="toc-sub"><a href="#ar2-statikus">4.1 Statikus modell</a></p>
+<p class="toc-sub2"><a href="#ar2-kapcsolatok">4.1.1 Kapcsolatok pontosítása</a></p>
+<p class="toc-sub2"><a href="#ar2-attributumok">4.1.2 Attribútumok azonosítása</a></p>
+<p class="toc-sub2"><a href="#ar2-bazisosztalyok">4.1.3 Bázisosztályok keresése</a></p>
+<p class="toc-sub"><a href="#ar2-dinamikus">4.2 Dinamikus modell</a></p>
+<p class="toc-sub"><a href="#ar2-funkcionalis">4.3 Funkcionális modell</a></p>
+<p class="toc-sub"><a href="#ar2-operaciok">4.4 Operációk azonosítása</a></p>
+<p class="toc-sub"><a href="#ar2-diagram">4.5 Az analízis modell osztálydiagramja</a></p>
+<p class="toc-sub"><a href="#ar2-lista">4.6 Az analízis modell osztályainak listája</a></p>
+
+<p><a href="#ar3">5. Harmadik alrendszer modellje: Gazdaság, Városok, Épületek és Kereskedelem</a></p>
+<p class="toc-sub"><a href="#ar3-statikus">5.1 Statikus modell</a></p>
+<p class="toc-sub2"><a href="#ar3-kapcsolatok">5.1.1 Kapcsolatok pontosítása</a></p>
+<p class="toc-sub2"><a href="#ar3-attributumok">5.1.2 Attribútumok azonosítása</a></p>
+<p class="toc-sub2"><a href="#ar3-bazisosztalyok">5.1.3 Bázisosztályok keresése</a></p>
+<p class="toc-sub"><a href="#ar3-dinamikus">5.2 Dinamikus modell</a></p>
+<p class="toc-sub"><a href="#ar3-funkcionalis">5.3 Funkcionális modell</a></p>
+<p class="toc-sub"><a href="#ar3-operaciok">5.4 Operációk azonosítása</a></p>
+<p class="toc-sub"><a href="#ar3-diagram">5.5 Az analízis modell osztálydiagramja</a></p>
+<p class="toc-sub"><a href="#ar3-lista">5.6 Az analízis modell osztályainak listája</a></p>
+
+<p><a href="#ar4">6. Negyedik alrendszer modellje: Katonaság, Technológia, Körkezelés és AI</a></p>
+<p class="toc-sub"><a href="#ar4-statikus">6.1 Statikus modell</a></p>
+<p class="toc-sub2"><a href="#ar4-kapcsolatok">6.1.1 Kapcsolatok pontosítása</a></p>
+<p class="toc-sub2"><a href="#ar4-attributumok">6.1.2 Attribútumok azonosítása</a></p>
+<p class="toc-sub2"><a href="#ar4-bazisosztalyok">6.1.3 Bázisosztályok keresése</a></p>
+<p class="toc-sub"><a href="#ar4-dinamikus">6.2 Dinamikus modell</a></p>
+<p class="toc-sub"><a href="#ar4-funkcionalis">6.3 Funkcionális modell</a></p>
+<p class="toc-sub"><a href="#ar4-operaciok">6.4 Operációk azonosítása</a></p>
+<p class="toc-sub"><a href="#ar4-diagram">6.5 Az analízis modell osztálydiagramja</a></p>
+<p class="toc-sub"><a href="#ar4-lista">6.6 Az analízis modell osztályainak listája</a></p>
+</div>
+
+<!-- ========================================================= -->
+<!-- 1. BEVEZETÉS -->
+<!-- ========================================================= -->
 <h1 id="bevezetes" style="text-align: justify;">1. Bevezetés</h1>
+<p style="text-align: justify;">Ez a dokumentum a Foundation nevű, böngészőből futtatható 2D-s, körökre osztott stratégiai játék objektumorientált analízis modelljét tartalmazza (H4 részhatáridő). A modell a korábbi projektfázisok eredményeire – a Projekt tervre (H1), a Vízió dokumentumra (H2), valamint a Szoftverkövetelmény-specifikációra (H3) és az abban szereplő részletes Use-case diagramra – épül.</p>
+<p style="text-align: justify;">Az analízis célja, hogy a természetes nyelven megfogalmazott követelményekből, szereplőkből és használati esetekből egy egységes, implementációtól független objektumorientált rendszertervet hozzunk létre. A dokumentum először a teljes rendszer elemzési szintű, kezdeti osztálydiagramját és alrendszerekre bontását mutatja be (amely az 1.0-ás verzió alapja a gyakorlatvezetővel történő egyeztetéshez), majd mind a négy funkcionális alrendszerre külön-külön kidolgozza a statikus, a dinamikus és a funkcionális modellt, végül az operációkkal kiegészített végleges analízis osztálydiagramot és a részletes osztálylistát. A dokumentumban található diagramok Mermaid formátumban készültek, így közvetlenül beilleszthetők és exportálhatók.</p>
 
-<h1 id="kezdeti osztalydiagram" style="text-align: justify;">2. Kezdeti osztálydiagram</h1>
+<!-- ========================================================= -->
+<!-- 2. KEZDETI OSZTÁLYDIAGRAM -->
+<!-- ========================================================= -->
+<h1 id="kezdeti-osztalydiagram" style="text-align: justify;">2. Kezdeti osztálydiagram</h1>
+<p style="text-align: justify;">A kezdeti (elemzési szintű) osztálydiagramot az SRS-ben szereplő use-case leírások és a funkcionális követelmények főneveinek, illetve felelősségeinek elemzése alapján állítottuk össze. Ezen a szinten még szándékosan eltekintünk a pontos attribútumoktól és metódusoktól, a fókusz a főbb fogalmi osztályokon és a köztük fennálló alapvető asszociációkon van.</p>
 
-<h1 id="osztalydiagram" style="text-align: justify;">2.1 Osztálydiagram</h1>
+<h2 id="osztalydiagram" style="text-align: justify;">2.1 Osztálydiagram</h2>
+<p style="text-align: justify;">Az alábbi elemzési szintű osztálydiagram a Foundation teljes rendszerét fogja át a felhasználókezeléstől a pályageneráláson és gazdaságon át a harcrendszerig és az AI körkezeléséig.</p>
 
-<h1 id="osztalyok" style="text-align: justify;">2.2 Osztályok felsorolása</h1>
+<div class="diagram-container">
+    <p class="diagram-title"><b>2.1. ábra – Kezdeti elemzési szintű osztálydiagram:</b></p>
+    <img src = "Diagramok/kezdeti.png" style="max-width: 100%; height: auto; border: 1px solid #ccc; box-shadow: 2px 2px 8px rgba(0,0,0,0.1);">
+</div>
 
-<h1 id="alrendszerek" style="text-align: justify;">2.3. Alrendszerek</h1>
+<h2 id="osztalyok" style="text-align: justify;">2.2 Osztályok felsorolása</h2>
+<p style="text-align: justify;">A kezdeti osztálydiagramon azonosított jelölt osztályok rövid, egy-két mondatos definíciói az alábbiak:</p>
 
-<h1 id="az első alrendszer modellje" style="text-align: justify;">3. Az első alrendszer modellje</h1>
+<ul style="text-align: justify;">
+    <li><b>Felhasznalo:</b> A rendszerben regisztrált személyek közös absztrakt bázisosztálya, amely a hitelesítési adatokat és a fiók állapotát tárolja.</li>
+    <li><b>Jatekos:</b> A játék végfelhasználója, aki mérkőzéseket indíthat, elmentheti és visszatöltheti a saját játékállásait, valamint profilstatisztikákkal rendelkezik.</li>
+    <li><b>Admin:</b> Kiemelt jogosultságú fejlesztő vagy karbantartó, aki módosíthatja a játékegyensúly paramétereit, kezelheti a mentéseket és adminisztrálhatja a felhasználói fiókokat.</li>
+    <li><b>MunkamenetToken:</b> A sikeres bejelentkezés után kiadott ideiglenes azonosító (session token), amely a kliens és a szerver közötti hitelesített kommunikációt biztosítja.</li>
+    <li><b>NaploBejegyzes:</b> Az adminisztrátori beavatkozásokat és kritikus rendszerhibákat rögzítő audit-rekord (ki, mikor és milyen műveletet hajtott végre).</li>
+    <li><b>BalanceKonfiguracio:</b> A játék globális egyensúlyi értékeit (egységstatisztikák, épületköltségek, kutatási árak, gazdasági győzelmi célérték) tároló konfigurációs osztály.</li>
+    <li><b>JatekMunkamenet:</b> Egy aktív vagy befejezett mérkőzés központi fogalmi egysége, amely összefogja a térképet, a résztvevő frakciókat, az aktuális körszámot és a játékállapotot.</li>
+    <li><b>JatekBeallitasok:</b> Az új játék indításakor megadott paramétereket (frakció, térképméret, AI ellenfelek száma, nehézség, nyersanyag-kitermelési sebesség) összefogó objektum.</li>
+    <li><b>Mentes:</b> Egy adott játékállapot szerveroldali, JSON alapú pillanatképe, amely a MySQL adatbázisban tárolva lehetővé teszi a mérkőzés későbbi folytatását.</li>
+    <li><b>Terkep:</b> A 2D-s, 80×80 pixeles cellákból álló, földgömb-imitáló (kelet-nyugati és pólus-átfordulásos) játékteret és annak generálási szabályait kezelő osztály.</li>
+    <li><b>Cella:</b> A térkép egyetlen rácsmezője, amely meghatározza a tereptípust (pl. erdő, mező, hegy, víz) és tárolhat nyersanyag-lelőhelyet vagy speciális pálya-elemet.</li>
+    <li><b>NyersanyagLelohely:</b> A cellákon előforduló kitermelhető erőforrás (fa, kő, vas, nemesfém, állatok), amely a városok és a gazdaság alapját adja.</li>
+    <li><b>SpecialisElem:</b> Ritka pálya-objektum (oázis, obeliszk, vízesés, Édenkert), amely passzív fejlesztési/kereskedelmi bónuszt vagy egyszeri nagy jutalmat biztosít.</li>
+    <li><b>Frakcio:</b> Egy civilizációt (Szárazföldi, Sivatagi Nép vagy Dzsungel Törzsek) reprezentáló osztály, amely lehet játékos vagy AI által irányított, és egyedi biom-bónuszokkal bír.</li>
+    <li><b>Varos:</b> A frakció térképen lévő települése, amely befolyási övezettel rendelkezik, épületeket foglal magában és harc során elfoglalható.</li>
+    <li><b>Epulet:</b> A városokban felhúzható, 1–10-es szintig fejleszthető infrastruktúra (Városháza, Laktanya, Farm, Kőbánya, Fafeldolgozó, Piac és frakció-specifikus épületek) közös ősosztálya.</li>
+    <li><b>NyersanyagKeszlet:</b> Egy frakció aktuálisan rendelkezésre álló erőforrásainak (fa, kő, vas, nemesfém, élelem, tudományos pont) tárolásáért és költséglevonásáért felelős osztály.</li>
+    <li><b>KereskedelmiAjanlat:</b> A játékos és az AI frakciók közötti, Nemesfém alapú nyersanyagcsere-tranzakciót és annak státuszát leíró objektum.</li>
+    <li><b>Egyseg:</b> A térképen mozgó, harcoló vagy várost alapító alap- és elit egységek (pl. Barbár, Felderítő, Telepes, Íjász, Zsoldos, Nehéz Lovasság, Tevés Íjász, Gorilla Lovas) közös bázisosztálya.</li>
+    <li><b>HarcKezelo:</b> A két fél közötti összecsapások és városostromok kimenetelét a támadóerő, védelem, terep- és technológiai bónuszok alapján kiszámító logikai osztály.</li>
+    <li><b>TechnologiaiFa:</b> Egy frakció öt korszakon (Ókor–Technológiai kor) átívelő tudományos előrehaladását és az éppen futó kutatást nyilvántartó osztály.</li>
+    <li><b>Technologia:</b> Egy konkrét kutatható fejlesztés (pl. Agrikultúra, Hajóépítés, Lőpor, Internet), amely előfeltételekkel, költséggel és játékmeneti feloldással rendelkezik.</li>
+    <li><b>Korkezelo:</b> A körökre osztott ciklus tranzakcionális lebonyolításáért felelős vezérlőosztály, amely összehangolja a begyűjtést, az AI lépéseket és a győzelem-ellenőrzést.</li>
+    <li><b>AIVezerlo:</b> A gépi ellenfelek Fog of War-t tiszteletben tartó, súlyozott prioritásokon alapuló döntéshozatali és kereskedelmi kiértékelő modulja.</li>
+    <li><b>GyozelemEllenorzo:</b> A körök végén a három győzelmi feltételt (katonai, gazdasági, technológiai) szigorú prioritási sorrendben megvizsgáló osztály.</li>
+</ul>
 
-<h1 id="statikus modell" style="text-align: justify;">3.1 Statikus modell</h1>
+<h2 id="alrendszerek" style="text-align: justify;">2.3 Alrendszerek</h2>
+<p style="text-align: justify;">A kezdeti osztálydiagram és a négyfős fejlesztőcsapat feladatkiosztása (H1) alapján a rendszert négy, jól elkülöníthető és egymással tiszta interfészeken kommunikáló funkcionális alrendszerre bontottuk. Ez a felosztás biztosítja, hogy a 2. fejezetben rögzített 1.0-ás vázlat jóváhagyása után az alrendszerek analízise párhuzamosan, egymástól függetlenül folytatható legyen:</p>
 
-<h2 id="kapcsolatok" style="text-align: justify;">3.1.1 Kapcsolatok pontosítása</h2>
+<table>
+  <tr>
+    <th>Alrendszer</th>
+    <th>Felelősségi kör</th>
+    <th>Fő osztályok</th>
+  </tr>
+  <tr>
+    <td><b>1. Felhasználókezelés és Adminisztráció</b></td>
+    <td>Regisztráció, bejelentkezés, bcrypt hitelesítés, session tokenek, jelszó-visszaállítás, admin jogosultságok, balance és naplózás.</td>
+    <td>Felhasznalo, Jatekos, Admin, MunkamenetToken, JelszoVisszaallitoKerelem, NaploBejegyzes, BalanceKonfiguracio</td>
+  </tr>
+  <tr>
+    <td><b>2. Játékmenet, Térkép és Mentés</b></td>
+    <td>Mérkőzés létrehozása, beállítások, földgömb-jellegű pályagenerálás, 8 tereptípus, lelőhelyek, speciális elemek, szerveroldali mentés/betöltés.</td>
+    <td>JatekMunkamenet, JatekBeallitasok, Mentes, Terkep, Cella, Palyatartalom, NyersanyagLelohely, SpecialisElem</td>
+  </tr>
+  <tr>
+    <td><b>3. Gazdaság, Városok, Épületek és Kereskedelem</b></td>
+    <td>Frakciók és biom-bónuszok, városmenedzsment, 1–10-es épületfejlesztés, nyersanyagkészlet-kezelés és Nemesfém alapú AI kereskedelem.</td>
+    <td>Frakcio, NyersanyagKeszlet, Varos, Epulet (és alosztályai), KereskedelmiAjanlat</td>
+  </tr>
+  <tr>
+    <td><b>4. Katonaság, Technológia, Körkezelés és AI</b></td>
+    <td>Alap- és elit egységek mozgása/toborzása, harcrendszer, 5 korszakos technológiai fa, tranzakcionális körváltás, AI döntéshozatal, győzelem-ellenőrzés.</td>
+    <td>Egyseg (és alosztályai), HarcKezelo, TechnologiaiFa, Technologia, Korkezelo, AIVezerlo, GyozelemEllenorzo</td>
+  </tr>
+</table>
 
-<h2 id="attributumok" style="text-align: justify;">3.1.2 Attribútumok azonosítása</h2>
+<div class="diagram-container">
+    <p class="diagram-title"><b>2.2. ábra – A rendszer felosztása funkcionális alrendszerekre:</b></p>
+    <img src = "Diagramok/alrendszerek.png" style="max-width: 100%; height: auto; border: 1px solid #ccc; box-shadow: 2px 2px 8px rgba(0,0,0,0.1);">
+</div>
 
-<h2 id="bazisosztalyok" style="text-align: justify;">3.1.3 Bázisosztályok keresése</h2>
+<!-- ========================================================= -->
+<!-- 3. ELSŐ ALRENDSZER -->
+<!-- ========================================================= -->
+<h1 id="ar1" style="text-align: justify;">3. Első alrendszer modellje: Felhasználókezelés és Adminisztráció</h1>
+<p style="text-align: justify;">Ez az alrendszer fedi le az SRS 3.3.1 (Felhasználókezelés és Hitelesítés) és 3.3.8 (Adminisztrátori Funkciók) fejezeteiben leírt követelményeket, biztosítva a játékosok biztonságos azonosítását és a fejlesztői karbantartási felület hátterét.</p>
 
-<h1 id="dinamikus modell" style="text-align: justify;">3.2. Dinamikus modell</h1>
+<h2 id="ar1-statikus" style="text-align: justify;">3.1 Statikus modell</h2>
 
-<h1 id="funkcionalis modell" style="text-align: justify;">3.3. Funkcionális modell</h1>
+<h3 id="ar1-kapcsolatok" style="text-align: justify;">3.1.1 Kapcsolatok pontosítása</h3>
+<ul style="text-align: justify;">
+    <li><b>Felhasznalo – MunkamenetToken (1 : 0..*, kompozíció):</b> Egy felhasználónak egyidejűleg nulla vagy több aktív munkamenet-tokenje lehet (például ha több böngészőből lépett be). A felhasználói fiók törlésekor vagy inaktiválásakor az összes hozzá tartozó token azonnal érvénytelenítődik és megszűnik.</li>
+    <li><b>Felhasznalo – JelszoVisszaallitoKerelem (1 : 0..*, kompozíció):</b> A jelszó-visszaállítási folyamat során létrehozott, időkorlátos e-mail linkekhez tartozó kérések szorosan a felhasználói fiókhoz kötődnek.</li>
+    <li><b>Admin – NaploBejegyzes (1 : 0..*, irányított asszociáció):</b> Minden adminisztrátori beavatkozás (balance módosítás, mentés törlése, fiók inaktiválása vagy törlése) egy új audit-naplóbejegyzést hoz létre, amely hivatkozik a műveletet végző adminra.</li>
+    <li><b>Admin – BalanceKonfiguracio (1 : 0..*, asszociáció):</b> Az adminisztrátor a hitelesítés után lekérdezheti és módosíthatja a játékmechanikai paramétereket.</li>
+</ul>
 
-<h1 id="operacios modell" style="text-align: justify;">3.4. Operációk azonosítása</h1>
+<h3 id="ar1-attributumok" style="text-align: justify;">3.1.2 Attribútumok azonosítása</h3>
+<ul style="text-align: justify;">
+    <li><b>Felhasznalo:</b> <i>azonosito</i> (egyedi ID), <i>felhasznalonev</i> (egyedi név), <i>email</i> (egyedi e-mail cím), <i>jelszoHash</i> (bcrypt-tel titkosított jelszó, nyílt szöveg soha nem tárolódik), <i>allapot</i> (AKTIV, ZAROLT, INAKTIV), <i>sikertelenKiserletek</i> (brute-force számláló), <i>zarolasVege</i> (ideiglenes tiltás lejárata), <i>letrehozasIdeje</i>.</li>
+    <li><b>Jatekos:</b> <i>lejatszottMeccsek</i>, <i>megnyertMeccsek</i>, <i>feluletBeallitasokJson</i> (pl. HP csík láthatósága a térképen).</li>
+    <li><b>Admin:</b> <i>adminSzint</i> (adminisztrátori hozzáférés szintje).</li>
+    <li><b>MunkamenetToken:</b> <i>tokenErtek</i> (titkosított azonosító string), <i>felhasznaloId</i>, <i>kiadasIdeje</i>, <i>lejaratIdeje</i>, <i>ervenyes</i> (logikai jelző).</li>
+    <li><b>JelszoVisszaallitoKerelem:</b> <i>resetToken</i>, <i>felhasznaloId</i>, <i>lejaratIdeje</i>, <i>felhasznalt</i>.</li>
+    <li><b>NaploBejegyzes:</b> <i>bejegyzesId</i>, <i>adminId</i>, <i>idopont</i>, <i>muveletTipus</i>, <i>reszletek</i>.</li>
+    <li><b>BalanceKonfiguracio:</b> <i>parameterKulcs</i>, <i>kategoria</i> (egység, épület, tech, győzelem), <i>ertek</i>, <i>minErtek</i>, <i>maxErtek</i>, <i>modositva</i>.</li>
+</ul>
 
-<h1 id="analizismodelldiagram" style="text-align: justify;">3.5 Az analízis modell osztálydiagramja.</h1>
+<h3 id="ar1-bazisosztalyok" style="text-align: justify;">3.1.3 Bázisosztályok keresése</h3>
+<p style="text-align: justify;">Mind a Játékos, mind a Fejlesztő/Admin ugyanazon a hitelesítési folyamaton (bejelentkezés, bcrypt jelszó-ellenőrzés, brute-force védelem, jelszó-visszaállítás) esik át. A kódismétlés elkerülése érdekében a közös attribútumokat és hitelesítési logikát a <b>Felhasznalo</b> absztrakt bázisosztályba emeltük ki, amelyből a <b>Jatekos</b> és az <b>Admin</b> alosztályok öröklődnek. A rendszer az öröklött típus alapján dönti el a jogosultsági szintet.</p>
 
-<h1 id="analizismodell1" style="text-align: justify;">3.6. Az analízis modell osztályainak listája.</h1>
+<h2 id="ar1-dinamikus" style="text-align: justify;">3.2 Dinamikus modell</h2>
+<p style="text-align: justify;">Az alábbi szekvenciadiagramok a bejelentkezés normál és hibakezelt lefutását, valamint az adminisztrátori fiók-inaktiválás folyamatát mutatják be, az állapotdiagram pedig a felhasználói fiók életciklusát rögzíti.</p>
 
-<h2 id="analizismodell2" style="text-align: justify;">3.6.1 Első osztály neve</h2>
+<div class="diagram-container">
+    <p class="diagram-title"><b>3.1. ábra – Bejelentkezés szekvenciadiagram:</b></p>
+    <img src = "Diagramok/bejelentkezes.png" style="max-width: 100%; height: auto; border: 1px solid #ccc; box-shadow: 2px 2px 8px rgba(0,0,0,0.1);">
+</div>
+<div class="diagram-container">
+    <p class="diagram-title"><b>3.2. ábra – Felhasználói fiók inaktiválása (Admin) szekvenciadiagram:</b></p>
+    <img src = "Diagramok/inaktivalas.png" style="max-width: 100%; height: auto; border: 1px solid #ccc; box-shadow: 2px 2px 8px rgba(0,0,0,0.1);">
+</div>
+<div class="diagram-container">
+    <p class="diagram-title"><b>3.3. ábra – Felhasznalo fiók állapotdiagram:</b></p>
+    <img src = "Diagramok/fiok_allapotok.png" style="max-width: 100%; height: auto; border: 1px solid #ccc; box-shadow: 2px 2px 8px rgba(0,0,0,0.1);">
+</div>
 
-<h2 id="analizismodell3" style="text-align: justify;">3.6.2. Második osztály neve.</h2>
+<h2 id="ar1-funkcionalis" style="text-align: justify;">3.3 Funkcionális modell</h2>
+<p style="text-align: justify;">Az alrendszer két legfontosabb számítási és ellenőrzési folyamata a regisztrációs/hitelesítési validáció (ütközésvizsgálat, bcrypt hash-elés, egységes hibaüzenetek biztonsági okból) és a játékmechanikai paraméterek (balance) tartományellenőrzése. A balance módosításnál a szerver kizárólag érvényes, megengedett tartományba eső számértéket fogad el, és minden sikeres módosítás csak a következő kör számításától lép életbe.</p>
 
+<div class="diagram-container">
+    <p class="diagram-title"><b>3.4. ábra – Regisztráció és balance módosítás aktivitásdiagram:</b></p>
+    <img src = "Diagramok/keres_kezeles.png" style="max-width: 100%; height: auto; border: 1px solid #ccc; box-shadow: 2px 2px 8px rgba(0,0,0,0.1);">
+</div>
+
+<h2 id="ar1-operaciok" style="text-align: justify;">3.4 Operációk azonosítása</h2>
+<p style="text-align: justify;">A dinamikus és funkcionális modell lépései alapján az alábbi fő operációkat azonosítottuk az alrendszer osztályaihoz:</p>
+<ul style="text-align: justify;">
+    <li><b>Felhasznalo:</b> <i>jelszoEllenorzes()</i>, <i>jelszoFrissites()</i>, <i>bruteForceEllenorzes()</i>, <i>sikertelenKiserletNovelese()</i>, <i>sikertelenKiserletekNullazasa()</i>.</li>
+    <li><b>Jatekos:</b> <i>profilLekerese()</i>, <i>mentesekListazasa()</i>, <i>statisztikaFrissites()</i>.</li>
+    <li><b>Admin:</b> <i>balanceModositas()</i>, <i>mentesTorlese()</i>, <i>fiokInaktivalasa()</i>, <i>fiokUjraaktivalasa()</i>, <i>fiokTorlese()</i>, <i>jelszoResetKuldese()</i>.</li>
+    <li><b>MunkamenetToken:</b> <i>ervenyesE()</i>, <i>ervenytelenit()</i>.</li>
+    <li><b>JelszoVisszaallitoKerelem:</b> <i>tokenEllenorzes()</i>, <i>felhasznaltnakJelol()</i>.</li>
+    <li><b>NaploBejegyzes:</b> <i>rogzit()</i>.</li>
+    <li><b>BalanceKonfiguracio:</b> <i>ertekValidalasa()</i>, <i>ertekFrissitese()</i>.</li>
+</ul>
+
+<h2 id="ar1-diagram" style="text-align: justify;">3.5 Az analízis modell osztálydiagramja</h2>
+<p style="text-align: justify;">Az első alrendszer végleges, attribútumokkal, operációkkal és pontosított kapcsolatokkal ellátott analízis osztálydiagramja:</p>
+
+<div class="diagram-container">
+    <p class="diagram-title"><b>3.5. ábra – 1. alrendszer végleges analízis osztálydiagramja:</b></p>
+    <img src = "Diagramok/alrendszer1.png" style="max-width: 100%; height: auto; border: 1px solid #ccc; box-shadow: 2px 2px 8px rgba(0,0,0,0.1);">
+</div>
+
+<h2 id="ar1-lista" style="text-align: justify;">3.6 Az analízis modell osztályainak listája</h2>
+
+<h3 id="ar1-o1" style="text-align: justify;">3.6.1 Felhasznalo (absztrakt)</h3>
+<p style="text-align: justify;"><b>Felelősség:</b> A rendszerben szereplő felhasználók alapadatainak, titkosított jelszavának és fiókstátuszának kezelése, valamint a brute-force támadások elleni védelem biztosítása. <b>Kapcsolatok:</b> Ősosztálya a <i>Jatekos</i> és <i>Admin</i> osztályoknak; kompozícióval birtokolja a <i>MunkamenetToken</i> és <i>JelszoVisszaallitoKerelem</i> objektumokat. <b>Fő operációk:</b> <i>jelszoEllenorzes(jelszo)</i> a bcrypt hash összehasonlítását végzi; <i>bruteForceEllenorzes()</i> vizsgálja, hogy a fiók nincs-e ideiglenesen zárolva.</p>
+
+<h3 id="ar1-o2" style="text-align: justify;">3.6.2 Jatekos</h3>
+<p style="text-align: justify;"><b>Felelősség:</b> A böngészőből játszó végfelhasználó profiljának, statisztikáinak (lejátszott/megnyert meccsek) és UI-preferenciáinak tárolása. <b>Ősosztály:</b> <i>Felhasznalo</i>. <b>Fő operációk:</b> <i>mentesekListazasa()</i> lekéri a saját mentéseket; <i>statisztikaFrissites(nyert)</i> a mérkőzés végén frissíti az eredményeket.</p>
+
+<h3 id="ar1-o3" style="text-align: justify;">3.6.3 Admin</h3>
+<p style="text-align: justify;"><b>Felelősség:</b> A fejlesztőcsapat kiemelt jogosultságú tagjainak műveleteit végzi (balance hangolás, hibás mentések törlése, fiókok inaktiválása/törlése). Saját fiókját nem tilthatja és nem törölheti. <b>Ősosztály:</b> <i>Felhasznalo</i>. <b>Fő operációk:</b> <i>balanceModositas()</i>, <i>mentesTorlese()</i>, <i>fiokInaktivalasa()</i>, <i>fiokTorlese()</i>, <i>jelszoResetKuldese()</i> – minden hívás naplóbejegyzést generál.</p>
+
+<h3 id="ar1-o4" style="text-align: justify;">3.6.4 MunkamenetToken</h3>
+<p style="text-align: justify;"><b>Felelősség:</b> A kliensoldali hitelesített session fenntartása anélkül, hogy minden REST API kérésnél újra kellene küldeni a jelszót. <b>Fő operációk:</b> <i>ervenyesE()</i> ellenőrzi a lejáratot és az aktív státuszt; <i>ervenytelenit()</i> kijelentkezéskor vagy fiók-inaktiváláskor azonnali hatállyal lezárja a munkamenetet.</p>
+
+<h3 id="ar1-o5" style="text-align: justify;">3.6.5 JelszoVisszaallitoKerelem</h3>
+<p style="text-align: justify;"><b>Felelősség:</b> Elfelejtett jelszó vagy admin által kezdeményezett reset esetén egyszer használatos, időkorlátos visszaállító token tárolása és ellenőrzése. <b>Fő operációk:</b> <i>tokenEllenorzes()</i>, <i>felhasznaltnakJelol()</i>.</p>
+
+<h3 id="ar1-o6" style="text-align: justify;">3.6.6 NaploBejegyzes</h3>
+<p style="text-align: justify;"><b>Felelősség:</b> Az adminisztrátori módosítások, törlések és kiemelt események visszakövethető rögzítése (időpont, végrehajtó admin, művelet típusa, részletek). <b>Fő operációk:</b> <i>rogzit()</i>.</p>
+
+<h3 id="ar1-o7" style="text-align: justify;">3.6.7 BalanceKonfiguracio</h3>
+<p style="text-align: justify;"><b>Felelősség:</b> A játék paramétereinek (pl. egység HP/DMG, épületköltség, gazdasági győzelem Nemesfém célértéke) központi, validált tárolása. <b>Fő operációk:</b> <i>ertekValidalasa(ujErtek)</i> ellenőrzi a minimum-maximum korlátokat; <i>ertekFrissitese(ujErtek)</i> menti az új értéket.</p>
+
+<!-- ========================================================= -->
+<!-- 4. MÁSODIK ALRENDSZER -->
+<!-- ========================================================= -->
+<h1 id="ar2" style="text-align: justify;">4. Második alrendszer modellje: Játékmenet, Térkép és Mentés</h1>
+<p style="text-align: justify;">Ez az alrendszer az SRS 3.3.2 (Játék Munkamenet és Kezelés) és 3.3.3 (Pálya generálása, pálya elemek) pontjait modellezi. Ide tartozik a mérkőzés konfigurálása, a földgömb-szimulációjú 2D térkép felépítése, a tereptípusok eloszlása, valamint a szerveroldali mentési és betöltési mechanizmus.</p>
+
+<h2 id="ar2-statikus" style="text-align: justify;">4.1 Statikus modell</h2>
+
+<h3 id="ar2-kapcsolatok" style="text-align: justify;">4.1.1 Kapcsolatok pontosítása</h3>
+<ul style="text-align: justify;">
+    <li><b>JatekMunkamenet – JatekBeallitasok (1 : 1, kompozíció):</b> Minden mérkőzés pontosan egy beállítás-konfigurációval indul el, amely meghatározza a szabályrendszert és a pálya paramétereit.</li>
+    <li><b>JatekMunkamenet – Terkep (1 : 1, kompozíció):</b> Egy mérkőzéshez egyetlen generált 2D térkép tartozik, amely a munkamenettel együtt jön létre.</li>
+    <li><b>JatekMunkamenet – Mentes (1 : 0..*, irányított asszociáció):</b> Egy folyamatban lévő mérkőzésről a játékos tetszőleges számú mentést készíthet biztonságos állapotban, amelyek később visszatölthetők.</li>
+    <li><b>Terkep – Cella (1 : 300..1600, kompozíció):</b> A térkép méretétől függően pontosan 300 (10×30 kicsi), 750 (15×50 közepes) vagy 1600 (20×80 nagy) cellából épül fel. A cellák a térkép nélkül nem léteznek.</li>
+    <li><b>Cella – NyersanyagLelohely / SpecialisElem (1 : 0..1, aggregáció):</b> Egy cellán legfeljebb egy nyersanyag-lelőhely (pl. fa, kő, vas, nemesfém, állatok) és/vagy egy speciális elem (oázis, obeliszk, vízesés, Édenkert) helyezkedhet el.</li>
+</ul>
+
+<h3 id="ar2-attributumok" style="text-align: justify;">4.1.2 Attribútumok azonosítása</h3>
+<ul style="text-align: justify;">
+    <li><b>JatekMunkamenet:</b> <i>munkamenetId</i>, <i>jatekosId</i>, <i>aktualisKor</i>, <i>allapot</i>, <i>harcFolyamatban</i> (mentés tiltásához), <i>gyoztesTipus</i>.</li>
+    <li><b>JatekBeallitasok:</b> <i>jatekosFrakcioTipus</i> (Szárazföldi / Sivatagi / Dzsungel), <i>terkepMeret</i> (KICSI / KOZEPES / NAGY), <i>aiEllenfelekSzama</i>, <i>nehezsegiSzint</i>, <i>nyersanyagSebessegSzorzo</i>, <i>generalasiSeed</i>.</li>
+    <li><b>Mentes:</b> <i>mentesId</i>, <i>jatekosId</i>, <i>mentesNev</i>, <i>mentesDatuma</i>, <i>meretBajtban</i>, <i>jatekAllapotJson</i>, <i>serult</i>.</li>
+    <li><b>Terkep:</b> <i>szelesseg</i> (30 / 50 / 80), <i>magassag</i> (10 / 15 / 20), <i>cellaMeretPx</i> (80), <i>seed</i>.</li>
+    <li><b>Cella:</b> <i>x</i>, <i>y</i>, <i>tereptipus</i> (ERDO, MEZO, SIVATAG, VIZ, DZSUNGEL, JEG, TUNDRA, HEGY), <i>jarhato</i> (pl. Hegy nem járható), <i>viziCella</i>, <i>birtokoloFrakcioId</i>.</li>
+    <li><b>NyersanyagLelohely:</b> <i>nyersanyagTipus</i> (FA, KO, VAS, NEMESFEM, ALLATOK), <i>alapHozam</i>, <i>kesobbFelfedezheto</i> (pl. Vas a játék későbbi szakaszában).</li>
+    <li><b>SpecialisElem:</b> <i>elemTipus</i> (OAZIS, OBELISZK, VIZESES, EDENKERT), <i>passzivBonusz</i>, <i>egyszeriJutalom</i>.</li>
+</ul>
+
+<h3 id="ar2-bazisosztalyok" style="text-align: justify;">4.1.3 Bázisosztályok keresése</h3>
+<p style="text-align: justify;">A térkép celláin elhelyezhető erőforrások és ritka objektumok (nyersanyag-lelőhelyek és speciális elemek) egyaránt rendelkeznek azonosítóval, névvel, kitermeltségi állapottal és bónusz-leírással. Ezek közös őseként bevezettük a <b>Palyatartalom</b> absztrakt bázisosztályt, amelyből a <b>NyersanyagLelohely</b> és a <b>SpecialisElem</b> osztályok öröklődnek.</p>
+
+<h2 id="ar2-dinamikus" style="text-align: justify;">4.2 Dinamikus modell</h2>
+<p style="text-align: justify;">A dinamikus modell az új játék elindítását, a szerveroldali pályagenerálást és a biztonsági feltételhez kötött mentést mutatja be szekvenciadiagramon, majd a <i>JatekMunkamenet</i> állapotgépét részletezi.</p>
+
+<div class="diagram-container">
+    <p class="diagram-title"><b>4.1. ábra – Új játék indítása és mentés szekvenciadiagram:</b></p>
+    <img src = "Diagramok/newgamensave.png" style="max-width: 100%; height: auto; border: 1px solid #ccc; box-shadow: 2px 2px 8px rgba(0,0,0,0.1);">
+</div>
+<div class="diagram-container">
+    <p class="diagram-title"><b>4.2. ábra – JatekMunkamenet állapotdiagram:</b></p>
+    <img src = "Diagramok/ingame.png" style="max-width: 100%; height: auto; border: 1px solid #ccc; box-shadow: 2px 2px 8px rgba(0,0,0,0.1);">
+</div>
+
+<h2 id="ar2-funkcionalis" style="text-align: justify;">4.3 Funkcionális modell</h2>
+<p style="text-align: justify;">A pályagenerálás szigorú eloszlási és szomszédsági szabályok szerint történik (Erdő ~15%, Mező ~20%, Sivatag ~5%, Víz ~25%, Dzsungel ~10%, Jég ~10%, Tundra ~5%, Hegy ~10%). A jég kizárólag a pálya északi és déli pólus-sávjaiban jelenhet meg; az erdő és a dzsungel nem érintkezhet jéggel vagy sivataggal; a sivatag pedig nem lehet jég vagy tundra mellett. A mozgásnál a <i>Terkep</i> földgömb-imitációt alkalmaz: a keleti szélen kilépve nyugaton érkezünk meg, míg északon vagy délen áthaladva a fél pályaszélességgel eltolt oszlopba lépünk (pl. 50 széles pályán a 10. oszlopból a 35. oszlopba).</p>
+
+<div class="diagram-container">
+    <p class="diagram-title"><b>4.3. ábra – Pályagenerálás aktivitásdiagram:</b></p>
+    <img src = "Diagramok/mapgeneration.png" style="max-width: 100%; height: auto; border: 1px solid #ccc; box-shadow: 2px 2px 8px rgba(0,0,0,0.1);">
+</div>
+
+<h2 id="ar2-operaciok" style="text-align: justify;">4.4 Operációk azonosítása</h2>
+<ul style="text-align: justify;">
+    <li><b>JatekMunkamenet:</b> <i>ujJatekInditasa()</i>, <i>allapotExportJson()</i>, <i>allapotBetoltesJson()</i>, <i>menthetoE()</i>, <i>munkamenetLezarasa()</i>.</li>
+    <li><b>JatekBeallitasok:</b> <i>validal()</i>, <i>jsonbeAlakit()</i>.</li>
+    <li><b>Mentes:</b> <i>mentesTarolasa()</i>, <i>mentesBetoltese()</i>, <i>mentesTorlese()</i>.</li>
+    <li><b>Terkep:</b> <i>general()</i>, <i>cellaLekerese()</i>, <i>koordinataAtforditas()</i>, <i>szomszedokLekerese()</i>, <i>szomszedsagiSzabalyEllenorzes()</i>.</li>
+    <li><b>Cella:</b> <i>szabadE()</i>, <i>jarhatoE()</i>, <i>mozgasiKoltsegLekerese()</i>.</li>
+    <li><b>NyersanyagLelohely / SpecialisElem:</b> <i>kitermeles()</i>, <i>passzivHatasAlkalmazasa()</i>, <i>egyszeriKitermeles()</i>.</li>
+</ul>
+
+<h2 id="ar2-diagram" style="text-align: justify;">4.5 Az analízis modell osztálydiagramja</h2>
+<p style="text-align: justify;">A második alrendszer végleges analízis osztálydiagramja:</p>
+
+<div class="diagram-container">
+    <p class="diagram-title"><b>4.4. ábra – 2. alrendszer végleges analízis osztálydiagramja (Mermaid kód):</b></p>
+    <img src = "Diagramok/alrendszer2.png" style="max-width: 100%; height: auto; border: 1px solid #ccc; box-shadow: 2px 2px 8px rgba(0,0,0,0.1);">
+</div>
+
+<h2 id="ar2-lista" style="text-align: justify;">4.6 Az analízis modell osztályainak listája</h2>
+
+<h3 id="ar2-o1" style="text-align: justify;">4.6.1 JatekMunkamenet</h3>
+<p style="text-align: justify;"><b>Felelősség:</b> Az aktív mérkőzés teljes állapotának összefogása, a menthetőség ellenőrzése (harc közben tiltott) és a játékállapot JSON formátumú szerializálása/visszatöltése. <b>Fő operációk:</b> <i>ujJatekInditasa()</i>, <i>menthetoE()</i>, <i>allapotExportJson()</i>, <i>allapotBetoltesJson()</i>.</p>
+
+<h3 id="ar2-o2" style="text-align: justify;">4.6.2 JatekBeallitasok</h3>
+<p style="text-align: justify;"><b>Felelősség:</b> A mérkőzés előtti konfigurációs adatok (választott frakció, pályaméret, AI ellenfelek száma, nehézség, nyersanyag-szorzó) ellenőrzése és átadása a backendnek. <b>Fő operációk:</b> <i>validal()</i>, <i>jsonbeAlakit()</i>.</p>
+
+<h3 id="ar2-o3" style="text-align: justify;">4.6.3 Mentes</h3>
+<p style="text-align: justify;"><b>Felelősség:</b> A MySQL adatbázisban tárolt mentések reprezentálása metaadatokkal (dátum, fájlméret, sérült jelző) és a teljes mentett játékállapottal. <b>Fő operációk:</b> <i>mentesTarolasa()</i>, <i>mentesBetoltese()</i>, <i>mentesTorlese()</i>.</p>
+
+<h3 id="ar2-o4" style="text-align: justify;">4.6.4 Terkep</h3>
+<p style="text-align: justify;"><b>Felelősség:</b> A 80×80 px cellákból álló 2D rács generálása, a tereptípus-szomszédsági szabályok betartatása és a földgömb-átfordulásos koordináta-számítás. <b>Fő operációk:</b> <i>general()</i>, <i>koordinataAtforditas(x, y)</i>, <i>szomszedokLekerese(x, y, atlosEngedelyezett)</i>.</p>
+
+<h3 id="ar2-o5" style="text-align: justify;">4.6.5 Cella</h3>
+<p style="text-align: justify;"><b>Felelősség:</b> Egyetlen térképmező tulajdonságainak (tereptípus, járhatóság, vízi státusz, birtokló frakció) nyilvántartása. A Hegy mezőre egységek nem léphetnek, a Víz cella pedig csak a Hajóépítés technológia után válik járhatóvá. <b>Fő operációk:</b> <i>jarhatoE(hajoepitesKutatva)</i>, <i>mozgasiKoltsegLekerese(frakcioTipus)</i>.</p>
+
+<h3 id="ar2-o6" style="text-align: justify;">4.6.6 NyersanyagLelohely</h3>
+<p style="text-align: justify;"><b>Felelősség:</b> A cellán található kitermelhető nyersanyagok (Fa, Kő, Vas, Nemesfém, Állatok) hozamának és felfedezhetőségének kezelése. <b>Ősosztály:</b> <i>Palyatartalom</i>. <b>Fő operációk:</b> <i>kitermeles(frakcioBonusz)</i>.</p>
+
+<h3 id="ar2-o7" style="text-align: justify;">4.6.7 SpecialisElem</h3>
+<p style="text-align: justify;"><b>Felelősség:</b> A négy ritka pálya-elem (Oázis, Obeliszk, Vízesés, Édenkert) kettős funkciójának kezelése: választható passzív fejlesztési/kereskedelmi bónusz vagy egyszeri nagy kitermelési jutalom. <b>Ősosztály:</b> <i>Palyatartalom</i>. <b>Fő operációk:</b> <i>passzivHatasAlkalmazasa()</i>, <i>egyszeriKitermeles()</i>.</p>
+
+<!-- ========================================================= -->
+<!-- 5. HARMADIK ALRENDSZER -->
+<!-- ========================================================= -->
+<h1 id="ar3" style="text-align: justify;">5. Harmadik alrendszer modellje: Gazdaság, Városok, Épületek és Kereskedelem</h1>
+<p style="text-align: justify;">Ez az alrendszer az SRS 3.3.4 (Gazdaság, Építkezés és Kereskedelem) fejezetének követelményeit valósítja meg objektumorientált modellként: kezeli a három játszható frakciót, a városokat, az 1–10-es szintig fejleszthető alap- és frakció-specifikus épületeket, a nyersanyag-költség levonását és a Nemesfém alapú AI kereskedelmet.</p>
+
+<h2 id="ar3-statikus" style="text-align: justify;">5.1 Statikus modell</h2>
+
+<h3 id="ar3-kapcsolatok" style="text-align: justify;">5.1.1 Kapcsolatok pontosítása</h3>
+<ul style="text-align: justify;">
+    <li><b>Frakcio – NyersanyagKeszlet (1 : 1, kompozíció):</b> Minden frakció (játékos és AI egyaránt) pontosan egy saját nyersanyagkészlettel rendelkezik.</li>
+    <li><b>Frakcio – Varos (1 : 0..*, kompozíció):</b> Egy frakció nulla (kiesés előtt, csak Telepessel) vagy több várost birtokolhat. A városok elfoglaláskor átkerülnek a győztes frakció tulajdonába.</li>
+    <li><b>Varos – Epulet (1 : 1..*, kompozíció):</b> Minden város tartalmaz legalább egy központi épületet (Városháza), amelyhez további termelő, katonai és frakció-specifikus épületek építhetők.</li>
+    <li><b>Frakcio – KereskedelmiAjanlat (1 : 0..*, asszociáció):</b> A frakciók csereajánlatokat küldhetnek egymásnak, feltéve, hogy a küldő városban áll már Piac és Városháza.</li>
+</ul>
+
+<h3 id="ar3-attributumok" style="text-align: justify;">5.1.2 Attribútumok azonosítása</h3>
+<ul style="text-align: justify;">
+    <li><b>Frakcio:</b> <i>frakcioId</i>, <i>nev</i>, <i>tipus</i> (SZARAZFOLDI, SIVATAGI, DZSUNGEL), <i>hazaiBiom</i>, <i>aiVezerelt</i>, <i>diplomaciaiViszony</i>, <i>kiesett</i>.</li>
+    <li><b>NyersanyagKeszlet:</b> <i>fa</i>, <i>ko</i>, <i>vas</i>, <i>nemesfem</i>, <i>elelem</i>, <i>tudomanyosPont</i>.</li>
+    <li><b>Varos:</b> <i>varosId</i>, <i>nev</i>, <i>kozpontX</i>, <i>kozpontY</i>, <i>fovaros</i>, <i>vedelmiEro</i>, <i>befolyasiOvezetSugar</i>.</li>
+    <li><b>Epulet (és alosztályai):</b> <i>epuletId</i>, <i>nev</i>, <i>szint</i> (1..10), <i>maxSzint</i> (10), <i>alapFaKoltseg</i>, <i>alapKoKoltseg</i>, <i>termeltNyersanyag</i>, <i>alapTermelesKoronkent</i>, <i>toborzasiIdoCsokkentes</i>, <i>specialisHatas</i>, <i>rejtettAIElol</i>.</li>
+    <li><b>KereskedelmiAjanlat:</b> <i>ajanlatId</i>, <i>kuldoFrakcioId</i>, <i>fogadoFrakcioId</i>, <i>felajanlott</i>, <i>kert</i>, <i>extraNemesfemIgeny</i>, <i>allapot</i>.</li>
+</ul>
+
+<h3 id="ar3-bazisosztalyok" style="text-align: justify;">5.1.3 Bázisosztályok keresése</h3>
+<p style="text-align: justify;">Az épületek közös tulajdonságait (szint 1-től 10-ig, 1,5×-es fejlesztési szorzó, alap fa- és kőköltség) az absztrakt <b>Epulet</b> bázisosztályba vontuk össze. Ebből négy szakosodott alosztály öröklődik: a <b>KozpontiEpulet</b> (Városháza, Piac – befolyási övezet és diplomácia), a <b>TermeloEpulet</b> (Farm, Kőbánya, Fafeldolgozó), a <b>KatonaiEpulet</b> (Laktanya – toborzás és időcsökkentés) és a <b>FrakcioEpulet</b> (Lovagi tornák tere, Teve bazár, Lombkorona Szentély – saját biomon azonnal 2-es szintű indulással).</p>
+
+<h2 id="ar3-dinamikus" style="text-align: justify;">5.2 Dinamikus modell</h2>
+<p style="text-align: justify;">A dinamikus modell az épületfejlesztés (költséglevonás) és az AI-val folytatott kereskedelem szekvenciáját, valamint a <i>KereskedelmiAjanlat</i> állapotváltozásait mutatja be.</p>
+
+<div class="diagram-container">
+    <p class="diagram-title"><b>5.1. ábra – Épületfejlesztés és kereskedelem szekvenciadiagram:</b></p>
+    <img src = "Diagramok/epuletfejlesztes.png" style="max-width: 100%; height: auto; border: 1px solid #ccc; box-shadow: 2px 2px 8px rgba(0,0,0,0.1);">
+</div>
+<div class="diagram-container">
+    <p class="diagram-title"><b>5.2. ábra – KereskedelmiAjanlat állapotdiagram:</b></p>
+    <img src = "Diagramok/kereskedelem.png" style="max-width: 100%; height: auto; border: 1px solid #ccc; box-shadow: 2px 2px 8px rgba(0,0,0,0.1);">
+</div>
+
+<h2 id="ar3-funkcionalis" style="text-align: justify;">5.3 Funkcionális modell</h2>
+<p style="text-align: justify;">A gazdasági alrendszer kritikus szabályai a következők: minden építési, fejlesztési és kereskedelmi tranzakció kötelezően a szerveroldali <i>NyersanyagKeszlet.levonas()</i> műveleten halad át. Épületfejlesztéskor a nyersanyagköltség szintenként 1,5×-es szorzóval nő (például a Farm 1-es szinten +10 Élelmet, 10-es szinten +250 Élelmet termel körönként). A kereskedelemhez a Nemesfém szolgál univerzális valutaként, az AI pedig saját hiányai és a diplomáciai viszony alapján fogadja el, utasítja el vagy tesz ellenajánlatot a játékos ajánlatára.</p>
+
+<div class="diagram-container">
+    <p class="diagram-title"><b>5.3. ábra – Építés, fejlesztés és kereskedelem aktivitásdiagram:</b></p>
+    <img src = "Diagramok/epit_fejleszt_keresked.png" style="max-width: 100%; height: auto; border: 1px solid #ccc; box-shadow: 2px 2px 8px rgba(0,0,0,0.1);">
+</div>
+
+<h2 id="ar3-operaciok" style="text-align: justify;">5.4 Operációk azonosítása</h2>
+<ul style="text-align: justify;">
+    <li><b>Frakcio:</b> <i>biomBonuszLekerese()</i>, <i>korVegiTermelesBegyujtese()</i>, <i>aktivE()</i>.</li>
+    <li><b>NyersanyagKeszlet:</b> <i>elegendoE()</i>, <i>levonas()</i>, <i>jovairas()</i>, <i>nemesfemLekerese()</i>.</li>
+    <li><b>Varos:</b> <i>epuletFelhuzasa()</i>, <i>epuletFejlesztese()</i>, <i>kereskedelemEngedelyezettE()</i>, <i>elfoglalas()</i>.</li>
+    <li><b>Epulet (és alosztályai):</b> <i>kovetkezoSzintKoltsege()</i>, <i>szintNoveles()</i>, <i>koronkentiHozamSzamitasa()</i>, <i>elerhetoEgysegekLekerese()</i>, <i>sajatBiomKezdoSzint()</i>.</li>
+    <li><b>KereskedelmiAjanlat:</b> <i>veglegesit()</i>, <i>elutasit()</i>.</li>
+</ul>
+
+<h2 id="ar3-diagram" style="text-align: justify;">5.5 Az analízis modell osztálydiagramja</h2>
+<p style="text-align: justify;">A harmadik alrendszer végleges analízis osztálydiagramja:</p>
+
+<div class="diagram-container">
+    <p class="diagram-title"><b>5.4. ábra – 3. alrendszer végleges analízis osztálydiagramja:</b></p>
+    <img src = "Diagramok/alrendszer3.png" style="max-width: 100%; height: auto; border: 1px solid #ccc; box-shadow: 2px 2px 8px rgba(0,0,0,0.1);">
+</div>
+
+<h2 id="ar3-lista" style="text-align: justify;">5.6 Az analízis modell osztályainak listája</h2>
+
+<h3 id="ar3-o1" style="text-align: justify;">5.6.1 Frakcio</h3>
+<p style="text-align: justify;"><b>Felelősség:</b> Egy civilizáció (Szárazföldi, Sivatagi Nép vagy Dzsungel Törzsek) adatainak, hazai biom-bónuszainak, városainak, diplomáciai viszonyának és kiesési állapotának kezelése. <b>Fő operációk:</b> <i>biomBonuszLekerese(tereptipus)</i>, <i>korVegiTermelesBegyujtese()</i>, <i>aktivE()</i>.</p>
+
+<h3 id="ar3-o2" style="text-align: justify;">5.6.2 NyersanyagKeszlet</h3>
+<p style="text-align: justify;"><b>Felelősség:</b> A hat erőforrástípus (fa, kő, vas, nemesfém, élelem, tudományos pont) központi nyilvántartása és a kötelező költségellenőrzés/levonás (include use-case) megvalósítása. <b>Fő operációk:</b> <i>elegendoE(koltseg)</i>, <i>levonas(koltseg)</i>, <i>jovairas(mennyiseg)</i>.</p>
+
+<h3 id="ar3-o3" style="text-align: justify;">5.6.3 Varos</h3>
+<p style="text-align: justify;"><b>Felelősség:</b> A település térképi pozíciójának, befolyási övezetének, védelmi erejének és a benne lévő épületeknek a kezelése. <b>Fő operációk:</b> <i>epuletFelhuzasa()</i>, <i>epuletFejlesztese()</i>, <i>kereskedelemEngedelyezettE()</i> (ellenőrzi a Piac és Városháza meglétét), <i>elfoglalas(ujFrakcioId)</i>.</p>
+
+<h3 id="ar3-o4" style="text-align: justify;">5.6.4 Epulet (absztrakt)</h3>
+<p style="text-align: justify;"><b>Felelősség:</b> A városokban felépíthető építmények közös szintezési és 1,5×-es költségszámítási logikája (1–10-es szint). <b>Alosztályok:</b> <i>KozpontiEpulet</i>, <i>TermeloEpulet</i>, <i>KatonaiEpulet</i>, <i>FrakcioEpulet</i>.</p>
+
+<h3 id="ar3-o5" style="text-align: justify;">5.6.5 TermeloEpulet és KozpontiEpulet</h3>
+<p style="text-align: justify;"><b>Felelősség:</b> A <i>TermeloEpulet</i> (Farm, Kőbánya, Fafeldolgozó) a körönkénti nyersanyaghozamot számolja ki a szint és a biom-bónusz függvényében. A <i>KozpontiEpulet</i> (Városháza, Piac) a település határainak növelését és a kereskedelmi/diplomáciai felület elérését biztosítja.</p>
+
+<h3 id="ar3-o6" style="text-align: justify;">5.6.6 KatonaiEpulet és FrakcioEpulet</h3>
+<p style="text-align: justify;"><b>Felelősség:</b> A <i>KatonaiEpulet</i> (Laktanya) a katonai egységek feloldását és a toborzási idő csökkentését végzi. A <i>FrakcioEpulet</i> a frakciók egyedi épületeit (Lovagi tornák tere: +20% védelem; Teve bazár: +25% Nemesfém kereskedelem; Lombkorona Szentély: AI elől rejtett zóna) reprezentálja, amelyek a saját biomon azonnal 2-es szinten jönnek létre.</p>
+
+<h3 id="ar3-o7" style="text-align: justify;">5.6.7 KereskedelmiAjanlat</h3>
+<p style="text-align: justify;"><b>Felelősség:</b> A játékos és az AI ellenfél közötti csereajánlatok adatainak és jóváhagyási állapotának tárolása, sikeres elfogadáskor mindkét fél készletének atomi frissítése. <b>Fő operációk:</b> <i>veglegesit()</i>, <i>elutasit()</i>.</p>
+
+<!-- ========================================================= -->
+<!-- 6. NEGYEDIK ALRENDSZER -->
+<!-- ========================================================= -->
+<h1 id="ar4" style="text-align: justify;">6. Negyedik alrendszer modellje: Katonaság, Technológia, Körkezelés és AI</h1>
+<p style="text-align: justify;">A negyedik alrendszer az SRS 3.3.5 (Katonaság és Harc), 3.3.6 (Technológia és Fejlődés) és 3.3.7 (Körkezelés és Győzelem) pontjainak teljes logikáját öleli fel. Ez tartalmazza a játék legösszetettebb vezérlési folyamatait: az egységek harcát, az 5 korszakos technológiai fát, a tranzakcionális körváltást, a Fog of War-t betartó AI-t és a három győzelmi feltétel prioritásos kiértékelését.</p>
+
+<h2 id="ar4-statikus" style="text-align: justify;">6.1 Statikus modell</h2>
+
+<h3 id="ar4-kapcsolatok" style="text-align: justify;">6.1.1 Kapcsolatok pontosítása</h3>
+<ul style="text-align: justify;">
+    <li><b>TechnologiaiFa – Technologia (1 : 1..*, kompozíció):</b> Minden frakció saját technológiai fával rendelkezik, amely tartalmazza az öt korszak (Ókor, Középkor, Reneszánsz, Ipari forradalom, Technológiai kor) összes fejlesztését és azok aktuális állapotát.</li>
+    <li><b>Technologia – Technologia (0..* : 0..*, önasszociáció):</b> A technológiák irányított előfeltétel-gráfot alkotnak; egy új fejlesztés csak az előfeltételei teljesülése után válik kutathatóvá.</li>
+    <li><b>HarcKezelo – Egyseg (függőség):</b> A <i>HarcKezelo</i> két egység (vagy egység és város) közötti támadáskor hívódik meg, kiértékelve a sebzést és eltávolítva a 0 HP-ra csökkent egységeket.</li>
+    <li><b>Korkezelo – AIVezerlo (1 : 1, asszociáció) és Korkezelo – GyozelemEllenorzo (1 : 1, asszociáció):</b> A kör befejezésekor a <i>Korkezelo</i> fix sorrendben hívja meg a termelés begyűjtését, az <i>AIVezerlo</i> lépéseit és a <i>GyozelemEllenorzo</i> vizsgálatait.</li>
+</ul>
+
+<h3 id="ar4-attributumok" style="text-align: justify;">6.1.2 Attribútumok azonosítása</h3>
+<ul style="text-align: justify;">
+    <li><b>Egyseg:</b> <i>egysegId</i>, <i>frakcioId</i>, <i>nev</i>, <i>eletero</i>, <i>maxEletero</i>, <i>minSebzes</i>, <i>maxSebzes</i>, <i>vedelmiEro</i>, <i>mozgasiPont</i>, <i>aktualisMozgasiPont</i>, <i>pozicioX</i>, <i>pozicioY</i>.</li>
+    <li><b>TavolsagiEgyseg:</b> <i>lotavolsag</i> (pl. Íjász távolsági támadásához).</li>
+    <li><b>ElitEgyseg:</b> <i>frakcioTipus</i>, <i>specialisKepesseg</i> (pl. Nehéz Lovasság 200 HP tank; Tevés Íjász sivatagi +50% DMG; Gorilla Lovas erdő-mentesség és első támadás kritikus), <i>elsoTamadasVegrehajtva</i>.</li>
+    <li><b>TechnologiaiFa:</b> <i>aktualisKorszak</i>, <i>aktualisKutatasId</i>, <i>hatralevoKorok</i>.</li>
+    <li><b>Technologia:</b> <i>techId</i>, <i>nev</i>, <i>korszak</i>, <i>tudomanyosKoltseg</i>, <i>nyersanyagKoltseg</i>, <i>kutatasiIdoKorben</i>, <i>allapot</i> (ZAROLT, KUTATHATO, KUTATAS_ALATT, KIFEJLESZTVE), <i>feloldottHatas</i>.</li>
+    <li><b>AIVezerlo:</b> <i>nehezsegiSzint</i>, <i>agresszivitasSuly</i>, <i>gazdasagiSuly</i>, <i>kutatasiSuly</i>.</li>
+    <li><b>GyozelemEllenorzo:</b> <i>nemesfemCelertek</i> (a <i>BalanceKonfiguracio</i> alapján).</li>
+</ul>
+
+<h3 id="ar4-bazisosztalyok" style="text-align: justify;">6.1.3 Bázisosztályok keresése</h3>
+<p style="text-align: justify;">Az összes egységtípus rendelkezik életerővel, sebzéssel, védelmi erővel, mozgásponttal és térképi pozícióval, ezért ezeket az absztrakt <b>Egyseg</b> bázisosztályba helyeztük. Ebből négy specializált alosztály származik: a <b>KozelharciEgyseg</b> (Barbár, Felderítő, Zsoldos), a <b>TavolsagiEgyseg</b> (Íjász – lőtávolsággal), a <b>Telepes</b> (0 sebzéssel, de városalapítási képességgel, amely a katonai győzelemnél is egységnek számít) és az <b>ElitEgyseg</b> (Nehéz Lovasság, Tevés Íjász, Gorilla Lovas).</p>
+
+<h2 id="ar4-dinamikus" style="text-align: justify;">6.2 Dinamikus modell</h2>
+<p style="text-align: justify;">Az alábbi szekvenciadiagramok a tranzakcionális körváltás és az egységmozgatás/támadás normál menetét írják le, az állapotdiagram pedig az <i>Egyseg</i> és a <i>Technologia</i> objektumok nem triviális állapotátmeneteit mutatja be.</p>
+
+<div class="diagram-container">
+    <p class="diagram-title"><b>6.1. ábra – Kör befejezése (tranzakcionális) szekvenciadiagram:</b></p>
+    <img src = "Diagramok/kor_vege.png" style="max-width: 100%; height: auto; border: 1px solid #ccc; box-shadow: 2px 2px 8px rgba(0,0,0,0.1);">
+</div>
+<div class="diagram-container">
+    <p class="diagram-title"><b>6.2. ábra – Egység mozgatása és támadás szekvenciadiagram:</b></p>
+    <img src = "Diagramok/mozgatas_tamadas.png" style="max-width: 100%; height: auto; border: 1px solid #ccc; box-shadow: 2px 2px 8px rgba(0,0,0,0.1);">
+</div>
+<div class="diagram-container">
+    <p class="diagram-title"><b>6.3. ábra – Egyseg és Technologia állapotdiagramok:</b></p>
+    <img src = "Diagramok/egyseg_technologia.png" style="max-width: 100%; height: auto; border: 1px solid #ccc; box-shadow: 2px 2px 8px rgba(0,0,0,0.1);">
+</div>
+
+<h2 id="ar4-funkcionalis" style="text-align: justify;">6.3 Funkcionális modell</h2>
+<p style="text-align: justify;">A kör befejezése egyetlen atomi tranzakcióként fut le: hiba vagy hálózati szakadás esetén a szerver nem módosítja az adatbázist, így a játékos adatvesztés nélkül ugyanabban a körben folytathatja a játékot. A kör végi győzelem-ellenőrzés kötött prioritási sorrendet alkalmaz (1. Katonai, 2. Gazdasági, 3. Technológiai), hogy egy körben bekövetkező többes teljesülés esetén is egyértelmű legyen a kimenetel. Az AI döntéshozatala kizárólag a saját látómezőjére (Fog of War) és saját nyersanyagkészletére támaszkodik.</p>
+
+<div class="diagram-container">
+    <p class="diagram-title"><b>6.4. ábra – Győzelmi feltételek prioritásos kiértékelése aktivitásdiagram:</b></p>
+    <img src = "Diagramok/gyozelem.png" style="max-width: 100%; height: auto; border: 1px solid #ccc; box-shadow: 2px 2px 8px rgba(0,0,0,0.1);">
+</div>
+
+<h2 id="ar4-operaciok" style="text-align: justify;">6.4 Operációk azonosítása</h2>
+<ul style="text-align: justify;">
+    <li><b>Egyseg (és alosztályai):</b> <i>mozgat()</i>, <i>sebzesElszenvedese()</i>, <i>mozgaspontVisszaallitas()</i>, <i>elE()</i>, <i>celpontokLekerese()</i>, <i>varosAlapitasa()</i>, <i>specialisBonuszSzamitasa()</i>.</li>
+    <li><b>HarcKezelo:</b> <i>tamadasVegrehajtasa()</i>, <i>sebzesSzamitasa()</i>, <i>varosOstrom()</i>.</li>
+    <li><b>TechnologiaiFa / Technologia:</b> <i>kutathatoTechnologiak()</i>, <i>kutatasInditasa()</i>, <i>korVegiKutatasHaladas()</i>, <i>korszakEllenorzes()</i>, <i>elofeltetelekTeljesulnekE()</i>, <i>felold()</i>.</li>
+    <li><b>Korkezelo:</b> <i>korBefejezese()</i>, <i>nemLepettEgysegekEllenorzese()</i>, <i>ujKorElokeszitese()</i>.</li>
+    <li><b>AIVezerlo:</b> <i>lepesekKiszamitasaEsVegrehajtasa()</i>, <i>lathatoCellakSzurese()</i>, <i>kereskedelmiHajlandosagSzamitasa()</i>.</li>
+    <li><b>GyozelemEllenorzo:</b> <i>gyozelmiFeltetelekEllenorzese()</i>, <i>katonaiGyozelemErtekelese()</i>, <i>gazdasagiGyozelemErtekelese()</i>, <i>technologiaiGyozelemErtekelese()</i>.</li>
+</ul>
+
+<h2 id="ar4-diagram" style="text-align: justify;">6.5 Az analízis modell osztálydiagramja</h2>
+<p style="text-align: justify;">A negyedik alrendszer végleges analízis osztálydiagramja:</p>
+
+<div class="diagram-container">
+    <p class="diagram-title"><b>6.5. ábra – 4. alrendszer végleges analízis osztálydiagramja (Mermaid kód):</b></p>
+    <img src = "Diagramok/alrendszer4.png" style="max-width: 100%; height: auto; border: 1px solid #ccc; box-shadow: 2px 2px 8px rgba(0,0,0,0.1);">
+</div>
+
+<h2 id="ar4-lista" style="text-align: justify;">6.6 Az analízis modell osztályainak listája</h2>
+
+<h3 id="ar4-o1" style="text-align: justify;">6.6.1 Egyseg (absztrakt)</h3>
+<p style="text-align: justify;"><b>Felelősség:</b> A térképen mozgó és cselekvő egységek alapvető harci statisztikáinak, életerejének és körönkénti mozgáspontjainak kezelése. <b>Alosztályok:</b> <i>KozelharciEgyseg</i>, <i>TavolsagiEgyseg</i>, <i>Telepes</i>, <i>ElitEgyseg</i>. <b>Fő operációk:</b> <i>mozgat(celX, celY, terkep)</i>, <i>sebzesElszenvedese(sebz)</i>, <i>mozgaspontVisszaallitas()</i>.</p>
+
+<h3 id="ar4-o2" style="text-align: justify;">6.6.2 KozelharciEgyseg és TavolsagiEgyseg</h3>
+<p style="text-align: justify;"><b>Felelősség:</b> A <i>KozelharciEgyseg</i> a szomszédos cellák elleni közvetlen támadásokat (Barbár, Felderítő, Zsoldos), míg a <i>TavolsagiEgyseg</i> (Íjász) a lőtávolságon belüli távolsági célpontok kijelölését és támadását valósítja meg.</p>
+
+<h3 id="ar4-o3" style="text-align: justify;">6.6.3 Telepes</h3>
+<p style="text-align: justify;"><b>Felelősség:</b> Harci erővel nem rendelkező, de új város alapítására képes egység. A katonai győzelem kiértékelésénél aktív egységnek számít, mivel új településsel játékban tarthatja a frakciót. <b>Ősosztály:</b> <i>Egyseg</i>. <b>Fő operációk:</b> <i>varosAlapitasa(nev, cella)</i>.</p>
+
+<h3 id="ar4-o4" style="text-align: justify;">6.6.4 ElitEgyseg</h3>
+<p style="text-align: justify;"><b>Felelősség:</b> A három frakció egyedi, különleges képességgel bíró elit egységeit (Nehéz Lovasság, Tevés Íjász, Gorilla Lovas) modellezi. <b>Ősosztály:</b> <i>Egyseg</i>. <b>Fő operációk:</b> <i>specialisBonuszSzamitasa(terep)</i> (pl. sivatagi +50% sebzés vagy első támadás kritikus bónusza).</p>
+
+<h3 id="ar4-o5" style="text-align: justify;">6.6.5 HarcKezelo</h3>
+<p style="text-align: justify;"><b>Felelősség:</b> A támadó és védekező egységek, valamint a városostromok sebzésének és veszteségeinek szerveroldali kiszámítása, figyelembe véve a terep- és technológiai bónuszokat. <b>Fő operációk:</b> <i>tamadasVegrehajtasa()</i>, <i>sebzesSzamitasa()</i>, <i>varosOstrom()</i>.</p>
+
+<h3 id="ar4-o6" style="text-align: justify;">6.6.6 TechnologiaiFa</h3>
+<p style="text-align: justify;"><b>Felelősség:</b> Egy frakció öt korszakot (Ókor, Középkor, Reneszánsz, Ipari forradalom, Technológiai kor) átfogó kutatási állapotának, az aktív kutatás haladásának és a korszakváltásnak a kezelése. <b>Fő operációk:</b> <i>kutathatoTechnologiak()</i>, <i>kutatasInditasa()</i>, <i>korVegiKutatasHaladas()</i>.</p>
+
+<h3 id="ar4-o7" style="text-align: justify;">6.6.7 Technologia</h3>
+<p style="text-align: justify;"><b>Felelősség:</b> Egy konkrét fejlesztés (pl. Agrikultúra, Pitagoraszi elmélet, Hajóépítés, Domesztikálás, Lőpor, Céhek, Gőzgép, Gyárak, Internet, Atom technológia) előfeltételeinek, költségeinek és feloldott játékmeneti hatásainak leírása. <b>Fő operációk:</b> <i>elofeltetelekTeljesulnekE()</i>, <i>felold()</i>.</p>
+
+<h3 id="ar4-o8" style="text-align: justify;">6.6.8 Korkezelo</h3>
+<p style="text-align: justify;"><b>Felelősség:</b> A körökre osztott játékmenet atomi, hibatűrő levezénylése: ellenőrzi a nem lépett egységeket, majd sorban meghívja a nyersanyag-begyűjtést, az AI lépéseket és a győzelem-ellenőrzést, végül előkészíti a következő kört. <b>Fő operációk:</b> <i>korBefejezese()</i>, <i>ujKorElokeszitese()</i>.</p>
+
+<h3 id="ar4-o9" style="text-align: justify;">6.6.9 AIVezerlo</h3>
+<p style="text-align: justify;"><b>Felelősség:</b> A gépi ellenfelek önálló irányítása. A Fog of War betartásával szűri a látható cellákat, súlyozott algoritmus alapján választ terjeszkedés, védekezés és kutatás között, valamint elbírálja a játékos kereskedelmi ajánlatait. <b>Fő operációk:</b> <i>lepesekKiszamitasaEsVegrehajtasa()</i>, <i>lathatoCellakSzurese()</i>, <i>kereskedelmiHajlandosagSzamitasa()</i>.</p>
+
+<h3 id="ar4-o10" style="text-align: justify;">6.6.10 GyozelemEllenorzo</h3>
+<p style="text-align: justify;"><b>Felelősség:</b> A három győzelmi feltétel kör végi kiértékelése szigorú prioritási sorrendben (katonai → gazdasági → technológiai), valamint a játékos vereségének detektálása. <b>Fő operációk:</b> <i>gyozelmiFeltetelekEllenorzese()</i>, <i>katonaiGyozelemErtekelese()</i>, <i>gazdasagiGyozelemErtekelese()</i>, <i>technologiaiGyozelemErtekelese()</i>.</p>
 
 </body>
 </html>

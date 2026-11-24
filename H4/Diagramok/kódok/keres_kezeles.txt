@@ -1,0 +1,16 @@
+flowchart TD
+    Start(["Kérés érkezik (Regisztráció / Belépés / Balance módosítás)"]) --> Tipus{"Művelet típusa?"}
+    Tipus -->|"Regisztráció"| Valid["Frontend és backend validáció (e-mail formátum, jelszó erősség)"]
+    Valid --> Utkozes{"Foglalt név vagy e-mail?"}
+    Utkozes -->|"Igen"| Hiba1["Hibaüzenet visszaküldése"]
+    Utkozes -->|"Nem"| Hash["Jelszó hash-elése (bcrypt)"]
+    Hash --> Ment["Új Felhasznalo rekord mentése"]
+    Ment --> Veg(["Sikeres regisztráció"])
+
+    Tipus -->|"Balance módosítás"| Jog{"Admin jogosultság érvényes?"}
+    Jog -->|"Nem"| Hiba2["Hozzáférés megtagadva (403)"]
+    Jog -->|"Igen"| Tartomany{"Új érték szám és megengedett tartományban van?"}
+    Tartomany -->|"Nem"| Hiba3["Érvénytelen érték hibaüzenet"]
+    Tartomany -->|"Igen"| SaveBal["BalanceKonfiguracio mentése (következő körtől érvényes)"]
+    SaveBal --> Log["NaploBejegyzes rögzítése (ki, mikor, mit)"]
+    Log --> Veg2(["Visszaigazolás küldése"])

@@ -1,0 +1,22 @@
+sequenceDiagram
+    actor J as Játékos
+    participant E1 as TamadoEgyseg
+    participant T as Terkep
+    participant HK as HarcKezelo
+    participant E2 as VedekezoEgyseg
+
+    J->>E1: mozgatas(celX, celY)
+    E1->>T: cellaLekerese(celX, celY)
+    alt Üres, járható cella és van elég mozgáspont
+        E1->>E1: pozicioFrissitesEsMozgaspontLevonas()
+        E1-->>J: Egység áthelyezve
+    else Célcellán ellenséges egység áll (extend: Támadás)
+        E1->>HK: tamadasVegrehajtasa(E1, E2, cellaTerep)
+        HK->>HK: sebzesSzamitasa(tamado, vedekezo, terepBonusz, techBonusz)
+        HK->>E2: sebzesElszenvedese(szamitottSebzes)
+        HK->>E1: ellentamadasSebzes(vedelmiEro)
+        alt Védekező életereje <= 0
+            HK->>T: egysegEltavolitasa(E2)
+        end
+        HK-->>J: Harc eredménye és frissített HP csíkok
+    end

@@ -1,0 +1,94 @@
+classDiagram
+    class JatekMunkamenet {
+        -int munkamenetId
+        -int jatekosId
+        -int aktualisKor
+        -string allapot
+        -bool harcFolyamatban
+        -string gyoztesTipus
+        +ujJatekInditasa(beallitas: JatekBeallitasok) void
+        +allapotExportJson() string
+        +allapotBetoltesJson(json: string) void
+        +menthetoE() bool
+        +munkamenetLezarasa(gyoztesFrakcioId: int, tipus: string) void
+    }
+
+    class JatekBeallitasok {
+        -string jatekosFrakcioTipus
+        -string terkepMeret
+        -int aiEllenfelekSzama
+        -string nehezsegiSzint
+        -float nyersanyagSebessegSzorzo
+        -int generalasiSeed
+        +validal() bool
+        +jsonbeAlakit() string
+    }
+
+    class Mentes {
+        -int mentesId
+        -int jatekosId
+        -string mentesNev
+        -datetime mentesDatuma
+        -int meretBajtban
+        -string jatekAllapotJson
+        -bool serult
+        +mentesTarolasa() bool
+        +mentesBetoltese() string
+        +mentesTorlese() bool
+    }
+
+    class Terkep {
+        -int szelesseg
+        -int magassag
+        -int cellaMeretPx
+        -int seed
+        +general(beallitas: JatekBeallitasok) void
+        +cellaLekerese(x: int, y: int) Cella
+        +koordinataAtforditas(x: int, y: int) Tuple~int,int~
+        +szomszedokLekerese(x: int, y: int, atlosEngedelyezett: bool) List~Cella~
+        +szomszedsagiSzabalyEllenorzes(x: int, y: int, tipus: string) bool
+    }
+
+    class Cella {
+        -int x
+        -int y
+        -string tereptipus
+        -bool jarhato
+        -bool viziCella
+        -int birtokoloFrakcioId
+        +szabadE() bool
+        +jarhatoE(hajoepitesKutatva: bool) bool
+        +mozgasiKoltsegLekerese(frakcioTipus: string) int
+    }
+
+    class Palyatartalom {
+        <<abstract>>
+        #int tartalomId
+        #string nev
+        #bool kitermelve
+        +bonuszLekerese() string
+    }
+
+    class NyersanyagLelohely {
+        -string nyersanyagTipus
+        -int alapHozam
+        -bool kesobbFelfedezheto
+        +kitermeles(frakcioBonusz: float) int
+    }
+
+    class SpecialisElem {
+        -string elemTipus
+        -string passzivBonusz
+        -string egyszeriJutalom
+        +passzivHatasAlkalmazasa() string
+        +egyszeriKitermeles() string
+    }
+
+    Palyatartalom <|-- NyersanyagLelohely
+    Palyatartalom <|-- SpecialisElem
+    JatekMunkamenet "1" *-- "1" JatekBeallitasok : konfigurálja
+    JatekMunkamenet "1" *-- "1" Terkep : tartalmazza
+    JatekMunkamenet "1" --> "0..*" Mentes : elmenthető
+    Terkep "1" *-- "300..1600" Cella : felépül
+    Cella "1" o-- "0..1" NyersanyagLelohely : tartalmazhat
+    Cella "1" o-- "0..1" SpecialisElem : tartalmazhat

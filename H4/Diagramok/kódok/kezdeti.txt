@@ -1,0 +1,61 @@
+classDiagram
+    class Felhasznalo
+    class Jatekos
+    class Admin
+    class MunkamenetToken
+    class NaploBejegyzes
+    class BalanceKonfiguracio
+
+    class JatekMunkamenet
+    class JatekBeallitasok
+    class Mentes
+    class Terkep
+    class Cella
+    class NyersanyagLelohely
+    class SpecialisElem
+
+    class Frakcio
+    class Varos
+    class Epulet
+    class NyersanyagKeszlet
+    class KereskedelmiAjanlat
+
+    class Egyseg
+    class HarcKezelo
+    class TechnologiaiFa
+    class Technologia
+    class Korkezelo
+    class AIVezerlo
+    class GyozelemEllenorzo
+
+    Felhasznalo <|-- Jatekos
+    Felhasznalo <|-- Admin
+    Felhasznalo -- MunkamenetToken : rendelkezik
+    Admin -- NaploBejegyzes : létrehoz
+    Admin -- BalanceKonfiguracio : módosít
+    Admin -- Mentes : kezel
+
+    Jatekos -- JatekMunkamenet : indít
+    Jatekos -- Mentes : tárol
+    JatekMunkamenet -- JatekBeallitasok : konfigurál
+    JatekMunkamenet -- Terkep : tartalmaz
+    JatekMunkamenet -- Mentes : menthető
+    Terkep -- Cella : felépül
+    Cella -- NyersanyagLelohely : tartalmazhat
+    Cella -- SpecialisElem : tartalmazhat
+
+    JatekMunkamenet -- Frakcio : részt vesz
+    Frakcio -- Varos : birtokol
+    Frakcio -- NyersanyagKeszlet : kezel
+    Frakcio -- Egyseg : irányít
+    Frakcio -- TechnologiaiFa : fejleszt
+    Varos -- Epulet : tartalmaz
+    Varos -- Cella : elhelyezkedik
+    Frakcio -- KereskedelmiAjanlat : küld / fogad
+
+    Egyseg -- Cella : tartózkodik
+    Egyseg -- HarcKezelo : részt vesz
+    TechnologiaiFa -- Technologia : tartalmaz
+    JatekMunkamenet -- Korkezelo : vezérel
+    Korkezelo -- AIVezerlo : léptet
+    Korkezelo -- GyozelemEllenorzo : ellenőriz
