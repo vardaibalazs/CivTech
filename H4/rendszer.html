@@ -62,7 +62,7 @@
 <body>
 
 <p class="left large">Csoport neve: CivTech</p>
-<p class="left large">Feladat sorszáma: H2</p>
+<p class="left large">Feladat sorszáma: H4</p>
 <p class="left large">Feladat címe: Foundation</p>
 
 <div class="spacer"></div>
@@ -200,11 +200,11 @@ A tervezés során kiemelt szempont volt a moduláris felépítés, a mentési f
     <li><b>ÉpületTípus (BuildingType):</b> név, alapköltség (fa, kő), termelés, max. szint, frakció-specifikus jelző.</li>
     <li><b>Technológia (Technology):</b> név, korszak, kutatási költség, előfeltétel(ek), hatás.</li>
     <li><b>AdminNapló (AuditLog):</b> ki, mikor, mit módosított (játékmechanikai érték, fiók, mentés).</li>
-</ul>
+</ul>s
 <p style="text-align: justify;">A szemantikai modell ER-diagramja az alábbi ábrán látható. (Az ábra a dokumentum mellékleteként/forrásfájlként is csatolható.)</p>
 
 <div style="text-align: center; margin: 20px 0;">
-    <img src="er-diagram.png" alt="Foundation ER diagram" style="max-width: 100%; height: auto; border: 1px solid #ccc; box-shadow: 2px 2px 8px rgba(0,0,0,0.1);">
+    <img src="./Diagramok/er-diagram.png" alt="Foundation ER diagram" style="max-width: 100%; height: auto; border: 1px solid #ccc; box-shadow: 2px 2px 8px rgba(0,0,0,0.1);">
 </div>
 
 <p style="text-align: justify;">Kapcsolatok: egy Felhasználónak több Mentése lehet (1:N); egy Mentés pontosan egy Játékhoz tartozik (1:1); az EgységTípus, ÉpületTípus és Technológia az Admin által módosítható törzsadatok; az AdminNapló a Felhasználó (Admin) műveleteihez kapcsolódik (1:N).</p>
