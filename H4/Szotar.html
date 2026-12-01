@@ -118,7 +118,27 @@
   </li>
 
   <li>
+    <b>Adminisztrátor (Admin)</b> – Különleges jogosultságú felhasználó, aki a játékmechanikai értékeket, a szerveroldali mentéseket és a felhasználói fiókokat kezelheti.
+  </li>
+
+  <li>
+    <b>AdminNapló (AuditLog)</b> – Az adminisztrátori műveleteket rögzítő napló: ki, mikor, mit módosított (játékmechanikai érték, fiók vagy mentés).
+  </li>
+
+  <li>
+    <b>ADO.NET</b> – A .NET adatelérési technológiája, amellyel a backend a MySqlConnector szolgáltatón keresztül, paraméterezett SQL lekérdezésekkel kapcsolódik a MySQL adatbázishoz.
+  </li>
+
+  <li>
+    <b>AI lépés</b> – Az AI Ellenfél által a játékos körének befejezése után végrehajtott cselekvés, például mozgás, építés, toborzás vagy támadás.
+  </li>
+
+  <li>
     <b>Aktor</b> – A szoftverrel interakcióba lépő személy vagy rendszer, ami egy folyamatot indít el a rendszerben. Aktor az lehet például játékos, fejlesztő vagy a szerver is.
+  </li>
+
+  <li>
+    <b>Alfolyamat</b> – Egy nagyobb funkció részeként lefutó, önálló feladatot ellátó folyamat. A use-case diagramon include kapcsolat köti a főfunkcióhoz (például a Kör befejezése a Nyersanyagok begyűjtését).
   </li>
 
   <li>
@@ -130,7 +150,15 @@
   </li>
 
   <li>
+    <b>API réteg</b> – A backend legkülső rétege. REST kontrollerei fogadják a kliens kéréseit, ellenőrzik azokat, és összeállítják a válaszokat.
+  </li>
+
+  <li>
     <b>Asset csomag</b> – A játék fejlesztéséhez felhasznált, előre elkészített képi vagy hang beli elemek gyűjteménye.
+  </li>
+
+  <li>
+    <b>Attribútum</b> – Az entitás egy tulajdonsága (például a felhasználó e-mail címe), amely a relációs modellben a tábla egy oszlopa lesz.
   </li>
 
   <li>
@@ -138,11 +166,31 @@
   </li>
 
   <li>
+    <b>Bázisbiom</b> – A pályagenerálás első lépésében lehelyezett alapvető terepelem (például erdő, mező vagy víz), amelyet a generálás később a szomszédsági megkötések szerint javít.
+  </li>
+
+  <li>
+    <b>bcrypt</b> – Jelszavak hash-elésére szolgáló eljárás. Regisztrációkor ezzel kódoljuk a jelszót, mielőtt az adatbázisba kerül.
+  </li>
+
+  <li>
+    <b>BFS / Dijkstra</b> – Gráfokon dolgozó útkereső algoritmusok. Az egységek mozgásához ezekkel keressük meg a legrövidebb utat a térkép celláin, a mozgáspontok és a terep mozgási költségeinek figyelembevételével.
+  </li>
+
+  <li>
     <b>Böngésző kliens</b> – A szoftver megjelenítésére és futtatására szolgáló webes környezet a felhasználó eszközén.
   </li>
 
   <li>
+    <b>Brute-force védelem</b> – Védelem a jelszó-találgatás ellen. Túl sok hibás bejelentkezési kísérlet után a rendszer ideiglenesen letiltja a próbálkozót.
+  </li>
+
+  <li>
     <b>C#</b> – Objektumorientált programozási nyelv, amely a játék backend logikájának megvalósítására szolgál.
+  </li>
+
+  <li>
+    <b>Célérték</b> – A gazdasági győzelemhez szükséges Nemesfém-mennyiség. Az adatbázisban tárolt paraméter, amelyet az Admin módosíthat.
   </li>
 
   <li>
@@ -158,11 +206,35 @@
   </li>
 
   <li>
+    <b>CRUD</b> – Az adatkezelés négy alapműveletének rövidítése: létrehozás (Create), olvasás (Read), módosítás (Update) és törlés (Delete).
+  </li>
+
+  <li>
+    <b>Determinisztikus</b> – Olyan működés, amely ugyanazokból a bemenetekből mindig ugyanazt az eredményt adja. A pályagenerálás seed alapján ilyen.
+  </li>
+
+  <li>
     <b>Diplomácia</b> – A játékbeli interakciók és tárgyalások rendszere.
   </li>
 
-   <li>
+  <li>
+    <b>Doménmodell</b> – A backend azon rétege, amely a játék szabályait valósítja meg, például a térképgenerálást, a harcszámítást, az AI döntéseit és a győzelmek kiértékelését.
+  </li>
+
+  <li>
     <b>Dzsungel</b> – Speciális pálya elem, amely a játéktér körülbelül 10%-át teszi ki, de nem helyezkedhet el jég vagy sivatag mellett.
+  </li>
+
+  <li>
+    <b>Egység</b> – A térképen mozgatható játékelem (például harci egység vagy telepes), amelyet a játékos vagy az AI irányít. Jellemzői a típus, az életerő, a sebzés, a mozgási pont és a pozíció.
+  </li>
+
+  <li>
+    <b>Életerő (HP)</b> – Az egység állapotát megadó érték. Ha nullára csökken, az egység eltűnik a térképről.
+  </li>
+
+  <li>
+    <b>Elsődleges kulcs (PK)</b> – A tábla azon oszlopa (vagy oszlopai), amely egyértelműen azonosítja a tábla minden sorát.
   </li>
 
   <li>
@@ -170,7 +242,23 @@
   </li>
 
   <li>
+    <b>Épület</b> – A játékos által felhúzható és fejleszthető építmény, amely termelést biztosít. Szintje legfeljebb 10 lehet, a következő szint költsége pedig 1,5-szeres szorzóval nő.
+  </li>
+
+  <li>
+    <b>ER-diagram</b> – A szemantikai adatmodell grafikus ábrája, amely az entitásokat, azok attribútumait és a közöttük lévő kapcsolatokat mutatja.
+  </li>
+
+  <li>
     <b>Erdő</b> – Gyakori pálya elem (kb. 15%), amely fa nyersanyagot biztosít, de generáláskor nem kerülhet jég vagy sivatag mellé.
+  </li>
+
+  <li>
+    <b>Eredményképernyő</b> – A győztes megállapítása után megjelenő felület, amely mutatja, hogy ki nyert, és milyen típusú győzelemmel.
+  </li>
+
+  <li>
+    <b>Értékelőfüggvény</b> – Az AI döntéshozatalának alapja. Súlyozva értékeli a lehetséges cselekvések hasznát, költségét és kockázatát, és ez alapján választja ki a legjobbat.
   </li>
 
   <li>
@@ -190,11 +278,35 @@
   </li>
 
   <li>
+    <b>Felugró ablak</b> – A játéktér fölött megnyíló ablak, például a technológiai fa, a diplomácia és kereskedelem, a mentés/betöltés menü, a Help vagy az eredményképernyő.
+  </li>
+
+  <li>
+    <b>Fog of war</b> – A térkép azon része, amelyet az adott fél éppen nem lát. Az AI Ellenfél sem láthat át rajta.
+  </li>
+
+  <li>
+    <b>Főmenü</b> – A program kezdőképernyője, ahonnan elérhető a bejelentkezés, a regisztráció, a jelszó-visszaállítás, az új játék indítása, a játék betöltése, a beállítások és a Help.
+  </li>
+
+  <li>
+    <b>Frakció</b> – A játékos által a játék indítása előtt választott csoport (szárazföldi, sivatagi vagy dzsungel). Egyes egység- és épülettípusok frakció-specifikusak.
+  </li>
+
+  <li>
     <b>Frontend</b> – A játékunkban az a látható felület, ahol a játékos a böngészőből kiadja a parancsokat és követi az eseményeket.
   </li>
 
   <li>
+    <b>Gazdasági győzelem</b> – Az a fél nyer, akinek a Nemesfém-készlete eléri a célértéket.
+  </li>
+
+  <li>
     <b>Git és GitHub</b> – Rögzíti a kódmódosításokat és a fejlesztőcsapat munkáját és a hibajegyeket hangolja össze.
+  </li>
+
+  <li>
+    <b>Gráf</b> – Csúcsokból és az őket összekötő élekből álló adatszerkezet. A térképen a cellák a csúcsok, a szomszédságok az élek, és ezen keresünk útvonalat az egységeknek.
   </li>
 
   <li>
@@ -210,6 +322,10 @@
   </li>
 
   <li>
+    <b>Hengeres topológia</b> – A térkép olyan kialakítása, amelyben a szélső oszlopok szomszédosak (kelet–nyugat átjárás), északon és délen pedig pólusok határolják.
+  </li>
+
+  <li>
     <b>Hitelesítés</b> – A regisztrációs és bejelentkezési folyamatok során végrehajtott szerveroldali ellenőrzés a megadott adatok alapján.
   </li>
 
@@ -222,11 +338,27 @@
   </li>
 
   <li>
+    <b>Idegen kulcs (FK)</b> – Olyan oszlop, amely egy másik tábla elsődleges kulcsára hivatkozik, így hozza létre a kapcsolatot a táblák között.
+  </li>
+
+  <li>
+    <b>Inaktiválás</b> – Felhasználói fiók letiltása. Az inaktív fiókkal nem lehet bejelentkezni, de az Admin később újra aktiválhatja.
+  </li>
+
+  <li>
     <b>Include</b> – Az UML use-case diagramokban használt kapcsolat, amely azt jelöli, hogy egy folyamat kötelezően meghív és lefuttat egy másikat (például az 'Új épület felhúzása' a 'Nyersanyag-költség levonását').
   </li>
 
   <li>
+    <b>Információs panel</b> – A játéktér bal oldalán, kijelöléskor megjelenő sáv, amely a kijelölt egység vagy épület statisztikáit mutatja.
+  </li>
+
+  <li>
     <b>Interface</b> – Felhasználó és a rendszer közötti kapcsolatot adja.
+  </li>
+
+  <li>
+    <b>Interfész (programozási)</b> – Olyan leírás, amely megadja, milyen műveletek érhetők el egy osztályon, de az implementációt nem tartalmazza (például IUserRepository). Így az implementáció cserélhető, tesztelésnél pedig helyettesíthető.
   </li>
 
   <li>
@@ -238,7 +370,15 @@
   </li>
 
   <li>
+    <b>Játék (Game)</b> – A mentéshez kapcsolódó metaadatok: térképméret, frakció, AI ellenfelek száma, nehézség, állapot (folyamatban vagy befejezett), győztes és a győzelem típusa.
+  </li>
+
+  <li>
     <b>Játékmechanika</b> – A játék működését meghatározó szabályok és háttérfolyamatok.
+  </li>
+
+  <li>
+    <b>Játékparaméterek</b> – Az új mérkőzés indítása előtt megadható beállítások: frakció, térképméret, az AI ellenfelek száma és nehézsége, valamint a nyersanyag-kitermelési sebesség.
   </li>
 
   <li>
@@ -246,7 +386,27 @@
   </li>
 
   <li>
+    <b>Jelszó-visszaállító link</b> – A szerver által a felhasználó e-mail címére küldött egyedi, időkorlátos link, amelyen keresztül új jelszót lehet beállítani.
+  </li>
+
+  <li>
     <b>JSON</b> – Szabványos  ember által is olvasható adatformátum a kliens és a szerver közötti gyors hálózati adatcserére.
+  </li>
+
+  <li>
+    <b>Kapcsolat</b> – Az entitások közötti viszony az ER-diagramon (például 1:1, 1:N vagy M:N). A relációs modellben idegen kulccsal vagy kapcsolótáblával valósul meg.
+  </li>
+
+  <li>
+    <b>Kapcsolatkészlet (connection pooling)</b> – Eljárás, amely a már megnyitott adatbázis-kapcsolatokat újrahasznosítja, így nem kell minden művelethez új kapcsolatot felépíteni.
+  </li>
+
+  <li>
+    <b>Kapcsolótábla</b> – Az M:N kapcsolat megvalósítására szolgáló tábla. Nálunk ilyen a TechnologyPrerequisites, amely a technológiák előfeltételeit tárolja.
+  </li>
+
+  <li>
+    <b>Katonai győzelem</b> – Az a fél nyer, akin kívül már egyik másik félnek sem maradt városa vagy katonai egysége.
   </li>
 
   <li>
@@ -262,7 +422,23 @@
   </li>
 
   <li>
+    <b>Kör</b> – A játékmenet egy szakasza, amelyben a játékos kiadhatja a parancsait. A kör befejezése után az AI ellenfelek lépnek.
+  </li>
+
+  <li>
     <b>Körökre osztott</b> – Olyan stratégiai játékmód, ahol a Játékos és a gép által irányított AI Ellenfél nem valós időben, hanem egymást váltva "lépnek", hozzák meg a döntéseket.
+  </li>
+
+  <li>
+    <b>Körváltás</b> – A kör befejezésekor lefutó folyamatsor: a nyersanyagok begyűjtése, az AI lépések végrehajtása és a győzelmi feltételek ellenőrzése. A szerver egy tranzakcióban kezeli.
+  </li>
+
+  <li>
+    <b>Layout</b> – A felületi elemek elrendezése a képernyőn.
+  </li>
+
+  <li>
+    <b>Mentés (SaveGame)</b> – Egy felhasználóhoz tartozó, a szerveren tárolt játékállapot JSON formátumban, a mentés dátumával, méretével és megnevezésével.
   </li>
 
   <li>
@@ -282,6 +458,10 @@
   </li>
 
   <li>
+    <b>Mozgási pont</b> – Megadja, hogy egy egység egy körben mennyit mozoghat. Minden kör elején visszaáll.
+  </li>
+
+  <li>
     <b>Munkamenet</b> – A játékos sikeres bejelentkezésétől a kijelentkezésig tartó kapcsolat a szerverrel.
   </li>
 
@@ -290,11 +470,23 @@
   </li>
 
   <li>
+    <b>Napló (log)</b> – A szerver által vezetett feljegyzés a hibákról és az adminisztrátori műveletekről.
+  </li>
+
+  <li>
     <b>Nemesfém</b> – Értékes nyersanyag, amely a késői fejlesztésekhez és a kereskedelemhez elengedhetetlen.
   </li>
 
   <li>
+    <b>Normalizálás (3NF)</b> – Az adatbázis-tervezés lépése, amely az adatok ismétlődésének és az ebből adódó hibáknak a csökkentésére szolgál. A modellünk a harmadik normálformában (3NF) van.
+  </li>
+
+  <li>
     <b>Nyersanyag</b> – A mérkőzés során begyűjthető virtuális erőforrás, amelynek költségét a rendszer levonja az építkezés, toborzás vagy technológiai kutatás során.
+  </li>
+
+  <li>
+    <b>Nyersanyag-költség levonása</b> – Szerveroldali folyamat, amely ellenőrzi, hogy elég nyersanyag van-e egy művelethez, és ha igen, levonja a készletből. Ha nincs elég, a művelet nem indítható.
   </li>
 
   <li>
@@ -310,11 +502,35 @@
   </li>
 
   <li>
+    <b>Paraméterezett SQL lekérdezés</b> – Olyan lekérdezés, amelyben az értékeket paraméterként adjuk át, nem szövegként illesztjük be az SQL-be. Ez az adatbázis védelmét is szolgálja.
+  </li>
+
+  <li>
+    <b>Relációs adatmodell</b> – Az adatok táblákban, oszlopokban és kulcsokban történő leírása. A szemantikai modellből készül: az entitásokból táblák, a kapcsolatokból idegen kulcsok vagy kapcsolótáblák lesznek.
+  </li>
+
+  <li>
+    <b>Repository</b> – Az adatbázis-hozzáférést megvalósító osztályok rétege. A játéklogika csak ezeken keresztül éri el az adatbázist, így az SQL nem kerül a játéklogikába.
+  </li>
+
+  <li>
     <b>REST API</b> – Szabványos, webalapú kommunikációs felület, amelyen keresztül a böngésző kliens lekérdezéseket küldhet a játékszervernek.
   </li>
 
   <li>
+    <b>Rétegezett architektúra</b> – Olyan felépítés, ahol a rendszer felelősségek szerint egymásra épülő rétegekre oszlik. Nálunk ezek az API réteg, a szolgáltatási réteg, a doménmodell és az adatelérési réteg.
+  </li>
+
+  <li>
     <b>Royalty-free</b> – Jogdíjmentes tartalom.
+  </li>
+
+  <li>
+    <b>Seed</b> – Kezdőérték a véletlenszám-generáláshoz. Ugyanazzal a seeddel ugyanaz a térkép jön létre.
+  </li>
+
+  <li>
+    <b>Session token</b> – Sikeres bejelentkezés után a szerver által generált egyedi, ideiglenes azonosító, amelyet a kliens eltárol, így nem kell minden művelethez újra megadni a jelszót.
   </li>
 
   <li>
@@ -330,7 +546,27 @@
   </li>
 
   <li>
+    <b>Szemantikai adatmodell</b> – A rendszer perzisztensen tárolt entitásait és azok kapcsolatait írja le, ER-diagrammal szemléltetve. A relációs adatmodell ebből készül.
+  </li>
+
+  <li>
+    <b>Szerepkör</b> – A felhasználó jogosultsági szintje a rendszerben: Játékos vagy Admin.
+  </li>
+
+  <li>
+    <b>Szerializálás</b> – Az adatok olyan formára alakítása, amely tárolható vagy elküldhető. A játékállapotot JSON-ba szerializáljuk.
+  </li>
+
+  <li>
     <b>Szoftverkövetelmény-specifikáció (SRS)</b> – A készítendő szoftver funkcióit, interfészeit és korlátait részletező dokumentum.
+  </li>
+
+  <li>
+    <b>Szolgáltatási réteg</b> – A backend azon rétege, amely a játék folyamatait vezérli és a tranzakciókezelést irányítja (például GameService, SaveGameService, AdminService, AuthService).
+  </li>
+
+  <li>
+    <b>Szomszédsági megkötés</b> – A pályagenerálás szabálya arról, hogy melyik terepelem melyik mellé kerülhet (például az erdő nem lehet jég és sivatag mellett).
   </li>
 
   <li>
@@ -338,7 +574,35 @@
   </li>
 
   <li>
+    <b>Tárolt eljárás</b> – Az adatbázisban tárolt, névvel hívható SQL-eljárás.
+  </li>
+
+  <li>
     <b>Technológiai fa</b> – A játékban elérhető fejlesztések és kutatások hierarchikus rendszere, ahol a Játékos új épületeket és fejlesztéseket oldhat fel nyersanyagok elköltésével.
+  </li>
+
+  <li>
+    <b>Technológiai győzelem</b> – Az a fél nyer, aki a Technológiai kor összes technológiáját kifejlesztette.
+  </li>
+
+  <li>
+    <b>Technológiai kor</b> – A fejlesztési fa utolsó korszaka. Az összes technológiájának kifejlesztése technológiai győzelmet ad.
+  </li>
+
+  <li>
+    <b>Telepes</b> – Olyan egység, amellyel várost lehet alapítani. A katonai győzelem kiértékelésénél egységnek számít.
+  </li>
+
+  <li>
+    <b>Toborzás</b> – Új egység létrehozása nyersanyagok elköltésével.
+  </li>
+
+  <li>
+    <b>Törzsadat</b> – Az Admin által módosítható, a játékmechanikát meghatározó adatok (az egységek, épületek és technológiák paraméterei).
+  </li>
+
+  <li>
+    <b>Tranzakció</b> – Olyan műveletsor, amely vagy teljesen lefut, vagy egyáltalán nem módosítja az adatokat. A körváltást és a mentést is így kezeli a szerver.
   </li>
 
   <li>
@@ -347,6 +611,18 @@
 
   <li>
     <b>UML</b> – A rendszer felépítésének és működésének ábrás bemutatására szolgáló jelölésrendszer.
+  </li>
+
+  <li>
+    <b>UNIQUE megszorítás</b> – Adatbázis-megszorítás, amely biztosítja, hogy egy oszlop értékei ne ismétlődjenek (például a felhasználónév és az e-mail cím).
+  </li>
+
+  <li>
+    <b>Unit of Work</b> – A tranzakció határát kezelő és a repositorykat összefogó megoldás (IUnitOfWork). A szolgáltatási réteg ezen keresztül indítja, véglegesíti vagy görgeti vissza a tranzakciót.
+  </li>
+
+  <li>
+    <b>Unit teszt</b> – A kód egyes kis egységeinek (például egy osztály műveleteinek) automatikus tesztelése. Az interfészeknek köszönhetően az adatbázis-kezelő teszteléskor helyettesíthető (mockolható).
   </li>
 
   <li>
@@ -362,7 +638,19 @@
   </li>
 
   <li>
+    <b>Város</b> – A játékos vagy az AI települése, amelyet telepessel lehet alapítani.
+  </li>
+
+  <li>
     <b>Vas</b> – A játék későbbi szakaszaiban felfedezhető nyersanyag, amely speciális katonai egységek gyártásához szükséges.
+  </li>
+
+  <li>
+    <b>Vezérlőpanel</b> – A játéktér alján lévő sáv, amelyen a kijelölt egység vagy épület parancsai, a nyersanyagkészlet, a termelés és a Kör befejezése gomb látható.
+  </li>
+
+  <li>
+    <b>Visszagörgetés (rollback)</b> – Hiba esetén a tranzakció visszavonása: az adatbázis a tranzakció előtti állapotában marad.
   </li>
 
   <li>
@@ -376,8 +664,10 @@
   <li>
     <b>Vizuális visszajelzés</b> – A játékfelület azonnali grafikus reakciója a játékos cselekedeteire, mondjuk ha elfogy a nyersanyag egy funkcio gombja szürke lesz tehát nem használható stb...
   </li>
+
 </ul>
 
 
 </body>
 </html>
+
