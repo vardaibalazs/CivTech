@@ -156,7 +156,7 @@ A tervezés során kiemelt szempont volt a moduláris felépítés, a mentési f
     <th>Funkció</th>
   </tr>
   <tr>
-    <td>Játéktér (Canvas)</td>
+    <td>Játéktér</td>
     <td>középen, kitöltve</td>
     <td>térkép, egységek, épületek kirajzolása, kijelölés, mozgatás</td>
   </tr>
@@ -200,7 +200,7 @@ A tervezés során kiemelt szempont volt a moduláris felépítés, a mentési f
     <li><b>ÉpületTípus (BuildingType):</b> név, alapköltség (fa, kő), termelés, max. szint, frakció-specifikus jelző.</li>
     <li><b>Technológia (Technology):</b> név, korszak, kutatási költség, előfeltétel(ek), hatás.</li>
     <li><b>AdminNapló (AuditLog):</b> ki, mikor, mit módosított (játékmechanikai érték, fiók, mentés).</li>
-</ul>s
+</ul>
 <p style="text-align: justify;">A szemantikai modell ER-diagramja az alábbi ábrán látható. (Az ábra a dokumentum mellékleteként/forrásfájlként is csatolható.)</p>
 
 <div style="text-align: center; margin: 20px 0;">
@@ -336,7 +336,7 @@ A tervezés során kiemelt szempont volt a moduláris felépítés, a mentési f
 <h2 style="text-align: justify;">4.4. Harc és sebzésszámítás</h2>
 <p style="text-align: justify;">Támadáskor a szerver a támadó és védekező tulajdonságai (támadás, védelem, HP, terep- és technológiai bónuszok) alapján számítja a sebzést, levonja a HP-ból, és a nullára csökkent egységet eltávolítja a térképről. Bázis/város védelmének megszűnése esetén elfoglalás lehetséges. <b>Kivételes eset:</b> hiányos adat → a harc nem hajtódik végre, hiba naplózva.</p>
 
-<h2 style="justify">4.5. Adminisztrátori műveletek</h2>
+<h2 style="text-align: justify">4.5. Adminisztrátori műveletek</h2>
 <p style="text-align: justify;">Minden admin-művelet előtt kötelező az „Adatbázis hitelesítés és jogosultság ellenőrzés”. Érvénytelen érték (nem szám, tartományon kívül) esetén hibaüzenet; siker esetén mentés, naplózás (ki, mikor, mit módosított), majd visszaigazolás. Az új érték a következő kör számításától érvényes. <b>Kivételes eset:</b> megszakadt kapcsolat → a módosítás nem kerül mentésre.</p>
 
 <h1 id="osztalytervek" style="text-align: justify;">5. Implementációs osztálytervek és osztálydiagram</h1>
@@ -405,15 +405,46 @@ A tervezés során kiemelt szempont volt a moduláris felépítés, a mentési f
 <h1 id="algoritmusok" style="text-align: justify;">6. Fontosabb algoritmusok és adatszerkezetek</h1>
 
 <h2 style="text-align: justify;">6.1. Térkép- és nyersanyaggenerálás</h2>
-<p style="text-align: justify;">A generálás seed alapján determinisztikus. A térkép mérete: kicsi 10×30, közepes 15×50, nagy 20×80 cella. A cellák eloszlása százalékos arányok szerint történik (erdő ~15%, mező ~20%, sivatag ~5%, víz ~25%, dzsungel ~10%, jég ~10%, tundra ~5%, hegy ~10%), a generálási szabályok betartásával (pl. erdő nem lehet jég és sivatag mellett). Az algoritmus először a bázisbiomokat helyezi el, majd a szomszédsági megkötéseknek megfelelően javítja a cellákat, végül a speciális elemeket (oázis, obelisk, vízesés, Éden kert) és a nyersanyagokat (fa, kő, vas, nemesfém, állatok) helyezi el. A hengeres topológia miatt a szélső oszlopok szomszédosak.</p>
+<p style="text-align: justify;">A generálás seed alapján determinisztikus.</p>
+<p style="text-align: justify;">A térkép mérete:</p>
+<ul style="text-align: justify;">
+  <li><b>Kicsi:</b> 10×30 cella</li>
+  <li><b>Közepes:</b> 15×50 cella</li>
+  <li><b>Nagy:</b> 20×80 cella</li>
+</ul>
+<p style="text-align: justify;">A cellák eloszlása százalékos arányok szerint történik, a generálási szabályok betartásával (pl. erdő nem lehet jég és sivatag mellett):</p>
+<ul style="text-align: justify;">
+  <li><b>Erdő:</b> ~15%</li>
+  <li><b>Mező:</b> ~20%</li>
+  <li><b>Sivatag:</b> ~5%</li>
+  <li><b>Víz:</b> ~25%</li>
+  <li><b>Dzsungel:</b> ~10%</li>
+  <li><b>Jég:</b> ~10%</li>
+  <li><b>Tundra:</b> ~5%</li>
+  <li><b>Hegy:</b> ~10%</li>
+</ul>
+<p style="text-align: justify;">Az algoritmus:</p>
+<ol style="text-align: justify;">
+  <li>Először a bázisbiomokat helyezi el.</li>
+  <li>Majd a szomszédsági megkötéseknek megfelelően javítja a cellákat.</li>
+  <li>Végül a speciális elemeket (oázis, obelisk, vízesés, Éden kert) és a nyersanyagokat (fa, kő, vas, nemesfém, állatok) helyezi el.</li>
+</ol>
+<p style="text-align: justify;">A hengeres topológia miatt a szélső oszlopok szomszédosak.</p>
 
 <h2 style="text-align: justify;">6.2. AI döntéshozatal</h2>
 <p style="text-align: justify;">Az AI a látható terület és saját erőforrásai alapján prioritásokat állít fel (terjeszkedés, védekezés, kutatás), majd egy súlyozott értékelőfüggvénnyel kiválasztja a legjobb cselekvést. Az értékelés figyelembe veszi a cselekvés hasznát, költségét és kockázatát. Ha nincs elég nyersanyag, a következő legjobb cselekvést választja. Az AI ugyanazokkal a szabályokkal játszik (nincs fog of war átlátás, nincs ingyen nyersanyag); támadáskor a 3.3.5 pont szerinti harc zajlik. Az a fél, amelynek nincs városa és egysége sem, kiesik.</p>
 
-<h2 style="text-align: justify;">6.3. Győzelmi feltételek kiértékelése</h2>
-<p style="text-align: justify;">A rendszer minden kör végén ellenőrzi a három győzelmi típust: katonai (csak egy félnek maradt városa vagy katonai egysége – a telepes is egységnek számít), gazdasági (valamely fél nemesfém-készlete eléri az adatbázisban tárolt célértéket), technológiai (a Technológiai kor összes technológiája kifejlesztve). Ha egy körben több feltétel is teljesül, a katonai → gazdasági → technológiai sorrend dönt. Hiányos/olvashatatlan adat esetén a feltétel nem teljesültnek számít, és a hiba naplózásra kerül.</p>
 
-<h2 style="justify">6.4. Adatszerkezetek</h2>
+<h2 style="text-align: justify;">6.3. Győzelmi feltételek kiértékelése</h2>
+<p style="text-align: justify;">A rendszer minden kör végén ellenőrzi a három győzelmi típust:</p>
+<ul style="text-align: justify;">
+  <li><b>Katonai:</b> csak egy félnek maradt városa vagy katonai egysége – a telepes is egységnek számít.</li>
+  <li><b>Gazdasági:</b> valamely fél nemesfém-készlete eléri az adatbázisban tárolt célértéket.</li>
+  <li><b>Technológiai:</b> a Technológiai kor összes technológiája kifejlesztve.</li>
+</ul>
+<p style="text-align: justify;">Ha egy körben több feltétel is teljesül, a katonai → gazdasági → technológiai sorrend dönt. Hiányos/olvashatatlan adat esetén a feltétel nem teljesültnek számít, és a hiba naplózásra kerül.</p>
+
+<h2 style="text-align: justify">6.4. Adatszerkezetek</h2>
 <ul style="text-align: justify;">
     <li><b>GameState:</b> a teljes játékállapot (térkép, egységek, épületek, játékosok, nyersanyagok, technológiák, aktuális kör); JSON-ban szerializálható.</li>
     <li><b>Tile:</b> terep típusa, nyersanyag, speciális elem, tulajdonos, egységek/épületek hivatkozása.</li>
