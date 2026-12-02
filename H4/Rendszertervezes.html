@@ -130,13 +130,14 @@ A tervezés során kiemelt szempont volt a moduláris felépítés, a mentési f
 
 <h2 style="text-align: justify;">2.1. Képernyők és fő nézetek</h2>
 <ul style="text-align: justify;">
-    <li><b>Kezdőképernyő / Főmenü:</b> Bejelentkezés, regisztráció, jelszó-visszaállítás, valamint az „Új játék”, „Játék betöltése” és „Beállítások” menüpontok. Innen érhető el a Help (Civilopédia) is.</li>
-    <li><b>Bejelentkezés / Regisztráció:</b> Űrlapok a hitelesítő adatok megadásához, kliensoldali validációval (e-mail formátum, jelszóerősség) és egyértelmű hibaüzenetekkel.</li>
-    <li><b>Játékparaméterek beállítása:</b> Új mérkőzés indítása előtt frakció (szárazföldi, sivatagi, dzsungel), térképméret (kicsi/közepes/nagy), AI ellenfelek száma és nehézsége, nyersanyag-kitermelési sebesség. A beállításokból JSON objektum épül, amit a kliens a backendnek küld.</li>
-    <li><b>Játéktér (fő nézet):</b> Középen a görgethető, 2D-s csempés térkép (HTML5 Canvas), amely a Földet imitálja (kelet–nyugat átjárás, északi/déli pólusok). A cellák 80×80 px-esek. A térkép elemei: erdő, mező, sivatag, víz, dzsungel, jég, tundra, hegy, valamint speciális elemek (oázis, obelisk, vízesés, Éden kert).</li>
-    <li><b>Minimap:</b> A sarokban elhelyezett áttekintő térkép a gyors tájékozódáshoz.</li>
-    <li><b>Alsó vezérlőpanel:</b> A kijelölt egységek és épületek parancsai (mozgatás, támadás, építés, toborzás, fejlesztés), valamint az aktuális nyersanyagkészlet és termelés kijelzése.</li>
-    <li><b>Felugró ablakok:</b> Technológiai fa, diplomácia és kereskedelem, mentés/betöltés menü, Help (Civilopédia), eredményképernyő.</li>
+    <li><b>Kezdőképernyő / Főmenü:</b> Bejelentkezés, regisztráció, valamint az „Új játék”, „Játék betöltése” és „Beállítások” menüpontok.</li>
+    <li><b>Bejelentkezés / Regisztráció:</b> Űrlapok a hitelesítő adatok megadásához, kliensoldali validációval.</li>
+    <li><b>Játékparaméterek beállítása:</b> Új mérkőzés indítása előtt frakció választása, térképméret, térképen lévő nyersanyagok gyakorisága, pálya tipus választása (pangea, kontinensek, szigetek), AI ellenfelek száma és nehézsége, nyersanyag-kitermelési sebesség.</li>
+    <li><b>Játéktér (fő nézet):</b> Középen a görgethető, 2D-s csempés térkép HTML alapú, amely a Földet imitálja (kelet–nyugat átjárás, északi/déli pólusok). A cellák 80×80 px-esek. A térkép elemei: erdő, mező, sivatag, víz, dzsungel, jég, tundra, hegy, valamint speciális elemek (oázis, obelisk, vízesés, Éden kert).</li>
+    <li><b>Minimap:</b> A sarokban elhelyezett áttekintő térkép a gyors tájékozódáshoz. A csapatok elhelyezését és a birodalmak településeit és határait mutatja.</li>
+    <li><b>Alsó vezérlőpanel:</b> A kijelölt egységek és épületek parancsai (mozgatás, támadás, építés, toborzás, fejlesztés).</li>
+    <li><b>Bal felső vezérlőpanel:</b> A birodalom adatait tartalmazza az aktuális nyersanyagkészletek és termelés kijelzése.</li>
+    <li><b>Felugró ablakok:</b> Technológiai fa, diplomácia és kereskedelem, mentés/betöltés menü, Help menü, eredményképernyő.</li>
 </ul>
 
 <h2 style="text-align: justify;">2.2. Vizuális visszajelzések és interakciók</h2>
@@ -145,7 +146,7 @@ A tervezés során kiemelt szempont volt a moduláris felépítés, a mentési f
     <li><b>Egységkijelölés:</b> Kattintással jelölhető ki egység; a mozgáspontok és az elérhető célmezők vizuálisan kiemelkednek. A mozgás animált, a harc eredménye összefoglaló panelen jelenik meg.</li>
     <li><b>Kör állapota:</b> A „Kör befejezése” gomb csak bejelentkezve és folyamatban lévő játékban aktív; ha maradtak mozgásponttal rendelkező egységek, megerősítő kérdés jelenik meg.</li>
     <li><b>Épületállapot:</b> Az épületek szintje (max. 10) és a következő szint költsége (1,5× szorzóval növekvő) a kijelöléskor látható.</li>
-    <li><b>Hibakezelés:</b> Szerverhiba vagy megszakadt kapcsolat esetén a kliens hibaüzenetet kap, és a kör nem zárul le (tranzakciós szemlélet).</li>
+    <li><b>Hibakezelés:</b> Szerverhiba vagy megszakadt kapcsolat esetén a kliens hibaüzenetet kap, és a kör nem zárul le.</li>
 </ul>
 
 <h2 style="text-align: justify;">2.3. Felhasználói interfész terve (layout)</h2>
@@ -183,12 +184,15 @@ A tervezés során kiemelt szempont volt a moduláris felépítés, a mentési f
 </table>
 
 <h1 id="adatmodellek" style="text-align: justify;">3. Adatmodellek</h1>
-<p style="text-align: justify;">A rendszer perzisztens adatokat kezel: felhasználói fiókokat, játékállapot-mentéseket, valamint a játékmechanikai értékeket (egységek, épületek, technológiák paraméterei), amelyeket az Admin módosíthat. Ezért relációs adatbázis-kezelőt alkalmazunk. Az alábbi alpontok a választást, a szemantikai és relációs modellt, valamint az adatbázis-kezelővel kapcsolatot tartó osztályokat írják le.</p>
+<p style="text-align: justify;">A rendszer a következő adatokat kezeli: felhasználói fiókokat, játékállapot-mentéseket, valamint a játékmechanikai értékeket (egységek, épületek, technológiák paraméterei), amelyeket az Admin módosíthat. Relációs adatbázis-kezelőt alkalmazunk. Az alábbi alpontok az adatbázis-kezelővel kapcsolatot tartó osztályokat írják le.</p>
 
 <h1 id="adatbázis kezelő kiválasztása" style="text-align: justify;">3.1. Adatbázis kezelő kiválasztása</h1>
-<p style="text-align: justify;">Az implementáció során <b>MySQL</b> relációs adatbázis-kezelőt használunk. A döntés indokai: a specifikációban már rögzített követelmény, széles körű támogatottság, jó teljesítmény, tranzakciókezelés (a körváltás és a mentés atomi kezeléséhez), valamint a C# backenddel való egyszerű integráció.</p>
-<p style="text-align: justify;">A kapcsolatot az alkalmazás funkcionális részei és az adatbázis-kezelő között <b>ADO.NET</b> (MySqlConnector szolgáltató) biztosítja, paraméterezett SQL lekérdezésekkel és tárolt eljárásokkal. A kapcsolódásokat kapcsolatkészlet (connection pooling) kezeli. Az adatelérést rétegek választják szét: a funkcionális logika (szolgáltatások) csak a <b>Repository</b> osztályokon keresztül éri el az adatbázist, így az SQL nem szivárog a játéklogikába. Minden írási művelet tranzakcióban fut; a több lépésből álló folyamatok (pl. körváltás: nyersanyag-begyűjtés + AI lépések + győzelem-ellenőrzés) egyetlen tranzakciót alkotnak, így hiba esetén az adatbázis nem módosul.</p>
-<p style="text-align: justify;">A rendszert úgy tervezzük, hogy az adatelérési réteg absztrakciója (Repository interfészek) miatt más ADO.NET-kompatibilis adatbázis-kezelőre (pl. PostgreSQL) való átállás csak a konfiguráció és a szolgáltató cseréjét igényelje.</p>
+<p style="text-align: justify;">
+  Az implementáció során <b>MySQL</b> relációs adatbázis-kezelőt használunk. A döntés indokai: a specifikációban már rögzített követelmény, széles körű támogatottság, jó teljesítmény, a körváltás és a mentés kezeléséhez, valamint a C# backenddel való egyszerű integráció.
+  A kapcsolatot az alkalmazás funkcionális részei és az adatbázis-kezelő között <b>phpMyAdmin</b> biztosítja, paraméterezett SQL lekérdezésekkel és tárolt eljárásokkal.
+  A cél hogy hiba esetén se módusoljon az adatbázis, és ne szivárogjon adat az adatbázisból.
+  A rendszert úgy tervezzük, hogy az más phpMyAdmin-kompatibilis adatbázis-kezelőre való átállást gyorsan probléma nélkül meg lehessen tenni.
+</p>
 
 <h1 id="szemantikai adatmodell" style="text-align: justify;">3.2. Szemantikai adatmodell</h1>
 <p style="text-align: justify;">A szemantikai adatmodell a rendszer azon entitásait és kapcsolatait írja le, amelyeket perzisztensen tárolunk. A fő entitások:</p>
@@ -263,7 +267,7 @@ A tervezés során kiemelt szempont volt a moduláris felépítés, a mentési f
 <p style="text-align: justify;">Normalizálás: a modell 3NF-ben van; a technológia-előfeltételek külön táblába kerültek a többértékű függőség megszüntetésére. A játékállapotot (egységek, épületek, térkép, nyersanyagok) a SaveGames.StateJson JSON oszlopban tároljuk, mivel az nagy méretű, félig strukturált és verziófüggő lehet; a metaadatok viszont relációsan, lekérdezhetően tároltak.</p>
 
 <h1 id="adatbázis osztályok" style="text-align: justify;">3.4. Az adatbázis kezelővel kapcsolatot tartó osztályok</h1>
-<p style="text-align: justify;">Az adatbázis-kezelővel a <b>Repository</b> réteg tartja a kapcsolatot. Minden entitáscsoporthoz külön repository interfész és annak MySQL-implementációja tartozik. A repository-k kizárólag CRUD műveleteket és célzott lekérdezéseket biztosítanak, paraméterezett SQL-lel; a tranzakciókezelést a szolgáltatási réteg (pl. <i>GameService</i>, <i>SaveGameService</i>) irányítja egy <i>IUnitOfWork</i> absztrakción keresztül.</p>
+<p style="text-align: justify;">Az adatbázis-kezelővel a repository réteg tartja a kapcsolatot. Minden entitáscsoporthoz külön repository interfész és annak MySQL-implementációja tartozik. A repository-k kizárólag CRUD műveleteket és célzott lekérdezéseket biztosítanak, paraméterezett SQL-lel; a tranzakciókezelést a szolgáltatási réteg (pl. <i>GameService</i>, <i>SaveGameService</i>) irányítja egy <i>IUnitOfWork</i> absztrakción keresztül.</p>
 
 <table>
   <tr>
@@ -324,20 +328,20 @@ A tervezés során kiemelt szempont volt a moduláris felépítés, a mentési f
 <p style="text-align: justify;">Ebben a fejezetben a legfontosabb feldolgozási lépések kivételes és alternatív folyamatait, valamint az egyes tevékenységek közötti adatáramlásokat dokumentáljuk. A folyamatok a szerveroldalon, tranzakcióban futnak; hiba esetén a tranzakció visszagörgetésre kerül, és a kliens hibaüzenetet kap.</p>
 
 <h2 style="text-align: justify;">4.1. Regisztráció és bejelentkezés folyamata</h2>
-<p style="text-align: justify;"><b>Regisztráció:</b> a kliens validálja az űrlapot (e-mail formátum, jelszóerősség), majd a backend ellenőrzi a felhasználónév/e-mail ütközést. Ütközés esetén hibaüzenet; siker esetén a jelszó bcrypt hash-elése után létrejön a felhasználói rekord, és a felhasználó bejelentkezik vagy a bejelentkező képernyőre irányul. <b>Kivételes eset:</b> adatbázis-hiba → tranzakció visszagörgetése, 5xx hiba, a felhasználó újrapróbálhat.</p>
-<p style="text-align: justify;"><b>Bejelentkezés:</b> a backend a megadott jelszót hash-eli és összeveti a tárolt hash-sel; siker esetén session tokent generál és küld a kliensnek, majd betölti a profilt és a mentéslistát. <b>Alternatív folyamat:</b> hibás jelszó → általános hibaüzenet („Hibás e-mail vagy jelszó!”), a rendszer nem árulja el, melyik adat hibás. <b>Kivételes eset:</b> túl sok hibás próbálkozás → brute-force védelem, ideiglenes letiltás.</p>
+<p style="text-align: justify;"><b>Regisztráció:</b> a kliens validálja az űrlapot (e-mail formátum, jelszóerősség), majd a backend ellenőrzi a felhasználónév/e-mail ütközést. Ütközés esetén hibaüzenet; siker esetén a jelszó hash-elése után létrejön a felhasználói rekord, és a felhasználó bejelentkezik vagy a bejelentkező képernyőre irányul.</p>
+<p style="text-align: justify;"><b>Bejelentkezés:</b> a backend a megadott jelszót hash-eli és összeveti a tárolt hash-sel; siker esetén session tokent generál és küld a kliensnek, majd betölti a profilt és a mentéslistát. Alternatív folyamat: hibás jelszó → általános hibaüzenet („Hibás e-mail vagy jelszó!”), a rendszer nem árulja el, melyik adat hibás, hogy minnél kevesebb információt adjon egy lehetséges hackernek. Kivételes eset: túl sok hibás próbálkozás → brute-force védelem, ideiglenes letiltás.</p>
 
 <h2 style="text-align: justify;">4.2. Játékállapot mentése és betöltése</h2>
-<p style="text-align: justify;"><b>Mentés:</b> csak biztonságos körülmények között (nincs harc) engedélyezett; a kliens összegyűjti az entitások állapotát, JSON-t épít, és REST híváson elküldi a szervernek. A szerver a SaveGames táblába írja a JSON-t és a metaadatokat egy tranzakcióban. <b>Kivételes eset:</b> megszakadt kapcsolat vagy adatbázis-hiba → a mentés nem jön létre, a kliens hibaüzenetet kap. <b>Betöltés:</b> a kliens lekéri a JSON-t, a frontend újraépíti a játékteret, a nyersanyagokat és az egységeket a mentett állapotnak megfelelően.</p>
+<p style="text-align: justify;"><b>Mentés:</b> a kliens összegyűjti az entitások állapotát, JSON-t épít, és REST híváson elküldi a szervernek. A szerver a SaveGames táblába írja a JSON-t és a metaadatokat egy tranzakcióban. Kivételes eset: megszakadt kapcsolat vagy adatbázis-hiba → a mentés nem jön létre, a kliens hibaüzenetet kap. <b>Betöltés:</b> a kliens lekéri a JSON-t, a frontend újraépíti a játékteret, a nyersanyagokat és az egységeket a mentett állapotnak megfelelően.</p>
 
 <h2 style="text-align: justify;">4.3. Kör befejezése (kritikus folyamat)</h2>
-<p style="text-align: justify;">A kör befejezése egyetlen szerveroldali tranzakció, amely egymás után meghívja a következő alfolyamatokat: (1) nyersanyagok begyűjtése, (2) AI lépések kiszámítása és végrehajtása, (3) győzelmi feltételek ellenőrzése. Ha bármelyik lépés hibára fut, a tranzakció visszagörgetésre kerül, a kör nem zárul le, és a játékos ugyanabban a körben folytathatja. <b>Alternatív folyamat:</b> ha a játékosnak maradt mozgásponttal rendelkező egysége, a kliens megerősítést kér. <b>Adatáramlás:</b> kliens → (kör befejezése kérés) → GameService → NyersanyagService → AiService → VictoryService → adatbázis (tranzakció) → kliens (frissített állapot vagy eredményképernyő).</p>
+<p style="text-align: justify;">A kör befejezése egyetlen szerveroldali tranzakció, amely egymás után meghívja a következő alfolyamatokat: (1) nyersanyagok begyűjtése, (2) AI lépések kiszámítása és végrehajtása, (3) győzelmi feltételek ellenőrzése. Ha bármelyik lépés hibára fut, a tranzakció visszagörgetésre kerül, a kör nem zárul le, és a játékos ugyanabban a körben folytathatja. Alternatív folyamat: ha a játékosnak maradt mozgásponttal rendelkező egysége, a kliens megerősítést kér.</p>
 
 <h2 style="text-align: justify;">4.4. Harc és sebzésszámítás</h2>
-<p style="text-align: justify;">Támadáskor a szerver a támadó és védekező tulajdonságai (támadás, védelem, HP, terep- és technológiai bónuszok) alapján számítja a sebzést, levonja a HP-ból, és a nullára csökkent egységet eltávolítja a térképről. Bázis/város védelmének megszűnése esetén elfoglalás lehetséges. <b>Kivételes eset:</b> hiányos adat → a harc nem hajtódik végre, hiba naplózva.</p>
+<p style="text-align: justify;">Támadáskor a szerver a támadó és védekező tulajdonságai (támadás, védelem, HP, terep- és technológiai bónuszok) alapján számítja a sebzést, levonja a HP-ból, és a nullára csökkent egységet eltávolítja a térképről. Bázis/város védelmének megszűnése esetén elfoglalás lehetséges. Kivételes eset: hiányos adat → a harc nem hajtódik végre, hiba naplózva.</p>
 
 <h2 style="text-align: justify">4.5. Adminisztrátori műveletek</h2>
-<p style="text-align: justify;">Minden admin-művelet előtt kötelező az „Adatbázis hitelesítés és jogosultság ellenőrzés”. Érvénytelen érték (nem szám, tartományon kívül) esetén hibaüzenet; siker esetén mentés, naplózás (ki, mikor, mit módosított), majd visszaigazolás. Az új érték a következő kör számításától érvényes. <b>Kivételes eset:</b> megszakadt kapcsolat → a módosítás nem kerül mentésre.</p>
+<p style="text-align: justify;">Minden admin-művelet előtt kötelező az „Adatbázis hitelesítés és jogosultság ellenőrzés”. Érvénytelen érték (nem szám, tartományon kívül) esetén hibaüzenet; siker esetén mentés, naplózás (ki, mikor, mit módosított), majd visszaigazolás. Az új érték a következő kör számításától érvényes. Kivételes eset: megszakadt kapcsolat → a módosítás nem kerül mentésre.</p>
 
 <h1 id="osztalytervek" style="text-align: justify;">5. Implementációs osztálytervek és osztálydiagram</h1>
 <p style="text-align: justify;">A backend C# nyelven, rétegezett architektúrával készül: <b>API réteg</b> (REST kontrollerek), <b>szolgáltatási réteg</b> (játéklogika), <b>doménmodell</b>, valamint <b>adatelérési réteg</b> (repository-k). A frontend JavaScript modulokra tagolódik (Renderer, InputHandler, GameState, UiController, ApiClient).</p>
