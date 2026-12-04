@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foundation - Tesztelési terv</title>
+    <style>
+    @page {
+        size: A4 portrait;
+        margin: 2.5cm;
+    }
+    html {
+        background-color: #e0e0e0;
+    }
+    body {
+        max-width: 21cm;
+        margin: 2cm auto;
+        padding: 2.5cm;
+        background-color: white;
+        box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        font-family: Arial, sans-serif;
+        box-sizing: border-box;
+    }
+    p { margin-bottom: 0; margin-top: 0.5em; line-height: 1.5; }
+    .left { text-align: left; }
+    .center { text-align: center; }
+    .right { text-align: right; }
+    .large { font-size: 22pt; }
+    .title { font-size: 26pt; }
+    .members { font-size: 16pt; }
+    .spacer { height: 1.5cm; }
+
+    .table-wrap {
+        width: 100%;
+        overflow-x: auto;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+        margin-bottom: 15px;
+    }
+    th, td {
+        border: 1px solid black;
+        padding: 8px;
+        vertical-align: top;
+        text-align: left;
+        font-size: 10.5pt;
+    }
+    th {
+        background-color: #f9f9f9;
+    }
+
+    h1 { margin-top: 1.8em; }
+    h2 { margin-top: 1.5em; }
+    h3 { margin-top: 1.3em; }
+    ul { margin-top: 0.5em; margin-bottom: 0.5em; }
+    li { margin-bottom: 0.35em; line-height: 1.45; }
+    code {
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 10pt;
+    }
+    .toc p {
+        margin-top: 0.25em;
+        line-height: 1.35;
+    }
+    .toc-sub {
+        margin-left: 1.5em;
+    }
+    .bug-box {
+        background-color: #f7f7f7;
+        border: 1px solid #cccccc;
+        padding: 14px 16px;
+        margin-top: 12px;
+        margin-bottom: 16px;
+        font-size: 10.5pt;
+        line-height: 1.5;
+    }
+
+    @media (max-width: 768px) {
+        body {
+            margin: 0;
+            padding: 18px;
+            box-shadow: none;
+        }
+        .large { font-size: 16pt; }
+        .title { font-size: 20pt; }
+        .members { font-size: 13pt; }
+        .spacer { height: 0.8cm; }
+        th, td { font-size: 9.5pt; padding: 6px; }
+    }
+    </style>
+</head>
+
+<body>
+
+<p class="left large">Csoport neve: CivTech</p>
+<p class="left large">Feladat sorszáma: H5</p>
+<p class="left large">Feladat címe: Foundation</p>
+
+<div class="spacer"></div>
+
+<p class="center title"><b>Foundation</b></p>
+<p class="center members">Tesztelési terv</p>
+
+<div class="spacer"></div>
+
+<p class="center">Gyakorlatvezető:</p>
+<p class="center large">Mileff Péter</p>
+
+<div class="spacer"></div>
+
+<p class="left members">Csoport tagok:</p>
+<br>
+
+<div class="table-wrap">
+<table>
+  <tr>
+    <td>Várdai Balázs</td>
+    <td>GEBP</td>
+    <td>vardai.balazs22@gmail.com</td>
+  </tr>
+  <tr>
+    <td>Csobádi Bence</td>
+    <td>GEBP</td>
+    <td>csobadibence@gmail.com</td>
+  </tr>
+  <tr>
+    <td>Braun Milán</td>
+    <td>GEBP</td>
+    <td>braun2006milan@gmail.com</td>
+  </tr>
+  <tr>
+    <td>Kálmán Gábor József</td>
+    <td>G1BI</td>
+    <td>gaborkalman6@gmail.com</td>
+  </tr>
+</table>
+</div>
+
+<br>
+<p class="right">2026.12.04</p>
+
+<h2>Tartalomjegyzék</h2>
+<div class="toc">
+<p><a href="#bevezetes">1. Bevezetés és a tesztelés célja</a></p>
+<p><a href="#strategia">2. Tesztelési stratégia és szintek</a></p>
+<p><a href="#kritikus-pontok">3. A Foundation rendszer kritikus pontjai és kockázatai</a></p>
+<p><a href="#utemterv">4. Tesztelési ütemterv és felelősök</a></p>
+<p><a href="#kornyezet">5. Tesztelési környezet és hibakezelés</a></p>
+<p class="toc-sub"><a href="#hibajegy-sablon">5.1 Hibajegy sablon GitHub Issues felületre</a></p>
+<p><a href="#tesztesetek">6. Részletes tesztesetek</a></p>
+<p class="toc-sub"><a href="#tc-auth">6.1 Felhasználókezelés és adminisztráció</a></p>
+<p class="toc-sub"><a href="#tc-map">6.2 Játékmenet, térkép és mentés</a></p>
+<p class="toc-sub"><a href="#tc-eco">6.3 Gazdaság, városok, épületek és kereskedelem</a></p>
+<p class="toc-sub"><a href="#tc-combat">6.4 Katonaság, technológia, körkezelés és AI</a></p>
+<p class="toc-sub"><a href="#tc-nfr">6.5 Nem-funkcionális és felületi tesztesetek</a></p>
+<p><a href="#egyetemi-teszt">7. Felhasználói elfogadási és egyetemi zárt bétatesztelés</a></p>
+<p class="toc-sub"><a href="#kerdoiv">7.1 Hallgatói értékelő kérdőív</a></p>
+</div>
+
+<h1 id="bevezetes" style="text-align: justify;">1. Bevezetés és a tesztelés célja</h1>
+<p style="text-align: justify;">Ez a dokumentum a Foundation nevű, böngészőből futtatható 2D-s, körökre osztott stratégiai játék tesztelési tervét foglalja össze. A terv a korábbi projektfázisok eredményeire épül.</p>
+<p style="text-align: justify;">A tesztelés elsődleges célja, hogy már a korai fejlesztési szakaszban kiszűrjük a játékszabályokat sértő logikai hibákat, biztosítsuk a többórás mérkőzések adatvesztés-mentes szerveroldali mentését és visszatöltését, ellenőrizzük a mesterséges intelligencia szabálykövető működését, valamint valós felhasználói visszajelzések alapján finomhangoljuk a kezelőfelületet és a játékegyensúlyt.</p>
+
+<h1 id="strategia" style="text-align: justify;">2. Tesztelési stratégia és szintek</h1>
+<p style="text-align: justify;">A szoftvert négy szinten tervezzük tesztelni:</p>
+
+<ul style="text-align: justify;">
+  <li><b>Modultesztelés:</b> A C# backend négy alrendszerének elkülönített ellenőrzése. Ebben a fázisban vizsgáljukk a matematikai és szabályalapú számításokat, pl az 1,5-szörös épületfejlesztési költségeket, a sebzésszámítást, a földgömb koordinátaátfordítást, a szomszédsági szabályokat és a győzelmi feltételek prioritási sorrendjét.</li>
+  <li><b>Integrációs és API tesztelés:</b> A böngésző kliens, az API végpontok és az SQL adatbázis közötti adatáramlás vizsgálata. Kiemelt szerepet kap a JSON pontossága, a munkamenet tokenek érvényesítése és a körváltás hibatűrése.</li>
+  <li><b>Rendszer- és teljesítménytesztelés:</b> A teljes játékmenet végigjátszása kicsi, közepes és nagy térképméreteken. Ellenőrizzük a játék átlagos képfrissítését és az AI körszámítási idejét átlagos teljesítményű laptopokon is.</li>
+  <li><b>Felhasználói elfogadási és zárt bétatesztelés:</b> Egyetemi hallgatók bevonásával végzett valódi játékmenet tesztelés, amely a kezelhetőséget, a Civilopédia érthetőségét, a játékegyensúlyt és a fejlesztők által előre nem látott esetleges bugos eseteket tárja fel.</li>
+</ul>
+
+<h1 id="kritikus-pontok" style="text-align: justify;">3. A Foundation rendszer kritikus pontjai és kockázatai</h1>
+<p style="text-align: justify;">A specifikáció és az analízis modell alapján hat olyan kritikus területet azonosítottunk, ahol egy hiba súlyosan rontaná a játékélményt vagy adatvesztést okozna. Ezekre kiemelt figyelmet fordítunk a tesztelés során:</p>
+
+<div class="table-wrap">
+<table>
+  <tr>
+    <th style="width: 24%;">Kritikus terület</th>
+    <th style="width: 36%;">Kockázat</th>
+    <th style="width: 40%;">Mire figyelünk a tesztelésnél</th>
+  </tr>
+  <tr>
+    <td><b>Mentés és visszatöltés</b></td>
+    <td>Többórás játékmenet elvesztése, sérült JSON struktúra vagy harc közben történő félkész mentés.</td>
+    <td>Harc közben a mentés gomb és végpont szigorú tiltása! visszatöltéskor minden egység pozíciójának, életerejének, épületszintjének és nyersanyagának pontos egyezősége.</td>
+  </tr>
+  <tr>
+    <td><b>Tranzakcionális körváltás</b></td>
+    <td>Internet kapcsolat megszakadása vagy szerverhiba esetén félig lefutott kör, duplázott termelés vagy beragadt AI lépés.</td>
+    <td>Hiba szimulálása körváltás közben: ellenőrizzükk hogy az adatbázis változatlan marad, és a játékos adatvesztés nélkül ugyanabban a körben folytathatja a játékot.</td>
+  </tr>
+  <tr>
+    <td><b>Pályagenerálás és földgömbmozgás</b></td>
+    <td>Tiltott tereptípus szomszédságok, elérhetetlen kezdőpozíciók vagy hibás koordináta átfordulás a pólusoknál.</td>
+    <td>Nagy számú seed végigfuttatása, a nyolc tereptípus arányainak és szomszédsági tilalmainak ellenőrzése, valamint a kelet nyugati és észak déli átlépés határérték tesztelése.</td>
+  </tr>
+  <tr>
+    <td><b>AI</b></td>
+    <td>Az AI átlát a felderítetlen területeken, negatív nyersanyagból építkezik, vagy túl lassan gondolkodik nagy pályán.</td>
+    <td>Annak ellenőrzése, hogy az AI csak a saját látómezőjében lévő cellákra reagál, minden akciójánál lefut a költséglevonás, és nagy pályán is gyors marad a gondolkodása igy a körvaltás is.</td>
+  </tr>
+  <tr>
+    <td><b>Hitelesítés és admin biztonság</b></td>
+    <td>Nyílt szövegű jelszótárolás, brute-force támadás, érvénytelen token elfogadása vagy admin saját fiókjának letiltása.</td>
+    <td>Bcrypt hash ellenőrzés, 5 hibás belépés utáni ideiglenes zárolás, kijelentkezés utáni token érvénytelenítés és az adminisztrátori korlátok tesztelése.</td>
+  </tr>
+  <tr>
+    <td><b>Kliensoldali teljesítmény és UI</b></td>
+    <td>Akadozó játékmenet, félreérthető visszajelzés nyersanyaghiánynál vagy hibás íjász lőtáv kijelzés.</td>
+    <td>80×20-as pályán sok egységgel lévő szaggatások megoldása, piros figyelmeztető szövegek megjelenése, valamint az egység- és támadáskijelölés vizuális pontossága.</td>
+  </tr>
+</table>
+</div>
+
+<h1 id="utemterv" style="text-align: justify;">4. Tesztelési ütemterv és felelősök</h1>
+<p style="text-align: justify;">A tesztelési feladatokat a csapat korábbi dokumentumokban rögzített munkamegosztása alapján osztottuk fel, így minden alrendszerhez tartozik egy tesztelő.</p>
+
+<div class="table-wrap">
+<table>
+  <tr>
+    <th style="width: 18%;">Fázis</th>
+    <th style="width: 26%;">Tesztelt terület</th>
+    <th style="width: 22%;">Felelős</th>
+    <th style="width: 34%;">Fő ellenőrzési feladatok</th>
+  </tr>
+  <tr>
+    <td><b>1. fázis</b></td>
+    <td>Felhasználókezelés, hitelesítés és adminisztráció</td>
+    <td>Csobádi Bence, Braun Milán</td>
+    <td>Regisztráció, bcrypt hash, brute-force zárolás, tokenek, admin balance validáció és naplózás ellenőrzése.</td>
+  </tr>
+  <tr>
+    <td><b>2. fázis</b></td>
+    <td>Játékmenet, térkép, pályagenerálás és mentés</td>
+    <td>Várdai Balázs</td>
+    <td>Tereptípus arányok, szomszédsági szabályok, földgömb átfordulás, JSON mentés és visszatöltés vizsgálata.</td>
+  </tr>
+  <tr>
+    <td><b>3. fázis</b></td>
+    <td>Gazdaság, városok, épületek és kereskedelem</td>
+    <td>Kálmán Gábor József</td>
+    <td>Nyersanyag-levonás, 1–10-es szintfejlesztés, frakció specifikus épületek és az AI alkudozás algoritmus tesztelése.</td>
+  </tr>
+  <tr>
+    <td><b>4. fázis</b></td>
+    <td>Katonaság, technológia, körkezelés és AI</td>
+    <td>Várdai Balázs, Csobádi Bence</td>
+    <td>Harc és sebzésszámítás, technológiai előfeltételek, tranzakcionális körváltás és győzelmi prioritás ellenőrzése.</td>
+  </tr>
+  <tr>
+    <td><b>5. fázis</b></td>
+    <td>Egyetemi zárt bétateszt és hibajavítás</td>
+    <td>Teljes CivTech csapat</td>
+    <td>10–15 hallgató bevonása, kérdőívek kiértékelése, GitHub Issues hibajegyek kezelése és végső balance hangolás.</td>
+  </tr>
+</table>
+</div>
+
+<h1 id="kornyezet" style="text-align: justify;">5. Tesztelési környezet és hibakezelés</h1>
+<ul style="text-align: justify;">
+  <li><b>Kliensoldal:</b> Asztali számítógépek és laptopok egérrel és billentyűzettel, Google Chrome, Mozilla Firefox és Microsoft Edge böngészők legfrissebb verzióin, 1920×1080 felbontáson.</li>
+  <li><b>Szerver és adatbázis:</b> C# alapú backend tesztpéldány MySQL tesztadatbázissal, ami minden tesztciklus előtt alaphelyzetbe állítható.</li>
+  <li><b>Hibakövetés:</b> Minden előjöttt hibát a csapat GitHub repójában rögzítünk az Issues felületen. A hibajegyeket négy súlyossági kategóriába soroljuk: kritikus, magas, közepes és alacsony.</li>
+  <li><b>Elfogadási kritérium:</b> Egy verzió akkor tekinthető leadhatónak, ha nem marad benne kritikus vagy magas súlyosságú nyitott hiba, és az alábbi tesztesetek teljes köre sikeresen lefut.</li>
+</ul>
+
+<h2 id="hibajegy-sablon" style="text-align: justify;">5.1 Hibajegy sablon GitHub Issues felületre</h2>
+<p style="text-align: justify;">Minden tesztelő bug jelentése az alábbi egységes formátumban kerül rögzítésre, példa:</p>
+
+<div class="bug-box">
+  <b>Hibajegy címe:</b> Rövid, egyértelmű összefoglaló a hibáról, például: Mentés gomb aktív marad harc közben<br>
+  <b>Érintett alrendszer:</b> 2. Játékmenet, Térkép és Mentés<br>
+  <b>Súlyosság:</b> Kritikus / Magas / Közepes / Alacsony<br>
+  <b>Környezet:</b> Böngésző típusa és verziója, képernyőfelbontás, térképméret<br>
+  <b>Reprodukálási lépések:</b><br>
+  1. Új mérkőzés indítása közepes pályán.<br>
+  2. Egység kijelölése és támadás indítása ellenséges egység ellen.<br>
+  3. A szünet menü megnyitása a támadás lefutása közben.<br>
+  <b>Várt eredmény:</b> A Save Game gomb inaktív és a szerver elutasítja a mentési kérést.<br>
+  <b>Tényleges eredmény:</b> A Save Game gomb kattintható marad és hiányos állapotot ment.<br>
+  <b>Melléklet:</b> Képernyőkép vagy böngésző konzol hibaüzenet.
+</div>
+
+<h1 id="tesztesetek" style="text-align: justify;">6. Részletes tesztesetek</h1>
+
+<h2 id="tc-auth" style="text-align: justify;">6.1 Felhasználókezelés, adminisztráció</h2>
+<div class="table-wrap">
+<table>
+  <tr>
+    <th style="width: 10%;">ID</th>
+    <th style="width: 24%;">Tesztelt funkció</th>
+    <th style="width: 33%;">Előfeltétel és lépések</th>
+    <th style="width: 33%;">Elvárt eredmény</th>
+  </tr>
+  <tr>
+    <td>01</td>
+    <td>Regisztráció ütközésvizsgálata</td>
+    <td>Létező e-mail címmel vagy felhasználónévvel történő regisztrációs kísérlet.</td>
+    <td>A szerver elutasítja a kérést, nem jön létre duplikált adat, a felület egyértelmű hibaüzenetet ír ki.</td>
+  </tr>
+  <tr>
+    <td>02</td>
+    <td>Sikeres bejelentkezés és kijelentkezés</td>
+    <td>Helyes adatokkal belépés, majd kijelentkezés.</td>
+    <td>Belépéskor aktív session token jön létre, kijelentkezéskor a token törlődik és érvénytelenedik, visszalépéssel nem érhető el a játék.</td>
+  </tr>
+  <tr>
+    <td>03</td>
+    <td>Brute force védelem</td>
+    <td>Aktív fiókhoz egymás után 5 alkalommal hibás jelszó megadása.</td>
+    <td>A rendszer egységes hibaüzenetet ad, az 5. hiba után ideiglenesen zárolja a fiókot a beállított időtartamra.</td>
+  </tr>
+  <tr>
+    <td>04</td>
+    <td>Admin saját fiók védelme és balance validáció</td>
+    <td>Admin saját fiókját próbálja törölni, majd egy egység életerejét negatív számra módosítja.</td>
+    <td>Mindkét művelet elutasításra kerül, a jogosulatlan vagy tartományon kívüli érték nem íródik be az adatbázisba.</td>
+  </tr>
+</table>
+</div>
+
+<h2 id="tc-map" style="text-align: justify;">6.2 Játékmenet, térkép és mentés</h2>
+<div class="table-wrap">
+<table>
+  <tr>
+    <th style="width: 10%;">ID</th>
+    <th style="width: 24%;">Tesztelt funkció</th>
+    <th style="width: 33%;">Előfeltétel és lépések</th>
+    <th style="width: 33%;">Elvárt eredmény</th>
+  </tr>
+  <tr>
+    <td>05</td>
+    <td>Pályagenerálás arányai és szomszédsági szabályai</td>
+    <td>10 új közepes pálya generálása eltérő seed értékekkel.</td>
+    <td>A jég csak az északi és déli póluson jelenik meg; erdő és dzsungel nem érintkezik jéggel vagy sivataggal; sivatag nem szomszédos jéggel vagy tundrával.</td>
+  </tr>
+  <tr>
+    <td>06</td>
+    <td>Földgömb koordináta átffordulás</td>
+    <td>50 széles pályán egység léptetése a keleti peremen túlra, majd a 10. oszlopból északra.</td>
+    <td>Keleten a nyugati szélre érkezik meg, északon pedig a 35. oszlopba fordul át hiba nélkül.</td>
+  </tr>
+  <tr>
+    <td>07</td>
+    <td>Mentés tiltása harc közben</td>
+    <td>Harc kezdeményezése közben a mentés gomb megnyomása vagy közvetlen API kérés küldése.</td>
+    <td>A felületen a mentés gomb inaktív, a backend pedig elutasítja a mentési kérést.</td>
+  </tr>
+  <tr>
+    <td>08</td>
+    <td>Mentés és teljes visszatöltés</td>
+    <td>Biztonságos állapotban mentés készítése, kilépés, majd a mentés betöltése.</td>
+    <td>A körszám, a térkép, a városok, az épületek szintjei, a nyersanyagkészlet és az egységek életereje pontosan megegyezik a mentéskori állapottal.</td>
+  </tr>
+</table>
+</div>
+
+<h2 id="tc-eco" style="text-align: justify;">6.3 Gazdaság, városok, épületek és kereskedelem</h2>
+<div class="table-wrap">
+<table>
+  <tr>
+    <th style="width: 10%;">ID</th>
+    <th style="width: 24%;">Tesztelt funkció</th>
+    <th style="width: 33%;">Előfeltétel és lépések</th>
+    <th style="width: 33%;">Elvárt eredmény</th>
+  </tr>
+  <tr>
+    <td>09</td>
+    <td>Nyersanyag-költség levonása hiány esetén</td>
+    <td>Városháza vagy Laktanya építése a szükségesnél kevesebb Fa készlettel.</td>
+    <td>A felület piros szöveggel jelzi a hiányt, a szerver megakadályozza a tranzakciót, a készlet nem csökken.</td>
+  </tr>
+  <tr>
+    <td>10</td>
+    <td>Épület fejlesztése 10es szintig</td>
+    <td>Farm fejlesztése 1-es szintről 10 es szintig, majd 11es szint megkísérlése.</td>
+    <td>A költség szintenként 1,5-szörösére nő, 10-es szinten a termelés +250 Élelem/kör, további fejlesztés nem lehetséges.</td>
+  </tr>
+  <tr>
+    <td>11</td>
+    <td>Frakcióspecifikus épület saját biomon</td>
+    <td>Sivatagi Nép  bazárt épít sivatagi cellán, majd idegen mező cellán.</td>
+    <td>Saját biomon azonnal 2-es szinten jön létre, idegen biomon 1-es szinten.</td>
+  </tr>
+  <tr>
+    <td>12</td>
+    <td>Kereskedelem előfeltétele és AI alku</td>
+    <td>Kereskedelmi ablak nyitása Piac nélkül, majd Piac felépítése után ajánlat küldése az AInak.</td>
+    <td>Piac és Városháza nélkül a felület zárolt utána az AI a saját hiánya és diplomáciai viszonya alapján elfogadja, elutasítja vagy plusz Nemesfémet kér.</td>
+  </tr>
+</table>
+</div>
+
+<h2 id="tc-combat" style="text-align: justify;">6.4 Katonaság, technológia, körkezelés és AI</h2>
+<div class="table-wrap">
+<table>
+  <tr>
+    <th style="width: 10%;">ID</th>
+    <th style="width: 24%;">Tesztelt funkció</th>
+    <th style="width: 33%;">Előfeltétel és lépések</th>
+    <th style="width: 33%;">Elvárt eredmény</th>
+  </tr>
+  <tr>
+    <td>13</td>
+    <td>Harc, sebzés és egység elpusztulása</td>
+    <td>Íjász támadása lőtávon belüli, alacsony életerejű ellenséges egységre.</td>
+    <td>A lőtáv fehér határral, a célpont pirossal kiemelődik; 0 HP elérésekor az egység eltűnik a térképről.</td>
+  </tr>
+  <tr>
+    <td>14</td>
+    <td>Technológiai előfeltételek és vízi mozgás</td>
+    <td>Egység léptetése Víz cellára Hajóépítés előtt, majd a technológia kikutatása után.</td>
+    <td>Előfeltételek nélkül a kutatás nem indítható, aa Víz cella csak a Hajóépítés feloldása után válik járhatóvá.</td>
+  </tr>
+  <tr>
+    <td>15</td>
+    <td>Tranzakcionális körváltás hiba esetén</td>
+    <td>Kör befejezése gomb megnyomása, közben adatbázishiba szimulálása az AI fázisban.</td>
+    <td>A tranzakció visszamegy, a játékos hibaüzenetet kap, a körszám és a nyersanyagok változatlanok maradnak.</td>
+  </tr>
+  <tr>
+    <td>16</td>
+    <td>Győzelmi feltételek prioritási sorrendje</td>
+    <td>Olyan kör vége, ahol egyidejűleg teljesül a katonai és a gazdasági győzelmi feltétel is.</td>
+    <td>A rendszer a rögzített katonai, gazdasági, technológiai sorrend alapján katonai győzelmet hirdet.</td>
+  </tr>
+</table>
+</div>
+
+<h2 id="tc-nfr" style="text-align: justify;">6.5 Nem funkcionális és felületi tesztesetek</h2>
+<div class="table-wrap">
+<table>
+  <tr>
+    <th style="width: 10%;">ID</th>
+    <th style="width: 24%;">Tesztelt jellemző</th>
+    <th style="width: 33%;">Vizsgálat módja</th>
+    <th style="width: 33%;">Elvárt eredmény</th>
+  </tr>
+  <tr>
+    <td>17</td>
+    <td>Teljesítmény és AI válaszidő</td>
+    <td>Nagy, 20×80-as pályán 5 AI ellenféllel több kör lejátszása átlagos laptopon.</td>
+    <td>A játékmenet folyamatos és akadásmentes, az AI körszámítása pár másodpercen belül lefut.</td>
+  </tr>
+  <tr>
+    <td>18</td>
+    <td>Help rendszer és első indítási tippek</td>
+    <td>Új fiókkal első mérkőzés indítása, majd a Civilopédia menü megnyitása.</td>
+    <td>Első indításkor megjelennek az irányítási tippek, a Help menüben pedig olvashatók az egységek, épületek és technológiák adatai.</td>
+  </tr>
+</table>
+</div>
+
+<h1 id="egyetemi-teszt" style="text-align: justify;">7. Felhasználói elfogadási és egyetemi zárt bétatesztelés</h1>
+<p style="text-align: justify;">A fejlesztői tesztek lezárása után a rendszer gyakorlati használhatóságát egyetemi környezetben, 10–15 önkéntes hallgató és szaktárs bevonásával tervezzük ellenőrizni. Mivel a résztvevők nem ismerik a forráskódot és a belső felépítést, valós játékosként tudnak rávilágítani a félreérthető felületekre és az egyensúlyi problémákra.</p>
+
+<ul style="text-align: justify;">
+  <li><b>Tesztelés lebonyolítása:</b> A résztvevők saját laptopjaikról, böngészőből kapnak hozzáférést a tesztszerverhez, ahol egy teljes rövid mérkőzést játszanak végig. A teszt előtt csak a játék beépített tippjeire és a Civilopédia leírására támaszkodhatnak.</li>
+  <li><b>Fókuszterületek:</b> Vizsgáljuk a menük átláthatóságát, a felugró ablakok kezelhetőségét, a három frakció elit egységeinek és speciális épületeinek erőegyensúlyát, az AI nehézségi szintjeinek élményét, valamint az eltérő böngészőkben és felbontásokon jelentkező megjelenítési hibákat.</li>
+  <li><b>Visszajelzések feldolgozása:</b> A játék után a hallgatók az alábbi kérdőív kitöltésével értékelik a szoftvert. A beérkező hibajelentéseket felvesszük GitHub Issues-ba, a balancera vonatkozó észrevételek alapján pedig az Admin felületen finomhangoljuk a játék beállitasait.</li>
+</ul>
+
+<h2 id="kerdoiv" style="text-align: justify;">7.1 Hallgatói értékelő kérdőív</h2>
+<p style="text-align: justify;">A bétateszt végén minden résztvevő az alábbi szempontok mentén, 1-től 5-ig terjedő skálán és szöveges megjegyzésekkel értékeli a játékot:</p>
+
+<div class="table-wrap">
+<table>
+  <tr>
+    <th style="width: 10%;">Sorszám</th>
+    <th style="width: 30%;">Értékelt szempont</th>
+    <th style="width: 40%;">Kérdés a tesztelő felé</th>
+    <th style="width: 20%;">Értékelés módja</th>
+  </tr>
+  <tr>
+    <td>1.</td>
+    <td>Menük és kezelőfelület</td>
+    <td>Mennyire volt egyértelmű a főmenü, a Piac, a Technológiai fa és az in-game menü használata?</td>
+    <td>1–5 skála</td>
+  </tr>
+  <tr>
+    <td>2.</td>
+    <td>Játékmenet érthetősége</td>
+    <td>Elegendő segítséget nyújtottak az első indítási tippek és a Civilopédia a szabályok megértéséhez?</td>
+    <td>1–5 skála</td>
+  </tr>
+  <tr>
+    <td>3.</td>
+    <td>Frakciók egyensúlya</td>
+    <td>Kiegyensúlyozottnak érezted a Szárazföldi, a Sivatagi és a Dzsungel frakciók erejét?</td>
+    <td>1–5 skála</td>
+  </tr>
+  <tr>
+    <td>4.</td>
+    <td>AI nehézsége és viselkedése</td>
+    <td>Kihívást jelentőnek és logikusnak tűntek a gépi ellenfelek lépései és kereskedelmi döntései?</td>
+    <td>1–5 skála</td>
+  </tr>
+  <tr>
+    <td>5.</td>
+    <td>Teljesítmény és stabilitás</td>
+    <td>Akadásmentesen futott a térkép és a körváltás a saját laptopodon és böngésződben?</td>
+    <td>1–5 skála</td>
+  </tr>
+  <tr>
+    <td>6.</td>
+    <td>Tapasztalt hibák és javaslatok</td>
+    <td>Találkoztál-e hibával, félreérthető felirattal vagy hiányzó funkcióval a játék során?</td>
+    <td>Szabad szöveges válasz</td>
+  </tr>
+</table>
+</div>
+
+</body>
+</html>
