@@ -1,0 +1,309 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "F:\\Foundation_Backend_Skeleton\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{22222222-2222-4222-8222-222222222222}|Foundation.Logic\\Foundation.Logic.csproj|f:\\foundation_backend_skeleton\\foundation.logic\\vezerlok\\terkepgenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{22222222-2222-4222-8222-222222222222}|Foundation.Logic\\Foundation.Logic.csproj|solutionrelative:foundation.logic\\vezerlok\\terkepgenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{22222222-2222-4222-8222-222222222222}|Foundation.Logic\\Foundation.Logic.csproj|f:\\foundation_backend_skeleton\\foundation.logic\\vezerlok\\korkezelo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{22222222-2222-4222-8222-222222222222}|Foundation.Logic\\Foundation.Logic.csproj|solutionrelative:foundation.logic\\vezerlok\\korkezelo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{22222222-2222-4222-8222-222222222222}|Foundation.Logic\\Foundation.Logic.csproj|f:\\foundation_backend_skeleton\\foundation.logic\\vezerlok\\harckezelo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{22222222-2222-4222-8222-222222222222}|Foundation.Logic\\Foundation.Logic.csproj|solutionrelative:foundation.logic\\vezerlok\\harckezelo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{22222222-2222-4222-8222-222222222222}|Foundation.Logic\\Foundation.Logic.csproj|f:\\foundation_backend_skeleton\\foundation.logic\\vezerlok\\gyozelemellenorzo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{22222222-2222-4222-8222-222222222222}|Foundation.Logic\\Foundation.Logic.csproj|solutionrelative:foundation.logic\\vezerlok\\gyozelemellenorzo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{22222222-2222-4222-8222-222222222222}|Foundation.Logic\\Foundation.Logic.csproj|f:\\foundation_backend_skeleton\\foundation.logic\\vezerlok\\aivezerlo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{22222222-2222-4222-8222-222222222222}|Foundation.Logic\\Foundation.Logic.csproj|solutionrelative:foundation.logic\\vezerlok\\aivezerlo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{22222222-2222-4222-8222-222222222222}|Foundation.Logic\\Foundation.Logic.csproj|f:\\foundation_backend_skeleton\\foundation.logic\\szolgaltatasok\\jatekszolgaltatas.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{22222222-2222-4222-8222-222222222222}|Foundation.Logic\\Foundation.Logic.csproj|solutionrelative:foundation.logic\\szolgaltatasok\\jatekszolgaltatas.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{22222222-2222-4222-8222-222222222222}|Foundation.Logic\\Foundation.Logic.csproj|f:\\foundation_backend_skeleton\\foundation.logic\\szolgaltatasok\\hitelesitoszolgaltatas.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{22222222-2222-4222-8222-222222222222}|Foundation.Logic\\Foundation.Logic.csproj|solutionrelative:foundation.logic\\szolgaltatasok\\hitelesitoszolgaltatas.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{22222222-2222-4222-8222-222222222222}|Foundation.Logic\\Foundation.Logic.csproj|f:\\foundation_backend_skeleton\\foundation.logic\\szolgaltatasok\\adminszolgaltatas.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{22222222-2222-4222-8222-222222222222}|Foundation.Logic\\Foundation.Logic.csproj|solutionrelative:foundation.logic\\szolgaltatasok\\adminszolgaltatas.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{22222222-2222-4222-8222-222222222222}|Foundation.Logic\\Foundation.Logic.csproj|f:\\foundation_backend_skeleton\\foundation.logic\\interfaces\\inaplorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{22222222-2222-4222-8222-222222222222}|Foundation.Logic\\Foundation.Logic.csproj|solutionrelative:foundation.logic\\interfaces\\inaplorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{22222222-2222-4222-8222-222222222222}|Foundation.Logic\\Foundation.Logic.csproj|f:\\foundation_backend_skeleton\\foundation.logic\\interfaces\\imentesrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{22222222-2222-4222-8222-222222222222}|Foundation.Logic\\Foundation.Logic.csproj|solutionrelative:foundation.logic\\interfaces\\imentesrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{22222222-2222-4222-8222-222222222222}|Foundation.Logic\\Foundation.Logic.csproj|f:\\foundation_backend_skeleton\\foundation.logic\\interfaces\\ifelhasznalorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{22222222-2222-4222-8222-222222222222}|Foundation.Logic\\Foundation.Logic.csproj|solutionrelative:foundation.logic\\interfaces\\ifelhasznalorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{22222222-2222-4222-8222-222222222222}|Foundation.Logic\\Foundation.Logic.csproj|f:\\foundation_backend_skeleton\\foundation.logic\\interfaces\\ibalancerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{22222222-2222-4222-8222-222222222222}|Foundation.Logic\\Foundation.Logic.csproj|solutionrelative:foundation.logic\\interfaces\\ibalancerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{33333333-3333-4333-8333-333333333333}|Foundation.Api\\Foundation.Api.csproj|f:\\foundation_backend_skeleton\\foundation.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{33333333-3333-4333-8333-333333333333}|Foundation.Api\\Foundation.Api.csproj|solutionrelative:foundation.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{33333333-3333-4333-8333-333333333333}|Foundation.Api\\Foundation.Api.csproj|f:\\foundation_backend_skeleton\\foundation.api\\controllers\\gamecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{33333333-3333-4333-8333-333333333333}|Foundation.Api\\Foundation.Api.csproj|solutionrelative:foundation.api\\controllers\\gamecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{33333333-3333-4333-8333-333333333333}|Foundation.Api\\Foundation.Api.csproj|f:\\foundation_backend_skeleton\\foundation.api\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{33333333-3333-4333-8333-333333333333}|Foundation.Api\\Foundation.Api.csproj|solutionrelative:foundation.api\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{33333333-3333-4333-8333-333333333333}|Foundation.Api\\Foundation.Api.csproj|f:\\foundation_backend_skeleton\\foundation.api\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{33333333-3333-4333-8333-333333333333}|Foundation.Api\\Foundation.Api.csproj|solutionrelative:foundation.api\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{33333333-3333-4333-8333-333333333333}|Foundation.Api\\Foundation.Api.csproj|f:\\foundation_backend_skeleton\\foundation.api\\foundation.api.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{33333333-3333-4333-8333-333333333333}|Foundation.Api\\Foundation.Api.csproj|solutionrelative:foundation.api\\foundation.api.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "TerkepGenerator.cs",
+              "DocumentMoniker": "F:\\Foundation_Backend_Skeleton\\Foundation.Logic\\Vezerlok\\TerkepGenerator.cs",
+              "RelativeDocumentMoniker": "Foundation.Logic\\Vezerlok\\TerkepGenerator.cs",
+              "ToolTip": "F:\\Foundation_Backend_Skeleton\\Foundation.Logic\\Vezerlok\\TerkepGenerator.cs",
+              "RelativeToolTip": "Foundation.Logic\\Vezerlok\\TerkepGenerator.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T11:11:26.384Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Korkezelo.cs",
+              "DocumentMoniker": "F:\\Foundation_Backend_Skeleton\\Foundation.Logic\\Vezerlok\\Korkezelo.cs",
+              "RelativeDocumentMoniker": "Foundation.Logic\\Vezerlok\\Korkezelo.cs",
+              "ToolTip": "F:\\Foundation_Backend_Skeleton\\Foundation.Logic\\Vezerlok\\Korkezelo.cs",
+              "RelativeToolTip": "Foundation.Logic\\Vezerlok\\Korkezelo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T11:11:24.978Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "HarcKezelo.cs",
+              "DocumentMoniker": "F:\\Foundation_Backend_Skeleton\\Foundation.Logic\\Vezerlok\\HarcKezelo.cs",
+              "RelativeDocumentMoniker": "Foundation.Logic\\Vezerlok\\HarcKezelo.cs",
+              "ToolTip": "F:\\Foundation_Backend_Skeleton\\Foundation.Logic\\Vezerlok\\HarcKezelo.cs",
+              "RelativeToolTip": "Foundation.Logic\\Vezerlok\\HarcKezelo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T11:11:23.3Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "GyozelemEllenorzo.cs",
+              "DocumentMoniker": "F:\\Foundation_Backend_Skeleton\\Foundation.Logic\\Vezerlok\\GyozelemEllenorzo.cs",
+              "RelativeDocumentMoniker": "Foundation.Logic\\Vezerlok\\GyozelemEllenorzo.cs",
+              "ToolTip": "F:\\Foundation_Backend_Skeleton\\Foundation.Logic\\Vezerlok\\GyozelemEllenorzo.cs",
+              "RelativeToolTip": "Foundation.Logic\\Vezerlok\\GyozelemEllenorzo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T11:11:14.016Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AIVezerlo.cs",
+              "DocumentMoniker": "F:\\Foundation_Backend_Skeleton\\Foundation.Logic\\Vezerlok\\AIVezerlo.cs",
+              "RelativeDocumentMoniker": "Foundation.Logic\\Vezerlok\\AIVezerlo.cs",
+              "ToolTip": "F:\\Foundation_Backend_Skeleton\\Foundation.Logic\\Vezerlok\\AIVezerlo.cs",
+              "RelativeToolTip": "Foundation.Logic\\Vezerlok\\AIVezerlo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T11:11:09.84Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "JatekSzolgaltatas.cs",
+              "DocumentMoniker": "F:\\Foundation_Backend_Skeleton\\Foundation.Logic\\Szolgaltatasok\\JatekSzolgaltatas.cs",
+              "RelativeDocumentMoniker": "Foundation.Logic\\Szolgaltatasok\\JatekSzolgaltatas.cs",
+              "ToolTip": "F:\\Foundation_Backend_Skeleton\\Foundation.Logic\\Szolgaltatasok\\JatekSzolgaltatas.cs",
+              "RelativeToolTip": "Foundation.Logic\\Szolgaltatasok\\JatekSzolgaltatas.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAQwBMAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T11:10:49.672Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "HitelesitoSzolgaltatas.cs",
+              "DocumentMoniker": "F:\\Foundation_Backend_Skeleton\\Foundation.Logic\\Szolgaltatasok\\HitelesitoSzolgaltatas.cs",
+              "RelativeDocumentMoniker": "Foundation.Logic\\Szolgaltatasok\\HitelesitoSzolgaltatas.cs",
+              "ToolTip": "F:\\Foundation_Backend_Skeleton\\Foundation.Logic\\Szolgaltatasok\\HitelesitoSzolgaltatas.cs",
+              "RelativeToolTip": "Foundation.Logic\\Szolgaltatasok\\HitelesitoSzolgaltatas.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T11:10:48.208Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "AdminSzolgaltatas.cs",
+              "DocumentMoniker": "F:\\Foundation_Backend_Skeleton\\Foundation.Logic\\Szolgaltatasok\\AdminSzolgaltatas.cs",
+              "RelativeDocumentMoniker": "Foundation.Logic\\Szolgaltatasok\\AdminSzolgaltatas.cs",
+              "ToolTip": "F:\\Foundation_Backend_Skeleton\\Foundation.Logic\\Szolgaltatasok\\AdminSzolgaltatas.cs",
+              "RelativeToolTip": "Foundation.Logic\\Szolgaltatasok\\AdminSzolgaltatas.cs",
+              "ViewState": "AgIAACYAAAAAAAAAAAAwwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T11:10:40.74Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "INaploRepository.cs",
+              "DocumentMoniker": "F:\\Foundation_Backend_Skeleton\\Foundation.Logic\\Interfaces\\INaploRepository.cs",
+              "RelativeDocumentMoniker": "Foundation.Logic\\Interfaces\\INaploRepository.cs",
+              "ToolTip": "F:\\Foundation_Backend_Skeleton\\Foundation.Logic\\Interfaces\\INaploRepository.cs",
+              "RelativeToolTip": "Foundation.Logic\\Interfaces\\INaploRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T11:10:38.442Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "IMentesRepository.cs",
+              "DocumentMoniker": "F:\\Foundation_Backend_Skeleton\\Foundation.Logic\\Interfaces\\IMentesRepository.cs",
+              "RelativeDocumentMoniker": "Foundation.Logic\\Interfaces\\IMentesRepository.cs",
+              "ToolTip": "F:\\Foundation_Backend_Skeleton\\Foundation.Logic\\Interfaces\\IMentesRepository.cs",
+              "RelativeToolTip": "Foundation.Logic\\Interfaces\\IMentesRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T11:10:37.216Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "IFelhasznaloRepository.cs",
+              "DocumentMoniker": "F:\\Foundation_Backend_Skeleton\\Foundation.Logic\\Interfaces\\IFelhasznaloRepository.cs",
+              "RelativeDocumentMoniker": "Foundation.Logic\\Interfaces\\IFelhasznaloRepository.cs",
+              "ToolTip": "F:\\Foundation_Backend_Skeleton\\Foundation.Logic\\Interfaces\\IFelhasznaloRepository.cs",
+              "RelativeToolTip": "Foundation.Logic\\Interfaces\\IFelhasznaloRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T11:10:35.949Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "IBalanceRepository.cs",
+              "DocumentMoniker": "F:\\Foundation_Backend_Skeleton\\Foundation.Logic\\Interfaces\\IBalanceRepository.cs",
+              "RelativeDocumentMoniker": "Foundation.Logic\\Interfaces\\IBalanceRepository.cs",
+              "ToolTip": "F:\\Foundation_Backend_Skeleton\\Foundation.Logic\\Interfaces\\IBalanceRepository.cs",
+              "RelativeToolTip": "Foundation.Logic\\Interfaces\\IBalanceRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T11:10:33.58Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "GameController.cs",
+              "DocumentMoniker": "F:\\Foundation_Backend_Skeleton\\Foundation.Api\\Controllers\\GameController.cs",
+              "RelativeDocumentMoniker": "Foundation.Api\\Controllers\\GameController.cs",
+              "ToolTip": "F:\\Foundation_Backend_Skeleton\\Foundation.Api\\Controllers\\GameController.cs",
+              "RelativeToolTip": "Foundation.Api\\Controllers\\GameController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T11:08:55.065Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "F:\\Foundation_Backend_Skeleton\\Foundation.Api\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "Foundation.Api\\Controllers\\AuthController.cs",
+              "ToolTip": "F:\\Foundation_Backend_Skeleton\\Foundation.Api\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "Foundation.Api\\Controllers\\AuthController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T11:07:39.481Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "AdminController.cs",
+              "DocumentMoniker": "F:\\Foundation_Backend_Skeleton\\Foundation.Api\\Controllers\\AdminController.cs",
+              "RelativeDocumentMoniker": "Foundation.Api\\Controllers\\AdminController.cs",
+              "ToolTip": "F:\\Foundation_Backend_Skeleton\\Foundation.Api\\Controllers\\AdminController.cs",
+              "RelativeToolTip": "Foundation.Api\\Controllers\\AdminController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T11:05:13.721Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Program.cs",
+              "DocumentMoniker": "F:\\Foundation_Backend_Skeleton\\Foundation.Api\\Program.cs",
+              "RelativeDocumentMoniker": "Foundation.Api\\Program.cs",
+              "ToolTip": "F:\\Foundation_Backend_Skeleton\\Foundation.Api\\Program.cs",
+              "RelativeToolTip": "Foundation.Api\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAABaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T11:05:03.399Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Foundation.Api",
+              "DocumentMoniker": "F:\\Foundation_Backend_Skeleton\\Foundation.Api\\Foundation.Api.csproj",
+              "RelativeDocumentMoniker": "Foundation.Api\\Foundation.Api.csproj",
+              "ToolTip": "F:\\Foundation_Backend_Skeleton\\Foundation.Api\\Foundation.Api.csproj",
+              "RelativeToolTip": "Foundation.Api\\Foundation.Api.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-12-05T11:04:56.393Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
