@@ -7,5 +7,6 @@
   <ItemGroup>
     <ProjectReference Include="..\Foundation.Models\Foundation.Models.csproj" />
     <ProjectReference Include="..\Foundation.Logic\Foundation.Logic.csproj" />
+    <ProjectReference Include="..\Foundation.Data\Foundation.Data.csproj" />
   </ItemGroup>
 </Project>

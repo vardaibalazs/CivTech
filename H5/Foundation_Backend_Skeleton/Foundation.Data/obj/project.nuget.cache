@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "dgSpecHash": "b3+sDx1V4Zk=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\csben\\Documents\\szofttech\\CivTech\\H5\\Foundation_Backend_Skeleton\\Foundation.Data\\Foundation.Data.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\csben\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\7.0.1\\microsoft.extensions.logging.abstractions.7.0.1.nupkg.sha512",
+    "C:\\Users\\csben\\.nuget\\packages\\mysqlconnector\\2.3.7\\mysqlconnector.2.3.7.nupkg.sha512",
+    "C:\\Users\\csben\\.nuget\\packages\\microsoft.netcore.app.ref\\8.0.34\\microsoft.netcore.app.ref.8.0.34.nupkg.sha512",
+    "C:\\Users\\csben\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\8.0.34\\microsoft.windowsdesktop.app.ref.8.0.34.nupkg.sha512",
+    "C:\\Users\\csben\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\8.0.34\\microsoft.aspnetcore.app.ref.8.0.34.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'MySqlConnector' 2.3.7 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-473q-m89c-ghf8",
+      "projectPath": "C:\\Users\\csben\\Documents\\szofttech\\CivTech\\H5\\Foundation_Backend_Skeleton\\Foundation.Data\\Foundation.Data.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\csben\\Documents\\szofttech\\CivTech\\H5\\Foundation_Backend_Skeleton\\Foundation.Data\\Foundation.Data.csproj",
+      "libraryId": "MySqlConnector",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    }
+  ]
+}

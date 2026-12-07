@@ -1,3 +1,7 @@
+using Foundation.Data;
+using Foundation.Data.Repositories;
+using Foundation.Data.Security;
+using Foundation.Logic.Interfaces;
 using Foundation.Logic.Szolgaltatasok;
 using Foundation.Logic.Vezerlok;
 
@@ -29,6 +33,17 @@ builder.Services.AddScoped<Korkezelo>();
 builder.Services.AddScoped<HitelesitoSzolgaltatas>();
 builder.Services.AddScoped<JatekSzolgaltatas>();
 builder.Services.AddScoped<AdminSzolgaltatas>();
+
+// Adatbázis-réteg (Foundation.Data) DI regisztrációja
+var connectionString = builder.Configuration.GetConnectionString("FoundationMySql")
+    ?? throw new InvalidOperationException("Hiányzó 'FoundationMySql' connection string.");
+
+builder.Services.AddSingleton(new MySqlDbContext(connectionString));
+builder.Services.AddScoped<IFelhasznaloRepository, FelhasznaloRepository>();
+builder.Services.AddScoped<IMentesRepository, MentesRepository>();
+builder.Services.AddScoped<IBalanceRepository, BalanceRepository>();
+builder.Services.AddScoped<INaploRepository, NaploRepository>();
+builder.Services.AddScoped<IJelszoKezelo, BcryptJelszoKezelo>();
 
 var app = builder.Build();
 

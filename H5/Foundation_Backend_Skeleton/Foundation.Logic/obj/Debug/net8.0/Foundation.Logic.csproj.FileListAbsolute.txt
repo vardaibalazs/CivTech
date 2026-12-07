@@ -1,0 +1,16 @@
+C:\Users\csben\Documents\szofttech\CivTech\H5\Foundation_Backend_Skeleton\Foundation.Logic\bin\Debug\net8.0\Foundation.Logic.deps.json
+C:\Users\csben\Documents\szofttech\CivTech\H5\Foundation_Backend_Skeleton\Foundation.Logic\bin\Debug\net8.0\Foundation.Logic.dll
+C:\Users\csben\Documents\szofttech\CivTech\H5\Foundation_Backend_Skeleton\Foundation.Logic\bin\Debug\net8.0\Foundation.Logic.pdb
+C:\Users\csben\Documents\szofttech\CivTech\H5\Foundation_Backend_Skeleton\Foundation.Logic\bin\Debug\net8.0\Foundation.Models.dll
+C:\Users\csben\Documents\szofttech\CivTech\H5\Foundation_Backend_Skeleton\Foundation.Logic\bin\Debug\net8.0\Foundation.Models.pdb
+C:\Users\csben\Documents\szofttech\CivTech\H5\Foundation_Backend_Skeleton\Foundation.Logic\obj\Debug\net8.0\Foundation.Logic.csproj.AssemblyReference.cache
+C:\Users\csben\Documents\szofttech\CivTech\H5\Foundation_Backend_Skeleton\Foundation.Logic\obj\Debug\net8.0\Foundation.Logic.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\csben\Documents\szofttech\CivTech\H5\Foundation_Backend_Skeleton\Foundation.Logic\obj\Debug\net8.0\Foundation.Logic.AssemblyInfoInputs.cache
+C:\Users\csben\Documents\szofttech\CivTech\H5\Foundation_Backend_Skeleton\Foundation.Logic\obj\Debug\net8.0\Foundation.Logic.AssemblyInfo.cs
+C:\Users\csben\Documents\szofttech\CivTech\H5\Foundation_Backend_Skeleton\Foundation.Logic\obj\Debug\net8.0\Foundation.Logic.csproj.CoreCompileInputs.cache
+C:\Users\csben\Documents\szofttech\CivTech\H5\Foundation_Backend_Skeleton\Foundation.Logic\obj\Debug\net8.0\Foundation.Logic.sourcelink.json
+C:\Users\csben\Documents\szofttech\CivTech\H5\Foundation_Backend_Skeleton\Foundation.Logic\obj\Debug\net8.0\Foundati.B9D11E1B.Up2Date
+C:\Users\csben\Documents\szofttech\CivTech\H5\Foundation_Backend_Skeleton\Foundation.Logic\obj\Debug\net8.0\Foundation.Logic.dll
+C:\Users\csben\Documents\szofttech\CivTech\H5\Foundation_Backend_Skeleton\Foundation.Logic\obj\Debug\net8.0\refint\Foundation.Logic.dll
+C:\Users\csben\Documents\szofttech\CivTech\H5\Foundation_Backend_Skeleton\Foundation.Logic\obj\Debug\net8.0\Foundation.Logic.pdb
+C:\Users\csben\Documents\szofttech\CivTech\H5\Foundation_Backend_Skeleton\Foundation.Logic\obj\Debug\net8.0\ref\Foundation.Logic.dll

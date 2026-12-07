@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "uD72HFzQDIo=",
+  "dgSpecHash": "l/RDNk+4UQM=",
   "success": true,
-  "projectFilePath": "F:\\Foundation_Backend_Skeleton\\Foundation.Models\\Foundation.Models.csproj",
+  "projectFilePath": "C:\\Users\\csben\\Documents\\szofttech\\CivTech\\H5\\Foundation_Backend_Skeleton\\Foundation.Models\\Foundation.Models.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\gabor\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\8.0.27\\microsoft.windowsdesktop.app.ref.8.0.27.nupkg.sha512",
-    "C:\\Users\\gabor\\.nuget\\packages\\microsoft.netcore.app.ref\\8.0.27\\microsoft.netcore.app.ref.8.0.27.nupkg.sha512",
-    "C:\\Users\\gabor\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\8.0.27\\microsoft.aspnetcore.app.ref.8.0.27.nupkg.sha512"
+    "C:\\Users\\csben\\.nuget\\packages\\microsoft.netcore.app.ref\\8.0.34\\microsoft.netcore.app.ref.8.0.34.nupkg.sha512",
+    "C:\\Users\\csben\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\8.0.34\\microsoft.windowsdesktop.app.ref.8.0.34.nupkg.sha512",
+    "C:\\Users\\csben\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\8.0.34\\microsoft.aspnetcore.app.ref.8.0.34.nupkg.sha512"
   ],
   "logs": []
 }
