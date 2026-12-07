@@ -1,7 +1,5 @@
 
-/* ============================================================
-   ALAP
-   ============================================================ */
+/*ALAP*/
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
@@ -29,10 +27,27 @@ body {
   font-size: 14px;
 }
 
-/* ============================================================
-   KÉPERNYŐK
-   ============================================================ */
+/* KÉPERNYŐK */
+
 .screen { display: none; width: 100vw; height: 100vh; }
+#screen-auth {
+    background-image:
+        linear-gradient(rgba(8, 12, 18, 0.45), rgba(8, 12, 18, 0.45)),
+        url('FoundationBackground.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+#screen-menu {
+    background-image:
+        linear-gradient(rgba(8, 12, 18, 0.45), rgba(8, 12, 18, 0.45)),
+        url('FoundationBackground.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
 .screen.active { display: flex; }
 
 #screen-auth.active,
@@ -40,9 +55,7 @@ body {
 
 #screen-game { flex-direction: column; }
 
-/* ============================================================
-   GOMBOK / ŰRLAPOK
-   ============================================================ */
+/* GOMBOK / ŰRLAPOK */
 .btn {
   background: var(--panel-2);
   border: 1px solid var(--border);
@@ -94,9 +107,7 @@ label {
   letter-spacing: .5px;
 }
 
-/* ============================================================
-   AUTH
-   ============================================================ */
+/* AUTH*/
 .auth-card {
   width: 380px;
   background: var(--panel);
@@ -148,9 +159,7 @@ label {
 
 .hidden { display: none !important; }
 
-/* ============================================================
-   MENÜ
-   ============================================================ */
+/* MENÜ*/
 .menu-card {
   width: 420px;
   background: var(--panel);
@@ -178,9 +187,7 @@ label {
 }
 .menu-btn:hover { background: var(--panel-3); border-color: var(--gold); transform: translateX(4px); }
 
-/* ============================================================
-   JÁTÉK – TOPBAR
-   ============================================================ */
+/* JÁTÉK – TOPBAR*/
 #topbar {
   height: 54px;
   flex: 0 0 54px;
@@ -215,9 +222,7 @@ label {
 
 .top-actions { display: flex; gap: 6px; }
 
-/* ============================================================
-   JÁTÉK – FŐ TERÜLET
-   ============================================================ */
+/* JÁTÉK – FŐ TERÜLET*/
 #game-main {
   flex: 1;
   display: flex;
@@ -265,12 +270,16 @@ aside {
 
 /* TÉRKÉP */
 #map-wrap {
-  flex: 1;
-  overflow: auto;
-  background:
-    radial-gradient(circle at 50% 40%, #16202b 0%, #0a0e13 100%);
-  padding: 18px;
-  display: flex;
+    flex: 1;
+    overflow: auto;
+    background-image:
+        url('FoundationBackgroundNoeffect.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: local;
+    padding: 18px;
+    display: flex;
 }
 #map {
   display: grid;
@@ -333,9 +342,7 @@ aside {
 .res.food   { background: #e67e22; }
 .res.animal { background: #c0392b; }
 
-/* ============================================================
-   JÁTÉK – ALSÓ SÁV
-   ============================================================ */
+/* JÁTÉK – ALSÓ SÁV*/
 #bottombar {
   height: 54px;
   flex: 0 0 54px;
@@ -358,9 +365,7 @@ aside {
   text-overflow: ellipsis;
 }
 
-/* ============================================================
-   JOBB PANEL
-   ============================================================ */
+/* JOBB PANEL*/
 .hint-text { color: var(--muted); font-size: 12.5px; line-height: 1.6; }
 
 .unit-card {
@@ -387,9 +392,7 @@ aside {
 .action-list { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
 .action-list .btn { width: 100%; text-align: left; }
 
-/* ============================================================
-   MODAL
-   ============================================================ */
+/* MODAL*/
 #modal-overlay {
   position: fixed;
   inset: 0;

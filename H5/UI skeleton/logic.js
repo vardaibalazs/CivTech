@@ -1,7 +1,6 @@
 
-/* ============================================================
-   1. ADATOK (sablon adatok)
-   ============================================================ */
+
+//ADATOK
 
 const TERRAIN = {
   forest:   { name:'Erdő',     color:'#2f7d3a', cost:2,        icon:'🌲' },
@@ -71,9 +70,6 @@ const FACTIONS = {
   jungle:  { name:'Dzsungel Törzsek',        icon:'🦍' }
 };
 
-/* ============================================================
-   2. ÁLLAPOT
-   ============================================================ */
 
 const state = {
   user: null,
@@ -88,8 +84,8 @@ const state = {
   production: { food:0, wood:0, stone:0, iron:0, gold:0, science:0 },
   techs: [],
   turn: 1,
-  selected: null,        // { type:'unit'|'city', id }
-  reach: new Map(),      // "r,c" -> költség
+  selected: null, 
+  reach: new Map(),
   gameOver: false,
   settings: { cellSize: 40, animations: true, difficulty: 'normal' }
 };
@@ -97,9 +93,8 @@ const state = {
 let unitIdSeq = 1;
 let cityIdSeq = 1;
 
-/* ============================================================
-   3. SEGÉDFÜGGVÉNYEK
-   ============================================================ */
+
+  //SEGÉDFÜGGVÉNYEK
 
 const $ = (id) => document.getElementById(id);
 const rand = (n) => Math.floor(Math.random() * n);
@@ -144,9 +139,8 @@ function isAdjacent(a, r, c) {
   return (dr + dc) === 1;
 }
 
-/* ============================================================
-   4. AUTHENTIKÁCIÓ (pszeudó)
-   ============================================================ */
+
+  //AUTHENTIKÁCIÓ
 
 function loadUsers() {
   return JSON.parse(localStorage.getItem('foundation_users') || '[]');
@@ -219,9 +213,8 @@ $('form-register').addEventListener('submit', (e) => {
   setTimeout(() => enterMenu(user), 500);
 });
 
-/* ============================================================
-   5. KÉPERNYŐVÁLTÁS
-   ============================================================ */
+
+   // KÉPERNYŐVÁLTÁS
 
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -247,9 +240,8 @@ $('btn-logout').addEventListener('click', () => {
   showAuthTab('login');
 });
 
-/* ============================================================
-   6. TÉRKÉPGENERÁLÁS
-   ============================================================ */
+
+   // TÉRKÉPGENERÁLÁS
 
 function generateMap(rows, cols) {
   const map = [];
@@ -315,9 +307,7 @@ function ensureLand(map, r, c) {
   }
 }
 
-/* ============================================================
-   7. ÚJ JÁTÉK
-   ============================================================ */
+// ÚJ JÁTÉK
 
 function startNewGame(opts) {
   const size = MAP_SIZES[opts.mapSize];
@@ -395,9 +385,7 @@ function startNewGame(opts) {
   toast('Új játék elindítva: ' + size.label, 'ok');
 }
 
-/* ============================================================
-   8. RENDERELÉS
-   ============================================================ */
+//RENDERELÉS
 
 function renderAll() {
   renderTopbar();
@@ -408,7 +396,7 @@ function renderAll() {
   $('turn-num').textContent = state.turn;
 }
 
-/* --- TOPBAR --- */
+
 function renderTopbar() {
   const r = state.resources;
   const p = state.production;
@@ -428,7 +416,7 @@ function renderTopbar() {
   `).join('');
 }
 
-/* --- TÉRKÉP --- */
+
 function renderMap() {
   const mapEl = $('map');
   mapEl.style.gridTemplateColumns = `repeat(${state.cols}, var(--cell))`;
@@ -466,7 +454,7 @@ function renderMap() {
   mapEl.innerHTML = html;
 }
 
-/* --- BAL PANEL --- */
+
 function renderLeftPanel() {
   const faction = FACTIONS[state.faction];
   const myCities = state.cities.filter(c => c.owner === 'player');
@@ -486,7 +474,7 @@ function renderLeftPanel() {
   `;
 }
 
-/* --- MINIMAP --- */
+
 function renderMinimap() {
   const cv = $('minimap');
   const targetW = 200;
@@ -516,7 +504,7 @@ function renderMinimap() {
   });
 }
 
-/* --- JOBB PANEL --- */
+
 function renderSelectionPanel() {
   const panel = $('selection-panel');
 
@@ -557,10 +545,7 @@ function renderSelectionPanel() {
   `;
 }
 
-/* ============================================================
-   9. MOZGÁS ÉS HARC
-   ============================================================ */
-
+//
 function isBlocked(r, c) {
   return !!(unitAt(r, c) || cityAt(r, c));
 }
@@ -663,7 +648,7 @@ function attack(attacker, defender) {
   renderAll();
 }
 
-/* --- TÉRKÉP KATTINTÁS --- */
+//TÉRKÉP KATTINTÁS 
 $('map').addEventListener('click', (e) => {
   const cell = e.target.closest('.cell');
   if (!cell) return;
@@ -672,13 +657,13 @@ $('map').addEventListener('click', (e) => {
 
   const selUnit = state.selected?.type === 'unit' ? getUnit(state.selected.id) : null;
 
-  // 1) Mozgatás kiemelt cellára
+  // Mozgatás kiemelt cellára
   if (selUnit && state.reach.has(`${r},${c}`) && !(selUnit.r === r && selUnit.c === c)) {
     moveUnit(selUnit, r, c);
     return;
   }
 
-  // 2) Támadás szomszédos ellenségre
+  // Támadás szomszédos ellenségre
   if (selUnit) {
     const enemy = unitAt(r, c);
     if (enemy && enemy.owner !== 'player' && isAdjacent(selUnit, r, c)) {
@@ -687,14 +672,14 @@ $('map').addEventListener('click', (e) => {
     }
   }
 
-  // 3) Saját egység kijelölése
+  // Saját egység kijelölése
   const u = unitAt(r, c);
   if (u && u.owner === 'player') {
     selectUnit(u);
     return;
   }
 
-  // 4) Saját város megnyitása
+  // Saját város megnyitása
   const city = cityAt(r, c);
   if (city && city.owner === 'player') {
     openCity(city.id);
@@ -709,9 +694,7 @@ $('map').addEventListener('click', (e) => {
   deselect();
 });
 
-/* ============================================================
-   10. EGYSÉG AKCIÓK
-   ============================================================ */
+// EGYSÉG
 
 function restUnit() {
   const u = getUnit(state.selected.id);
@@ -743,9 +726,7 @@ function foundCity() {
   log(`${name} megalapítva (${u.r}, ${u.c})`);
 }
 
-/* ============================================================
-   11. VÁROSKEZELÉS
-   ============================================================ */
+//11. VÁROSKEZELÉS
 
 function openCity(cityId) {
   const city = getCity(cityId);
@@ -874,9 +855,7 @@ function recruitUnit(cityId, unitKey) {
   log(`${city.name}: ${def.name} toborozva.`);
 }
 
-/* ============================================================
-   12. TECHNOLÓGIAI FA
-   ============================================================ */
+//TECHNOLÓGIAI FA
 
 function currentEra() {
   let era = 'Ókor';
@@ -955,9 +934,7 @@ function researchTech(id) {
   openTechTree();
 }
 
-/* ============================================================
-   13. KÖRKEZELÉS
-   ============================================================ */
+// KÖRKEZELÉS
 
 function recomputeProduction() {
   const p = { food:0, wood:0, stone:0, iron:0, gold:0, science:0 };
@@ -990,16 +967,16 @@ function endTurn() {
 function doEndTurn() {
   closeModal();
 
-  // 1) Nyersanyagok begyűjtése
+  //  Nyersanyagok begyűjtése
   recomputeProduction();
   for (const k in state.production) {
     state.resources[k] = (state.resources[k] || 0) + state.production[k];
   }
 
-  // 2) AI lépések
+  //  AI lépések
   aiTurn();
 
-  // 3) Következő kör
+  // Következő kör
   state.turn++;
   state.units.forEach(u => { u.moveLeft = UNIT_TYPES[u.type].move; });
   state.cities.filter(c => c.owner === 'player').forEach(c => { c.population++; });
@@ -1007,7 +984,7 @@ function doEndTurn() {
   state.selected = null;
   state.reach = new Map();
 
-  // 4) Győzelmi feltételek ellenőrzése
+  // Győzelmi feltételek ellenőrzése
   checkVictory();
 
   renderAll();
@@ -1098,9 +1075,7 @@ function showVictory(title, text) {
 
 $('btn-endturn').addEventListener('click', endTurn);
 
-/* ============================================================
-   14. MENTÉS / BETÖLTÉS
-   ============================================================ */
+//MENTÉS / BETÖLTÉS
 
 function snapshot() {
   return {
@@ -1216,9 +1191,7 @@ function doDeleteSave(id) {
   });
 }
 
-/* ============================================================
-   15. ÚJ JÁTÉK BEÁLLÍTÓ MODAL
-   ============================================================ */
+// ÚJ JÁTÉK BEÁLLÍTÓ MODAL
 
 function openNewGameModal() {
   openModal('🎮 Új játék', `
@@ -1271,9 +1244,7 @@ function startFromModal() {
   startNewGame(opts);
 }
 
-/* ============================================================
-   16. BEÁLLÍTÁSOK
-   ============================================================ */
+//BEÁLLÍTÁSOK
 
 function openSettings() {
   openModal('⚙️ Beállítások', `
@@ -1320,9 +1291,7 @@ function applySettings() {
   if ($('screen-game').classList.contains('active')) renderMap();
 }
 
-/* ============================================================
-   17. HELP
-   ============================================================ */
+//HELP
 
 function openHelp() {
   openModal('❓ Súgó – Civilopédia', `
@@ -1351,9 +1320,7 @@ function openHelp() {
   `, 'wide');
 }
 
-/* ============================================================
-   18. MODAL KEZELÉS
-   ============================================================ */
+//MODAL KEZELÉS
 
 function openModal(title, html, size = '') {
   $('modal-title').textContent = title;
@@ -1374,7 +1341,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeModal();
 });
 
-/* Megerősítő dialógus */
+
 let confirmCallback = null;
 
 function showConfirm(title, text, onYes) {
@@ -1395,17 +1362,13 @@ function confirmYes() {
   if (cb) cb();
 }
 
-/* ============================================================
-   19. ESEMÉNYEK BEKÖTÉSE
-   ============================================================ */
+//ESEMÉNYEK BEKÖTÉSE
 
 $('btn-newgame').addEventListener('click', openNewGameModal);
 $('btn-loadgame').addEventListener('click', () => openSaveModal('load'));
 $('btn-settings-menu').addEventListener('click', openSettings);
 
-/* ============================================================
-   20. INICIALIZÁLÁS
-   ============================================================ */
+//INICIALIZÁLÁS
 
 (function init() {
   seedDemoUser();
