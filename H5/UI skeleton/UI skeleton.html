@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+    <script src="logic.js" defer></script>
+<title>Foundation – UI Skeleton</title>
+
+</head>
+<body>
+
+<!-- ============================================================
+     1. BEJELENTKEZÉS / REGISZTRÁCIÓ
+     ============================================================ -->
+<div id="screen-auth" class="screen active">
+  <div class="auth-card">
+    <h1 class="logo">🏛️ FOUNDATION</h1>
+    <p class="subtitle">Körökre osztott stratégiai játék</p>
+
+    <div class="tabs">
+      <button class="tab active" data-auth-tab="login">Bejelentkezés</button>
+      <button class="tab" data-auth-tab="register">Regisztráció</button>
+    </div>
+
+    <form id="form-login" class="auth-form">
+      <label for="login-user">Felhasználónév</label>
+      <input id="login-user" type="text" placeholder="pl. civtech" autocomplete="off">
+      <label for="login-pass">Jelszó</label>
+      <input id="login-pass" type="password" placeholder="••••••••">
+      <button type="submit" class="btn primary">Belépés</button>
+    </form>
+
+    <form id="form-register" class="auth-form hidden">
+      <label for="reg-user">Felhasználónév</label>
+      <input id="reg-user" type="text" placeholder="pl. civtech">
+      <label for="reg-email">E-mail</label>
+      <input id="reg-email" type="email" placeholder="pelda@email.hu">
+      <label for="reg-pass">Jelszó</label>
+      <input id="reg-pass" type="password" placeholder="min. 6 karakter">
+      <button type="submit" class="btn primary">Fiók létrehozása</button>
+    </form>
+
+    <p id="auth-msg" class="msg"></p>
+    <p class="hint">Demó belépés: <b>demo</b> / <b>demo</b></p>
+  </div>
+</div>
+
+<!-- ============================================================
+     2. FŐMENÜ
+     ============================================================ -->
+<div id="screen-menu" class="screen">
+  <div class="menu-card">
+    <h1 class="logo">🏛️ FOUNDATION</h1>
+    <p id="welcome"></p>
+    <button class="menu-btn" id="btn-newgame">🎮 Új játék indítása</button>
+    <button class="menu-btn" id="btn-loadgame">📂 Játék betöltése</button>
+    <button class="menu-btn" id="btn-settings-menu">⚙️ Beállítások</button>
+    <button class="menu-btn" id="btn-logout">🚪 Kijelentkezés</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     3. JÁTÉK KÉPERNYŐ
+     ============================================================ -->
+<div id="screen-game" class="screen">
+
+  <!-- TOPBAR -->
+  <header id="topbar">
+    <div class="brand">🏛️ FOUNDATION</div>
+    <div id="resources"></div>
+    <div class="top-actions">
+      <button class="btn small" onclick="openSaveModal('save')">💾 Mentés</button>
+      <button class="btn small" onclick="openSaveModal('load')">📂 Betöltés</button>
+      <button class="btn small" onclick="openTechTree()">🔬 Tech</button>
+      <button class="btn small" onclick="openSettings()">⚙️</button>
+      <button class="btn small" onclick="openHelp()">❓</button>
+      <button class="btn small danger" onclick="backToMenu()">🚪</button>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main id="game-main">
+
+    <!-- BAL PANEL -->
+    <aside id="left-panel">
+      <div class="panel-title">Birodalom</div>
+      <div id="empire-info"></div>
+
+      <div class="panel-title" style="margin-top:18px">Minimap</div>
+      <canvas id="minimap"></canvas>
+
+      <div class="panel-title" style="margin-top:6px">Statisztika</div>
+      <div id="stats"></div>
+    </aside>
+
+    <!-- TÉRKÉP -->
+    <div id="map-wrap">
+      <div id="map"></div>
+    </div>
+
+    <!-- JOBB PANEL -->
+    <aside id="right-panel">
+      <div class="panel-title">Kiválasztás</div>
+      <div id="selection-panel">
+        <p class="hint-text">
+          Kattints egy egységre a kiválasztáshoz, majd egy kiemelt cellára a mozgatáshoz.
+          Kattints a városra az irányítási panel megnyitásához.
+        </p>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- BOTTOM -->
+  <footer id="bottombar">
+    <div id="turn-info">Kör: <b id="turn-num">1</b></div>
+    <div id="log">Üdvözlünk a Foundationben!</div>
+    <button class="btn primary" id="btn-endturn">Kör befejezése ⏭</button>
+  </footer>
+</div>
+
+<!-- ============================================================
+     MODAL
+     ============================================================ -->
+<div id="modal-overlay">
+  <div id="modal">
+    <div class="modal-head">
+      <h3 id="modal-title"></h3>
+      <button class="icon-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- TOASTS -->
+<div id="toasts"></div>
+
+</body>
+</html>
